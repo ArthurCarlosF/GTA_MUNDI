@@ -1,0 +1,9 @@
+{
+	"scope": "Actual game process wall frame intervals, DirectX 11; 8s warmup, up to 30s window",
+	"sample_count": 16,
+	"average_fps": 0.50216877912049451,
+	"p95_frame_ms": 11544.635698199272,
+	"max_frame_ms": 11544.635698199272,
+	"process_physical_memory_mib": 1222.72265625,
+	"loaded_tiles": 17
+}

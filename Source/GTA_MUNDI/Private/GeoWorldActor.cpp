@@ -21,7 +21,24 @@ void Section(UProceduralMeshComponent* Mesh,int32 Index,const TSharedPtr<FJsonOb
  for(const auto& Item:Json->GetArrayField(TEXT("vertices"))){FVector E=JsonVector(Item->AsArray());auto U=Planet::enuToUnreal({E.X,E.Y,E.Z});FVector P=FVector(U.x,U.y,U.z)*100;V.Add(P);UV.Add(FVector2D(P.X/500,P.Y/500));C.Add(Tint);}
  for(const auto& Item:Json->GetArrayField(TEXT("indices")))I.Add(int32(Item->AsNumber()));
  if(V.Num()==0||I.Num()==0)return;
- UKismetProceduralMeshLibrary::CalculateTangentsForMesh(V,I,UV,Normals,Tangents);
+ // Reflecting ENU north into Unreal south reverses triangle winding.
+ // Preserve outward normals for lighting and one-sided collision queries.
+ for(int32 Triangle=0;Triangle+2<I.Num();Triangle+=3)Swap(I[Triangle+1],I[Triangle+2]);
+ // These color-only meshes do not need UV seam welding. The general Kismet
+ // helper scans all vertices for every triangle corner, stalling large roads.
+ // Accumulate indexed, area-weighted normals in linear time instead.
+ Normals.SetNumZeroed(V.Num());Tangents.Reserve(V.Num());
+ for(int32 Triangle=0;Triangle+2<I.Num();Triangle+=3){
+  int32 A=I[Triangle],B=I[Triangle+1],D=I[Triangle+2];
+  FVector Face=FVector::CrossProduct(V[D]-V[A],V[B]-V[A]);
+  Normals[A]+=Face;Normals[B]+=Face;Normals[D]+=Face;
+ }
+ for(FVector& Normal:Normals){
+  Normal=Normal.GetSafeNormal(SMALL_NUMBER,FVector::UpVector);
+  FVector Tangent=FVector::VectorPlaneProject(FVector::ForwardVector,Normal).GetSafeNormal();
+  if(Tangent.IsNearlyZero())Tangent=FVector::VectorPlaneProject(FVector::RightVector,Normal).GetSafeNormal();
+  Tangents.Add(FProcMeshTangent(Tangent,false));
+ }
  Mesh->CreateMeshSection(Index,V,I,Normals,UV,C,Tangents,true);if(Material)Mesh->SetMaterial(Index,Material);
 }
 }

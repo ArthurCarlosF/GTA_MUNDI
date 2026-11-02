@@ -28,3 +28,5 @@ Expansão: seis testes de pipeline passaram após a adição do planejador de co
 Benchmark de entrada inicial executado: 28 tiles, 301 prédios, 269555 vértices, 139377 triângulos, 16883170 bytes JSON, 6.969s para ler/parsear com tracemalloc, pico Python 59263574 bytes. Não é FPS nem memória Unreal; relatório em Artifacts/scene_input_benchmark.json.
 
 Novo relatório: GTA_MUNDI.PlayableSmoke = Success, 02/11/2026 19:23:53 (São Paulo). Acelerou, freou, fez ré e curva (162.03 graus, 41.74 km/h ao fim), permaneceu na vertical, desembarcou e restaurou posse/visibilidade/colisão. Entradas de condução foram eventos reais do PlayerController. Relatório em Saved/TestReports/index.json.
+
+Reexecução 02/11/2026 19:56:26: PlayableSmoke Success, incluindo inspeção das normais nos ProceduralMeshComponents reais após correção de winding. Condução aprovada novamente (curva170.11 graus;45.82km/h ao fim).

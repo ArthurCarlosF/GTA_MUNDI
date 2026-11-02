@@ -1,4 +1,8 @@
 @echo off
+if exist "%~dp0Build\Windows\GTA_MUNDI.exe" (
+ start "GTA MUNDI" "%~dp0Build\Windows\GTA_MUNDI.exe" -d3d11 -windowed -ResX=1280 -ResY=720
+ exit /b 0
+)
 set "UE_LocalDataCachePath=%~dp0DerivedDataCache"
 set "UE-LocalDataCachePath=%~dp0DerivedDataCache"
 set "UE-ZenDataPath=%~dp0DerivedDataCache\Zen"

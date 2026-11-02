@@ -21,5 +21,6 @@ public:
  UPROPERTY() TObjectPtr<APlanetVehicle> Vehicle;
 private:
  double PerformanceStart=0,PreviousFrame=0;
+ float PerformanceWarmup=8;
  TArray<double> FrameSeconds;
 };

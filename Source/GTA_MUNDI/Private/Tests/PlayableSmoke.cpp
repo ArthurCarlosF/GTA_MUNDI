@@ -9,6 +9,8 @@
 #include "GeoWorldActor.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerInput.h"
+#include "ProceduralMeshComponent.h"
+#include "UObject/UObjectIterator.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 class FPlayableSmokeCommand : public IAutomationLatentCommand {
@@ -30,11 +32,20 @@ public:
   if(!Character.IsValid())Character=Cast<APlanetCharacter>(PC->GetPawn());if(!Character.IsValid())return false;
   auto C=Character.Get();auto Car=Mode->Vehicle.Get();if(!Car)return false;
   switch(Phase){
-  case 0:
+  case 0: {
    if(Now-Started<8||!C->GetCharacterMovement()->IsMovingOnGround())return false;
    Test->TestTrue(TEXT("Geographic tiles loaded"),Mode->GeoWorld&&Mode->GeoWorld->LoadedCount()>0);
+   int32 TerrainChecks=0;
+   for(TObjectIterator<UProceduralMeshComponent> It;It;++It){
+    if(It->GetWorld()!=W||!It->GetOwner()||It->GetOwner()->GetRootComponent()==*It)continue;
+    auto Section=It->GetProcMeshSection(0);if(!Section||Section->ProcVertexBuffer.IsEmpty())continue;
+    const auto& Vertex=Section->ProcVertexBuffer[0];FVector Position=It->GetComponentTransform().TransformPosition(Vertex.Position);
+    FVector Normal=It->GetComponentTransform().TransformVectorNoScale(Vertex.Normal);
+    Test->TestTrue(TEXT("Terrain shading normals face planetary sky"),FVector::DotProduct(Normal,-Mode->GravityAt(Position).GetSafeNormal())>.5);++TerrainChecks;
+   }
+   Test->TestTrue(TEXT("Terrain normals inspected in live procedural meshes"),TerrainChecks>0);
    Test->TestTrue(TEXT("Character aligned against radial gravity"),FVector::DotProduct(C->GetActorUpVector(),-Mode->GravityAt(C->GetActorLocation()).GetSafeNormal())>.99);
-   Before=C->GetActorLocation();Phase=1;PhaseStarted=Now;break;
+   Before=C->GetActorLocation();Phase=1;PhaseStarted=Now;break; }
   case 1:
    C->AddMovementInput(C->GetActorForwardVector(),1);
    if(Now-PhaseStarted>1){Test->TestTrue(TEXT("Character walks with collisions"),FVector::Dist(Before,C->GetActorLocation())>50);C->Jump();Before=C->GetActorLocation();Phase=2;PhaseStarted=Now;}break;
