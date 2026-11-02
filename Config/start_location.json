@@ -1,13 +1,15 @@
 {
-  "configured": false,
-  "latitude": null,
-  "longitude": null,
-  "altitude_ellipsoid_m": null,
-  "radius_m": 250,
-  "test_region": "Synthetic equatorial test area; NOT Contagem or user street",
-  "test_origin": {
-    "latitude": 0,
-    "longitude": 0,
-    "altitude_ellipsoid_m": 0
-  }
+  "configured": true,
+  "latitude": -19.95596629055429,
+  "longitude": -44.025742291289475,
+  "altitude_ellipsoid_m": 937.877429485321,
+  "radius_m": 10000,
+  "stream_radius_m": 1100,
+  "spawn_description": "Actual mapped road nearest OSM Cidade Industrial place label; regional spawn chosen for the requested area, not a user street address",
+  "vehicle_latitude": -19.955876099186153,
+  "vehicle_longitude": -44.025747665982216,
+  "vehicle_altitude_ellipsoid_m": 938.9997415542603,
+  "spawn_osm_way": "way:1545742537",
+  "spawn_road_name": "Praça Antônio Mourão Guimarães",
+  "vehicle_yaw_degrees": 93.22505879469068
 }

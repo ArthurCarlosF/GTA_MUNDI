@@ -1,51 +1,48 @@
 #include "PlanetGameMode.h"
 #include "PlanetCharacter.h"
-#include "ProceduralMeshComponent.h"
-#include "Components/StaticMeshComponent.h"
+#include "PlanetVehicle.h"
+#include "PlanetPlayerController.h"
+#include "PlanetHUD.h"
+#include "GeoWorldActor.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
-#include "Engine/StaticMeshActor.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
-APlanetGameMode::APlanetGameMode(){DefaultPawnClass=APlanetCharacter::StaticClass();Frame=MakeUnique<Planet::Frame>(Earth,Planet::Geo{0,0,0});}
+#include "GameFramework/PlayerController.h"
+APlanetGameMode::APlanetGameMode(){
+ DefaultPawnClass=APlanetCharacter::StaticClass();PlayerControllerClass=APlanetPlayerController::StaticClass();HUDClass=APlanetHUD::StaticClass();
+ LocalFrame=MakeUnique<Planet::Frame>(Earth,StartGeo);
+}
+FVector APlanetGameMode::FromGeo(Planet::Geo G)const{
+ auto P=LocalFrame->local(Earth.ecef(G));return FVector(P.x,P.y,P.z)*100-FVector(GetWorld()->OriginLocation);
+}
+Planet::Geo APlanetGameMode::ToGeo(FVector P)const{
+ P=(P+FVector(GetWorld()->OriginLocation))/100;return Earth.geographic(LocalFrame->absolute({P.X,P.Y,P.Z}));
+}
 FVector APlanetGameMode::GravityAt(FVector P)const{
- auto G=Frame->localVector(Earth.gravity(Frame->absolute({P.X/100,P.Y/100,P.Z/100})));
- return FVector(G.x,G.y,G.z)*100;
+ P=(P+FVector(GetWorld()->OriginLocation))/100;
+ auto G=LocalFrame->localVector(Earth.gravity(LocalFrame->absolute({P.X,P.Y,P.Z})));return FVector(G.x,G.y,G.z)*100;
 }
 void APlanetGameMode::StartPlay(){
  FString Text;TSharedPtr<FJsonObject> Config;
  if(FFileHelper::LoadFileToString(Text,*(FPaths::ProjectConfigDir()/TEXT("start_location.json")))&&FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Config)&&Config.IsValid()){
-  Config->TryGetNumberField(TEXT("radius_m"),Radius);bool Configured=false;Config->TryGetBoolField(TEXT("configured"),Configured);
-  if(Configured){Latitude=Config->GetNumberField(TEXT("latitude"));Longitude=Config->GetNumberField(TEXT("longitude"));Altitude=Config->GetNumberField(TEXT("altitude_ellipsoid_m"));}
+  bool Configured=false;Config->TryGetBoolField(TEXT("configured"),Configured);
+  if(Configured)StartGeo={Config->GetNumberField(TEXT("latitude")),Config->GetNumberField(TEXT("longitude")),Config->GetNumberField(TEXT("altitude_ellipsoid_m"))};
  }
- Radius=FMath::Clamp(Radius,50.,1000.);Frame=MakeUnique<Planet::Frame>(Earth,Planet::Geo{Latitude,Longitude,Altitude});
- auto Terrain=GetWorld()->SpawnActor<AActor>();auto Mesh=NewObject<UProceduralMeshComponent>(Terrain);Terrain->SetRootComponent(Mesh);Mesh->RegisterComponent();
- TArray<FVector> Vertices;TArray<int32> Indices;const int N=64;
- // Every vertex lies on the WGS84 ellipsoid at configured ellipsoidal height.
- for(int Y=0;Y<=N;++Y)for(int X=0;X<=N;++X){double E=-Radius+2*Radius*X/N,North=-Radius+2*Radius*Y/N;
-  double Lat=Latitude+North/Earth.a*180/Planet::Pi;
-  double Lon=Longitude+E/(Earth.a*FMath::Max(.01,std::cos(Latitude*Planet::Pi/180)))*180/Planet::Pi;
-  auto V=Frame->local(Earth.ecef({Lat,Lon,Altitude}));Vertices.Add(FVector(V.x,V.y,V.z)*100);
- }
- for(int Y=0;Y<N;++Y)for(int X=0;X<N;++X){int A=Y*(N+1)+X,B=A+1,C=A+N+1,D=C+1;Indices.Append({A,C,B,B,C,D});}
- Mesh->CreateMeshSection(0,Vertices,Indices,TArray<FVector>(),TArray<FVector2D>(),TArray<FColor>(),TArray<FProcMeshTangent>(),true);
- Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
- auto Light=GetWorld()->SpawnActor<ADirectionalLight>();Light->SetActorRotation(FRotator(-50,-30,0));GetWorld()->SpawnActor<ASkyLight>();
- // Optional real OSM geometry, generated offline; no synthetic street is mislabeled as real.
- TSharedPtr<FJsonObject> Map;
- if(FFileHelper::LoadFileToString(Text,*(FPaths::ProjectDir()/TEXT("Data/region.json")))&&FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Map)&&Map.IsValid()){
-  auto Cube=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
-  for(const auto& Item:Map->GetArrayField(TEXT("segments"))){auto O=Item->AsObject();auto A=O->GetArrayField(TEXT("a")),B=O->GetArrayField(TEXT("b"));
-   auto ToLocal=[this](const TArray<TSharedPtr<FJsonValue>>& V){auto P=Frame->local(Earth.ecef({V[0]->AsNumber(),V[1]->AsNumber(),Altitude}));return FVector(P.x,P.y,P.z)*100;};
-   FVector P=ToLocal(A),Q=ToLocal(B),D=Q-P;auto Road=GetWorld()->SpawnActor<AStaticMeshActor>((P+Q)*.5+FVector(0,0,5),D.Rotation());
-   Road->GetStaticMeshComponent()->SetStaticMesh(Cube);Road->SetActorScale3D(FVector(D.Size()/100,O->GetNumberField(TEXT("width_m")),.1));
-  }
-  for(const auto& Item:Map->GetArrayField(TEXT("buildings"))){auto O=Item->AsObject();auto V=Frame->local(Earth.ecef({O->GetNumberField(TEXT("lat")),O->GetNumberField(TEXT("lon")),Altitude}));double H=O->GetNumberField(TEXT("height_m"));
-   auto Building=GetWorld()->SpawnActor<AStaticMeshActor>(FVector(V.x,V.y,V.z+H*.5)*100,FRotator::ZeroRotator);Building->GetStaticMeshComponent()->SetStaticMesh(Cube);
-   Building->SetActorScale3D(FVector(O->GetNumberField(TEXT("east_m")),O->GetNumberField(TEXT("north_m")),H));
-  }
- }
- Super::StartPlay();if(auto P=GetWorld()->GetFirstPlayerController()){if(auto Pawn=P->GetPawn())Pawn->SetActorLocation(FVector(0,0,250));}
+ LocalFrame=MakeUnique<Planet::Frame>(Earth,StartGeo);
+ auto Sun=GetWorld()->SpawnActor<ADirectionalLight>();Sun->SetActorRotation(FRotator(-48,-28,0));if(auto Light=Sun->FindComponentByClass<UDirectionalLightComponent>()){Light->SetIntensity(5);Light->bAtmosphereSunLight=true;}
+ auto Sky=GetWorld()->SpawnActor<ASkyLight>();Sky->GetLightComponent()->SetIntensity(1.3);GetWorld()->SpawnActor<ASkyAtmosphere>();
+ GeoWorld=GetWorld()->SpawnActor<AGeoWorldActor>();bool Ready=GeoWorld->Initialize(this);
+ if(!Ready)UE_LOG(LogTemp,Error,TEXT("Missing regional data: run python Tools/prepare_world.py"));
+ Super::StartPlay();
+ if(auto PC=GetWorld()->GetFirstPlayerController())if(auto Pawn=PC->GetPawn())Pawn->SetActorLocation(FVector(0,0,250));
+ FVector CarPosition(600,0,220);double Yaw=0,Lat,Lon,H;
+ if(Config.IsValid()&&Config->TryGetNumberField(TEXT("vehicle_latitude"),Lat)&&Config->TryGetNumberField(TEXT("vehicle_longitude"),Lon)&&Config->TryGetNumberField(TEXT("vehicle_altitude_ellipsoid_m"),H))CarPosition=FromGeo({Lat,Lon,H})+FVector(0,0,200);
+ if(Config.IsValid())Config->TryGetNumberField(TEXT("vehicle_yaw_degrees"),Yaw);
+ Vehicle=GetWorld()->SpawnActor<APlanetVehicle>(CarPosition,FRotator(0,Yaw,0));
 }

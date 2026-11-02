@@ -9,3 +9,7 @@ Build/
 __pycache__/
 Data/cache/
 Tests/core_tests.exe
+Dependencies/
+Data/raw/
+Data/generated/
+*.log

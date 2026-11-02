@@ -1,9 +1,14 @@
-# Limitações
-Não há executável Unreal nem testes gráficos; Engine não localizada. Código Unreal ainda não compilado.
-Não há veículo, interação, entrar/sair, tráfego, personagem humano animado ou fidelidade visual.
-Não há coordenadas da rua inicial, dados OSM reais importados ou relevo DEM.
-Teste inicial equatorial sintético, explicitamente separado da região solicitada.
-Edifícios são caixas delimitadoras aproximadas, não malhas de contornos. Ruas são segmentos; cruzamentos/calçadas/água/áreas verdes/POIs pendentes.
-Cache Python não é streaming runtime. Rebasing, World Partition, PCG, orçamento de memória e benchmark pendentes.
-Orientação de câmera em grandes deslocamentos requer validação e transporte do referencial.
-Não declarar v1 funcional até cumprir critérios do documento do usuário.
+# Limitações conhecidas
+
+- Até a compilação e os testes na Engine, todo código Unreal é implementação não validada; não há entrega jogável comprovada ainda.
+- Cobertura geográfica é o retângulo documentado, não todo um círculo de 10 km nem todo o município. O mapa inclui os locais solicitados segundo OSM.
+- Contornos e ruas seguem OSM, mas dependem da completude do mapeamento. Alturas/larguras sem tags são aproximadas; não há fachadas fotográficas, interiores ou reprodução de todas as casas.
+- Copernicus é um modelo de superfície de 30 m, incluindo vegetação/estruturas. Não é levantamento topográfico atual de rua. Grading de ruas é uma aproximação procedural.
+- Junções de vias são sobreposições de polígonos; pontes/túneis/layers, calçadas detalhadas, marcas viárias, rampas, escadas e rotatórias visuais exigem refinamento.
+- Silhueta humana e carro usam geometria simples. Não há missões, combate, multiplayer, tráfego ou conteúdo cinematográfico nesta base.
+- Física Chaos customizada com raycasts precisa de ajuste e validação na Engine. Testes de forças isoladas não comprovam estabilidade do carro em jogo.
+- Streaming usa leitura e criação incrementais no game thread; ainda não é pipeline assíncrono completo. Cache de geometria é offline. Não há expansão automática da fonte além dos tiles baixados.
+- Rebasing regional foi implementado; atravessar todo o planeta e mudar entre planetas ainda requer troca de frame e LOD global.
+- Persistência atual cobre construções removidas; posição/estado completo de veículo e personagem ainda não são salvos.
+- Memória GPU, FPS, colisões e instalação empacotada precisam ser medidos. Perfil visual inicial reduz Lumen/Nanite para a RX550 de 4 GB.
+- Não apagar arquivos alheios para liberar espaço. Reserva do usuário: mais de 50 GiB livres em D:.

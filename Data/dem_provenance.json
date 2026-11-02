@@ -1,0 +1,34 @@
+{
+  "source": "Copernicus DEM GLO-30 public 2021 release",
+  "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+  "vertical_datum": "EGM2008 orthometric heights",
+  "type": "Digital surface model, includes vegetation/buildings; not bare-earth survey",
+  "tiles": [
+    {
+      "name": "Copernicus_DSM_COG_10_S20_00_W044_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S20_00_W044_00_DEM/Copernicus_DSM_COG_10_S20_00_W044_00_DEM.tif",
+      "sha256": "10e1b0606969bc81e302e189a81ef973a9cf71c2b23b8ec4e8ddd0468e804f99"
+    },
+    {
+      "name": "Copernicus_DSM_COG_10_S20_00_W045_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S20_00_W045_00_DEM/Copernicus_DSM_COG_10_S20_00_W045_00_DEM.tif",
+      "sha256": "cd555f003034f468bec15b833bc6119e508d9a8bde2a3fe1439c6c45eaaa3ec4"
+    },
+    {
+      "name": "Copernicus_DSM_COG_10_S21_00_W044_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S21_00_W044_00_DEM/Copernicus_DSM_COG_10_S21_00_W044_00_DEM.tif",
+      "sha256": "ee02c9aac2e290ee29b9118e3f66d6d1f32e97ae34388fe79a12c123bd6e0404"
+    },
+    {
+      "name": "Copernicus_DSM_COG_10_S21_00_W045_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S21_00_W045_00_DEM/Copernicus_DSM_COG_10_S21_00_W045_00_DEM.tif",
+      "sha256": "1a52c24244b2b118b5e3767a5b188a5650928efd3aa027a8c4832dfa44fa894e"
+    },
+    {
+      "name": "us_nga_egm08_25.tif",
+      "url": "https://cdn.proj.org/us_nga_egm08_25.tif",
+      "sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "purpose": "EGM2008 geoid undulation; h_ellipsoid = H_orthometric + N"
+    }
+  ]
+}

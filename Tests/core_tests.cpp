@@ -1,4 +1,5 @@
 #include "../Source/GTA_MUNDI/Public/PlanetCore/Geodesy.h"
+#include "../Source/GTA_MUNDI/Public/PlanetCore/VehicleForces.h"
 #include <iostream>
 #include <cstdlib>
 using namespace Planet;
@@ -17,5 +18,20 @@ int main(){
  check(tile({0.002,0.002,0})==Tile{1,1},"tile boundary");
  auto curve=f.local(b.ecef({-19.9,-44.099,850}));check(curve.z<0,"ellipsoid curvature");
  bool threw=false;try{b.ecef({91,0,0});}catch(const std::invalid_argument&){threw=true;}check(threw,"reject invalid latitude");
+ for(double lat:{-89.9,-45.,0.,19.,89.9})for(double lon:{-179.,-44.,0.,120.})for(double alt:{-100.,850.,1e7}){
+  Geo expected{lat,lon,alt};auto actual=b.geographic(b.ecef(expected));
+  check(std::abs(actual.lat-lat)<1e-9&&std::abs(actual.lon-lon)<1e-9&&std::abs(actual.alt-alt)<1e-5,"geographic inverse over planet and orbit altitudes");
+ }
+ auto pole=b.geographic({0,0,6356752.314245});check(pole.lat==90&&std::abs(pole.alt)<1e-6,"inverse exact pole");
+ Vec object{4000,5000,6},shift{2000,3000,0};auto before=f.absolute(object),after=f.absolute((object-shift)+shift);check((before-after).norm()<1e-10,"floating origin preserves ECEF");
+ Frame adjacent(b,{-19.9,-44.095,850});auto seam=b.ecef({-19.9,-44.0975,850});check((f.absolute(f.local(seam))-adjacent.absolute(adjacent.local(seam))).norm()<1e-8,"neighbor frames meet in ECEF");
+ check(std::abs(suspension(1200*980./4/20000,0)*4-1200*980)<1e-8,"static suspension supports chassis mass");
+ check(suspension(-10,0)==0,"suspension never pulls into road");
+ check(suspension(10,100)<suspension(10,0),"suspension damps upward motion");
+ auto accelerate=tire(0,0,1,false,300000,.016,1200);check(accelerate.forward>0,"forward throttle");
+ auto reverse=tire(0,0,-1,false,300000,.016,1200);check(reverse.forward<0,"reverse throttle");
+ auto braking=tire(1000,500,-1,true,300000,.016,1200);check(braking.forward<0&&braking.right<0,"braking and lateral resistance oppose velocity");
+ check(std::hypot(braking.forward,braking.right)<=300000*1.05+1e-8,"tire friction circle");
+ auto airborne=tire(100,100,1,false,0,.016,1200);check(airborne.forward==0&&airborne.right==0,"no tire grip without ground contact");
  std::cout<<checks<<" checks passed\n";
 }

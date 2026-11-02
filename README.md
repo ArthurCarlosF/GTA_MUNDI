@@ -1,26 +1,40 @@
-# GTA MUNDI
-Base C++ de um jogo planetário em Unreal Engine. Ainda não é uma versão jogável entregue.
+# GTA MUNDI — Cidade Industrial / Barreiro
 
-## Ambiente
-Alvo: Unreal Engine 5.5, Visual Studio 2022 com Desktop/Game Development C++, Windows SDK, Python 3.11 e Git.
-Visual Studio 17.11, MSVC 14.41 e SDKs foram encontrados. Engine não consta no registro do Epic Launcher.
-Não houve instalação de software nem acesso a contas.
+Projeto Unreal Engine 5.5.4 em C++, com base planetária e dados reais de Contagem/Belo Horizonte.
+**Consulte PROGRESS.md e TEST_RESULTS.md para saber exatamente o que foi executado. Código escrito não equivale a build jogável validado.**
 
 ## Preparar e abrir
-1. Instalar/indicar Unreal Engine 5.5; conferir compatibilidade do compilador recomendado pela versão.
-2. Na raiz: `powershell -ExecutionPolicy Bypass -File Tools/setup_unreal.ps1 -EngineRoot "D:\Epic Games\UE_5.5"` (ajuste caminho).
-3. Abrir GTA_MUNDI.uproject e executar Play. WASD, mouse, espaço, Shift.
-4. Para build: `powershell -ExecutionPolicy Bypass -File Tools/package.ps1 -EngineRoot "D:\Epic Games\UE_5.5"`.
-Os comandos Unreal são preparados, mas não foram executados neste computador sem Engine.
+Engine escolhida: `D:\UE_5.5`. MSVC 14.38 recuperado isoladamente em Dependencies/MSVC, com hashes verificados contra o catálogo Microsoft. Windows SDK 10.0.22621 disponível.
 
-## Região real
-Config/start_location.json: definir configured=true, latitude, longitude, altitude_ellipsoid_m e radius_m.
-Enquanto não houver coordenadas, o patch é um teste equatorial sintético, não Contagem.
-Exportar dados OSM XML da região e executar `python Tools/geoworld.py caminho.osm --output Data/region.json`.
-Não reutilizar o JSON de outra região ao alterar origem. Altitude é elipsoidal; elevação sobre nível do mar exige conversão de datum vertical.
-Importador não baixa mapas automaticamente; não há dados reais incluídos ainda.
+Na pasta do projeto:
+1. `powershell -ExecutionPolicy Bypass -File Tools/setup_unreal.ps1`
+2. `powershell -ExecutionPolicy Bypass -File Tools/smoke_test.ps1`
+3. Abrir `INICIAR_JOGO.cmd` ou o `.uproject` e executar Play.
+4. Empacotar: `powershell -ExecutionPolicy Bypass -File Tools/package.ps1`.
 
-## Testes
+setup_unreal compila, cria material de cores por vértice e salva o mapa Bootstrap. O script de smoke testa movimento, salto, posse do carro, aceleração e desembarque; seu relatório precisa ser lido antes de declarar sucesso.
+
+## Controles
+WASD: andar/dirigir. Mouse: câmera. Shift: correr. Espaço: pular/frear. E: entrar/sair do carro. R: recuperar personagem/carro. F: remover construção apontada, alteração persistida.
+Console: `ExpandWorld 10000`, `Visit Tirol`, `Visit Lindeia`, `SaveWorld`. Visit é ferramenta de desenvolvimento e pode posicionar o jogador sobre um marco; não é navegação final.
+
+## Dados reais
+A coleta cobre Cidade Industrial, Itaú Power Shopping, ViaShopping Barreiro, Lindéia, Barreiro, Tirol, Jatobá e arredores. O ponto de início é uma rua mapeada próxima ao rótulo OSM Cidade Industrial. Não representa um endereço pessoal informado pelo usuário.
+Config/start_location.json contém latitude/longitude/altura elipsoidal. Alterar origem requer regenerar o pacote de dados coerentemente; world.json e a configuração devem concordar.
+
+Reprodução da coleta/geração:
+1. `powershell -ExecutionPolicy Bypass -File Tools/Environment/install_python_deps.ps1`
+2. `python Tools/download_region.py`
+3. `python Tools/download_dem.py`
+4. `python Tools/prepare_world.py`
+
+Fontes, licenças e hashes em Data/*provenance.json e Data/Copernicus_DEM_License.pdf. Caches brutos e dados gerados permanecem no disco, fora do Git. Atribuição exibida no HUD. Não foram usadas imagens Google Maps/Street View.
+
+## Testes CPU
+`powershell -ExecutionPolicy Bypass -File Tools/Environment/test_core.ps1`
 `python -m unittest discover -s Tests -p "test_*.py" -v`
-Compilar Tests/core_tests.cpp com MSVC /std:c++17 /EHsc e executar o binário.
-Ver TEST_RESULTS.md para resultados e lacunas.
+Os testes geográficos exigem dados coletados e gerados; os de pipeline básico usam fixtures sintéticas.
+
+## Espaço e limites
+Instalações, dependências e caches do projeto em D:. Preservar mais de 50 GiB livres; scripts fazem checagem. A memória virtual do Windows permanece em C:, conforme configuração do computador.
+Ver ARCHITECTURE.md, KNOWN_LIMITATIONS.md, ROADMAP.md e NEXT_STEPS.md para continuidade.

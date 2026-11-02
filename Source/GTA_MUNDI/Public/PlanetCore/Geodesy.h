@@ -20,6 +20,15 @@ struct Body {
   return {(n+p.alt)*std::cos(t)*std::cos(l),(n+p.alt)*std::cos(t)*std::sin(l),(n*(1-e2)+p.alt)*std::sin(t)};
  }
  Vec gravity(Vec p) const {double r=p.norm(); if(r<1) throw std::invalid_argument("Gravity undefined at center"); return p*(-mu/(r*r*r));}
+ Geo geographic(Vec p) const {
+  const double f=1/inverseFlattening,e2=f*(2-f),b=a*(1-f),rho=std::hypot(p.x,p.y);
+  if(p.norm()<1)throw std::invalid_argument("Geographic coordinate undefined at center");
+  if(rho<1e-8)return {p.z>0?90.:-90.,0.,std::abs(p.z)-b};
+  double lat=std::atan2(p.z,rho*(1-e2)),alt=0;
+  for(int i=0;i<12;++i){double s=std::sin(lat),n=a/std::sqrt(1-e2*s*s);alt=rho/std::cos(lat)-n;double next=std::atan2(p.z,rho*(1-e2*n/(n+alt)));if(std::abs(next-lat)<1e-15){lat=next;break;}lat=next;}
+  double s=std::sin(lat);alt=rho/std::cos(lat)-a/std::sqrt(1-e2*s*s);
+  return {lat*180/Pi,std::atan2(p.y,p.x)*180/Pi,alt};
+ }
 };
 struct Frame {
  Vec origin,east,north,up;

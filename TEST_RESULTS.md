@@ -1,23 +1,24 @@
-# Resultados — 2026-11-02
+# Testes executados — 2026-11-02
 
-Executado: `python -m unittest discover -s Tests -p "test_*.py" -v`.
-Resultado: 5 testes passaram, 0.065s na primeira execução.
-Cobertura: importação de segmento e prédio estimado, nós ausentes, tiles negativos, validação de raio, expansão/carregamento/descarregamento do conjunto de IDs e persistência em disco.
-Fixture OSM sintética: valida o importador; não prova correspondência com ruas reais.
+## C++ real, MSVC 14.38
+Comando: `powershell -ExecutionPolicy Bypass -File Tools/Environment/test_core.ps1`.
+Resultado da execução mais recente: **86 checks passed**, compilação e processo concluídos com exit 0.
+Cobertura: referências WGS84 equador/polo, ECEF↔ENU em double, inversão geográfica em 60 combinações de latitude/longitude/altitude incluindo grandes altitudes, gravidade radial e inverso do quadrado, base ortogonal, curvatura, IDs negativos/bordas, rebasing e frames vizinhos.
+Forças de veículo: suporte estático da suspensão, ausência de força de tração sem contato, amortecimento, aceleração/ré/frenagem, oposição ao deslizamento e círculo de atrito. São testes das funções usadas pelo carro, não validação de condução na Engine.
 
-Tentativa C++: MSVC cl.exe 14.41 localizado e invocado. Falha C1083 em `cmath`: instalação sem diretório include da biblioteca padrão.
-vcvars64.bat também falhou ao localizar vcvarsall.bat. Compilador instalado incompletamente.
-Tests/core_tests.cpp contém 15 verificações matemáticas, mas NÃO foram executadas.
-Não substituir a execução do C++ por uma cópia Python e alegar cobertura do mesmo binário.
+## Python e dados reais
+Comando: `python -m unittest discover -s Tests -p "test_*.py" -v`.
+Resultado: **10 testes passaram**, 26.983s na primeira execução ampliada.
+Cobertura: importador fixture, referências ausentes, seleção/cache/persistência, validação de raio, OSM regional real com marcos solicitados e IDs únicos, comparação com PROJ EPSG:4979→4978 <1 µm, continuidade DEM/geóide e reconstrução ECEF de bordas de tiles <0.1 mm, índices de malha válidos e ausência de IDs duplicados no conjunto gerado até a execução.
+Reexecução final com pacote completo: **11 testes passaram em 25.268s**. Todas as 963 bordas compartilhadas entre os 504 tiles foram reconstruídas em ECEF; maior desvio: **0.000013960 m** (aproximadamente 14 µm). Manifesto/origem e todos os índices/IDs de construções também foram validados.
+Avisos de depreciação affine/rasterio foram emitidos, sem falhas de teste.
 
-Matriz dos requisitos:
-1–5 coordenadas/precisão/gravidade: testes C++ escritos, bloqueados pelo MSVC incompleto.
-6 orientação personagem: não executado em Unreal.
-7 continuidade: IDs estáveis disponíveis; continuidade visual/geométrica não validada.
-8–9 importação ruas/construções: testes CPU passaram; geração 3D não validada.
-10 colisões: código de colisão presente, teste gráfico pendente.
-11 entrada/saída veículo: não implementado.
-12–13 tiles/persistência: testes standalone passaram; integração Unreal pendente.
-14–15 memória/desempenho: não medidos; não há Engine/cenário real executado.
+## Tentativas e problemas corrigidos
+MSVC original 14.41 falhou por ausência de cmath. O toolchain isolado 14.38 resolveu; biblioteca oldnames foi obtida do payload correspondente da mesma versão.
+Criação inicial da junction sem elevação recebeu acesso negado; script elevado foi autorizado pelo usuário e o caminho include/cmath foi verificado como existente depois.
+Overpass retornou 502/406/timeout; coleta real foi concluída pela API OSM, com 16 extratos limitados e merge por IDs.
+Primeira interpolação DEM/geóide falhou em bordas de arquivos; mosaico e margem do recorte corrigiram o caso, e testes de continuidade passaram.
 
-Nenhum build Unreal ou executável jogável foi produzido. Scripts de setup/build não executados.
+## Ainda não executado
+Compilação UHT/Unreal, smoke test PlayableSmoke, teste visual, colisões em runtime, direção/entrada/saída reais, desempenho/FPS/memória GPU e executável empacotado.
+Smoke automatizado escrito em Source/GTA_MUNDI/Private/Tests/PlayableSmoke.cpp e Tools/smoke_test.ps1; não declarar aprovado antes de ler relatório.

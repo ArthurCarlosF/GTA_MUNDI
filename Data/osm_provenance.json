@@ -1,0 +1,82 @@
+{
+  "bbox": [
+    -44.095,
+    -20.045,
+    -43.99,
+    -19.93
+  ],
+  "source": "https://api.openstreetmap.org/api/0.6/map",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://www.openstreetmap.org/copyright",
+  "files": [
+    {
+      "name": "industrial_0_0.osm",
+      "sha256": "30afab10ab12c39c5c760669ec87ab0ea7a02063b45d8bb366b454778a7ea3e5"
+    },
+    {
+      "name": "industrial_0_1.osm",
+      "sha256": "519bce7469319fa62568ade6d90d5ac872da91460ae5ef7a10f4de7800116df2"
+    },
+    {
+      "name": "industrial_0_2.osm",
+      "sha256": "98525aa97acd8c93c1b87c2bf6087f6daac72ce15407beaec53f331d7787fe9f"
+    },
+    {
+      "name": "industrial_0_3.osm",
+      "sha256": "d3ac18f0fd1bae20a7dc38b0c1ca1b6ab8cf645b416b9671d75c305502e55d3a"
+    },
+    {
+      "name": "industrial_1_0.osm",
+      "sha256": "046e848aa229e84c32de12de0404b68c607ebf113b0a17a3caf304c1d8597990"
+    },
+    {
+      "name": "industrial_1_1.osm",
+      "sha256": "2e10daec02b5478bb99dba89d83063f7fa95f309048b99af920775f07a0a2c5a"
+    },
+    {
+      "name": "industrial_1_2.osm",
+      "sha256": "e9941a68b90469b7964473aa0ec81d878ce1bba0d7e7e79ad067775dae5bf56b"
+    },
+    {
+      "name": "industrial_1_3.osm",
+      "sha256": "829f46460108766209642eb50e17b92bd836e1b6ff15037348d8d03349e795a1"
+    },
+    {
+      "name": "industrial_2_0.osm",
+      "sha256": "f4f60dc3973b2d1aa1f27c28359985a543b0fb0426d18a26f6e62058d76648a4"
+    },
+    {
+      "name": "industrial_2_1.osm",
+      "sha256": "4c8629a44cd51003e579f3df1c1388285e4152ea0e640f80600dcdbc9f590f8e"
+    },
+    {
+      "name": "industrial_2_2.osm",
+      "sha256": "45f81496955ccaac8981d070a001b407b6005a13f535e509d995915b5816108d"
+    },
+    {
+      "name": "industrial_2_3.osm",
+      "sha256": "ccaf917623f9d6cb16a5c18a9c18b8725e4873267ce73d5cef152a21f40292af"
+    },
+    {
+      "name": "industrial_3_0.osm",
+      "sha256": "abbc8a8bac34b2d57ae95d7f6dbd5fe9bd341593c41b6ddc469493b795ed4442"
+    },
+    {
+      "name": "industrial_3_1.osm",
+      "sha256": "58237d815f6d47867ffba4eaddcf82591c1b0dfac211e4e9b4a660930db048a2"
+    },
+    {
+      "name": "industrial_3_2.osm",
+      "sha256": "7bb79ef40971912c0a5022143a781f56ffba32b0ea3cd78afbe849cd1d54a77d"
+    },
+    {
+      "name": "industrial_3_3.osm",
+      "sha256": "5484349f653222a3b45dfed78185a7bd7d3eb5926d1333c36c389e06d88d67c6"
+    }
+  ],
+  "counts": {
+    "node": 111760,
+    "way": 19425,
+    "relation": 682
+  }
+}
