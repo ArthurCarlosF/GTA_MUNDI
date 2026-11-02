@@ -10,6 +10,7 @@ class GTA_MUNDI_API APlanetVehicle : public APawn {
  GENERATED_BODY()
 public:
  APlanetVehicle();virtual void Tick(float DeltaSeconds) override;
+ virtual void BeginPlay() override;
  virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
  bool Enter(APlanetCharacter* Character);void Exit();float SpeedKmh() const;
  void DriveInput(float GasValue,float SteerValue,bool Brake){Throttle=FMath::Clamp(GasValue,-1.f,1.f);Steering=FMath::Clamp(SteerValue,-1.f,1.f);Braking=Brake;}

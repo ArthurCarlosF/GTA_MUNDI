@@ -10,6 +10,7 @@ class GTA_MUNDI_API APlanetGameMode : public AGameModeBase {
  GENERATED_BODY()
 public:
  APlanetGameMode(); virtual void StartPlay() override;
+ virtual void Tick(float DeltaSeconds) override;
  FVector GravityAt(FVector LocalCm) const;
  FVector FromGeo(Planet::Geo Geo) const;
  Planet::Geo ToGeo(FVector LocalCm) const;
@@ -18,4 +19,7 @@ public:
  TUniquePtr<Planet::Frame> LocalFrame;
  UPROPERTY() TObjectPtr<AGeoWorldActor> GeoWorld;
  UPROPERTY() TObjectPtr<APlanetVehicle> Vehicle;
+private:
+ double PerformanceStart=0,PreviousFrame=0;
+ TArray<double> FrameSeconds;
 };

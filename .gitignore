@@ -10,6 +10,7 @@ __pycache__/
 Data/cache/
 Tests/core_tests.exe
 Dependencies/
+/Content/Characters/
 Data/raw/
 Data/generated/
 *.log

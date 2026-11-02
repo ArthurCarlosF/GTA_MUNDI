@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 W,H=1440,1550;WEST,SOUTH,EAST,NORTH=-44.095,-20.045,-43.99,-19.93
+if (ROOT/'Data/osm_provenance.json').exists():WEST,SOUTH,EAST,NORTH=json.loads((ROOT/'Data/osm_provenance.json').read_text(encoding='utf-8'))['bbox']
 im=Image.new('RGB',(W,H),'#101923');d=ImageDraw.Draw(im)
 fontpath='C:/Windows/Fonts/segoeui.ttf';boldpath='C:/Windows/Fonts/segoeuib.ttf'
 font=ImageFont.truetype(fontpath,22);small=ImageFont.truetype(fontpath,17);large=ImageFont.truetype(boldpath,42);label=ImageFont.truetype(boldpath,24)

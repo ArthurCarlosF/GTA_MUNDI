@@ -33,5 +33,9 @@ int main(){
  auto braking=tire(1000,500,-1,true,300000,.016,1200);check(braking.forward<0&&braking.right<0,"braking and lateral resistance oppose velocity");
  check(std::hypot(braking.forward,braking.right)<=300000*1.05+1e-8,"tire friction circle");
  auto airborne=tire(100,100,1,false,0,.016,1200);check(airborne.forward==0&&airborne.right==0,"no tire grip without ground contact");
+ check(tire(5000,0,1,false,300000,.016,1200).forward<0,"engine does not accelerate beyond forward speed limit");
+ check(tire(-1000,0,-1,false,300000,.016,1200).forward>0,"reverse speed limit");
+ check(enuToUnreal({0,1,0}).y==-1,"geographic north maps to Unreal negative Y");
+ check((unrealToEnu(enuToUnreal({123.,-456.,789.}))-Vec{123.,-456.,789.}).norm()<1e-12,"scene handedness roundtrip");
  std::cout<<checks<<" checks passed\n";
 }

@@ -11,6 +11,7 @@ ids={
  'Microsoft.VC.14.38.17.8.CRT.Headers.base',
  'Microsoft.VC.14.38.17.8.CRT.x64.Desktop.base',
  'Microsoft.VC.14.38.17.8.CRT.x64.OneCore.Desktop.base',
+ 'Microsoft.VC.14.38.17.8.CRT.x64.Store.base',
  'Microsoft.VC.14.38.17.8.Tools.HostX64.TargetX64.base',
  'Microsoft.VC.14.38.17.8.Tools.HostX64.TargetX64.Res.base',
 }

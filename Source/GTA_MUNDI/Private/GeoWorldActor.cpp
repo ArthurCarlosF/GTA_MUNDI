@@ -9,6 +9,8 @@
 #include "Serialization/JsonSerializer.h"
 #include "Materials/MaterialInterface.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/Pawn.h"
+#include "Engine/World.h"
 
 namespace {
 bool ReadJson(const FString& File,TSharedPtr<FJsonObject>& Out){FString S;return FFileHelper::LoadFileToString(S,*File)&&FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),Out)&&Out.IsValid();}
@@ -16,7 +18,7 @@ FVector JsonVector(const TArray<TSharedPtr<FJsonValue>>& A){return FVector(A[0]-
 void Section(UProceduralMeshComponent* Mesh,int32 Index,const TSharedPtr<FJsonObject>& Json,UMaterialInterface* Material){
  TArray<FVector> V;TArray<int32> I;TArray<FVector2D> UV;TArray<FColor> C;TArray<FVector> Normals;TArray<FProcMeshTangent> Tangents;
  auto Color=Json->GetArrayField(TEXT("color"));FColor Tint(uint8(Color[0]->AsNumber()),uint8(Color[1]->AsNumber()),uint8(Color[2]->AsNumber()));
- for(const auto& Item:Json->GetArrayField(TEXT("vertices"))){FVector P=JsonVector(Item->AsArray())*100;V.Add(P);UV.Add(FVector2D(P.X/500,P.Y/500));C.Add(Tint);}
+ for(const auto& Item:Json->GetArrayField(TEXT("vertices"))){FVector E=JsonVector(Item->AsArray());auto U=Planet::enuToUnreal({E.X,E.Y,E.Z});FVector P=FVector(U.x,U.y,U.z)*100;V.Add(P);UV.Add(FVector2D(P.X/500,P.Y/500));C.Add(Tint);}
  for(const auto& Item:Json->GetArrayField(TEXT("indices")))I.Add(int32(Item->AsNumber()));
  if(V.Num()==0||I.Num()==0)return;
  UKismetProceduralMeshLibrary::CalculateTangentsForMesh(V,I,UV,Normals,Tangents);
@@ -39,9 +41,9 @@ void AGeoWorldActor::LoadTile(const FTile& T){
  auto Actor=GetWorld()->SpawnActor<AActor>();
  auto Root=NewObject<USceneComponent>(Actor);Actor->SetRootComponent(Root);Root->RegisterComponent();
  FVector Position=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Planet::Frame TileFrame(Mode->Earth,{T.Anchor.X,T.Anchor.Y,T.Anchor.Z});
- auto Axis=[this](Planet::Vec V){auto L=Mode->LocalFrame->localVector(V);return FVector(L.x,L.y,L.z);};
+ auto Axis=[this](Planet::Vec V){auto L=Planet::enuToUnreal(Mode->LocalFrame->localVector(V));return FVector(L.x,L.y,L.z);};
  FQuat Rotation=FRotationMatrix::MakeFromXZ(Axis(TileFrame.east),Axis(TileFrame.up)).ToQuat();Actor->SetActorLocationAndRotation(Position,Rotation);
- auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->bUseAsyncCooking=true;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+ auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->bUseAsyncCooking=Loaded.Num()>0;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
  int Index=0;for(const auto& S:Data->GetArrayField(TEXT("sections")))Section(Terrain,Index++,S->AsObject(),Material);
  TArray<TWeakObjectPtr<AActor>> ChildActors;
  for(const auto& Entry:Data->GetArrayField(TEXT("buildings"))){auto J=Entry->AsObject();FString Id=J->GetStringField(TEXT("id"));if(Removed.Contains(Id))continue;

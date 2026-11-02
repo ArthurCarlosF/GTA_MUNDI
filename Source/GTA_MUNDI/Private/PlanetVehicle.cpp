@@ -5,15 +5,20 @@
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InputComponent.h"
+#include "Engine/StaticMesh.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Camera/CameraComponent.h"
 #include "UObject/ConstructorHelpers.h"
+#include "Engine/World.h"
 APlanetVehicle::APlanetVehicle(){
  PrimaryActorTick.bCanEverTick=true;PrimaryActorTick.TickGroup=TG_PrePhysics;
+ bUseControllerRotationPitch=false;bUseControllerRotationYaw=false;bUseControllerRotationRoll=false;
+ Braking=true;
  Chassis=CreateDefaultSubobject<UBoxComponent>(TEXT("Chassis"));SetRootComponent(Chassis);Chassis->SetBoxExtent(FVector(205,92,38));Chassis->SetCollisionProfileName(TEXT("PhysicsActor"));
- Chassis->SetSimulatePhysics(true);Chassis->SetEnableGravity(false);Chassis->SetMassOverrideInKg(NAME_None,1200,true);Chassis->SetLinearDamping(.06);Chassis->SetAngularDamping(1.5);
+ Chassis->SetSimulatePhysics(true);Chassis->SetEnableGravity(false);Chassis->SetLinearDamping(.06);Chassis->SetAngularDamping(1.5);
  static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
  static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
  auto Body=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Body"));Body->SetupAttachment(Chassis);Body->SetStaticMesh(Cube.Object);Body->SetRelativeScale3D(FVector(4.1,1.84,.76));Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -22,8 +27,19 @@ APlanetVehicle::APlanetVehicle(){
  auto Arm=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));Arm->SetupAttachment(Chassis);Arm->SetRelativeLocation(FVector(0,0,120));Arm->TargetArmLength=850;Arm->bUsePawnControlRotation=true;
  auto Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));Camera->SetupAttachment(Arm);
 }
+void APlanetVehicle::BeginPlay(){Super::BeginPlay();Chassis->SetMassOverrideInKg(NAME_None,1200,true);Chassis->SetCenterOfMass(FVector(0,0,-20));}
 void APlanetVehicle::Tick(float dt){
  Super::Tick(dt);auto Mode=GetWorld()->GetAuthGameMode<APlanetGameMode>();if(!Mode||dt<=0)return;
+ auto PC=GetWorld()->GetFirstPlayerController();auto PlayerPawn=PC?PC->GetPawn():nullptr;
+ // Parked bodies sleep before their ground tile unloads; wake only after ground returns.
+ if(!Driver&&PlayerPawn&&FVector::Dist2D(GetActorLocation(),PlayerPawn->GetActorLocation())>160000){
+  if(Chassis->IsSimulatingPhysics()){Chassis->SetPhysicsLinearVelocity(FVector::ZeroVector);Chassis->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);Chassis->SetSimulatePhysics(false);}return;
+ }
+ if(!Chassis->IsSimulatingPhysics()){
+  FVector Up=-Mode->GravityAt(GetActorLocation()).GetSafeNormal();FHitResult Ground;FCollisionQueryParams WakeParams(SCENE_QUERY_STAT(VehicleWake),false,this);if(PlayerPawn)WakeParams.AddIgnoredActor(PlayerPawn);
+  if(!GetWorld()->LineTraceSingleByChannel(Ground,GetActorLocation()+Up*100,GetActorLocation()-Up*400,ECC_Visibility,WakeParams))return;
+  Chassis->SetSimulatePhysics(true);
+ }
  FVector Gravity=Mode->GravityAt(GetActorLocation()),Up=-Gravity.GetSafeNormal();Chassis->AddForce(Gravity*Chassis->GetMass());
  // Four suspension rays and tire forces on Unreal Chaos rigid bodies. No global gravity assumption.
  FCollisionQueryParams Params(SCENE_QUERY_STAT(VehicleSuspension),false,this);if(Driver)Params.AddIgnoredActor(Driver);
@@ -50,14 +66,23 @@ void APlanetVehicle::Recover(){auto Mode=GetWorld()->GetAuthGameMode<APlanetGame
  SetActorRotation(FRotationMatrix::MakeFromXZ(FVector::VectorPlaneProject(GetActorForwardVector(),Up).GetSafeNormal(),Up).ToQuat(),ETeleportType::TeleportPhysics);SetActorLocation(GetActorLocation()+Up*250,false,nullptr,ETeleportType::TeleportPhysics);Chassis->SetPhysicsLinearVelocity(FVector::ZeroVector);Chassis->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 }
 bool APlanetVehicle::Enter(APlanetCharacter* C){if(!C||Driver||FVector::Dist(C->GetActorLocation(),GetActorLocation())>500)return false;
- auto PC=Cast<APlayerController>(C->GetController());if(!PC)return false;Driver=C;Braking=false;C->GetCharacterMovement()->DisableMovement();C->SetActorHiddenInGame(true);C->SetActorEnableCollision(false);PC->Possess(this);return true;
+ auto PC=Cast<APlayerController>(C->GetController());if(!PC)return false;Driver=C;Throttle=Steering=0;Braking=false;C->GetCharacterMovement()->DisableMovement();C->SetActorHiddenInGame(true);C->SetActorEnableCollision(false);PC->Possess(this);return true;
 }
 void APlanetVehicle::Exit(){if(!Driver)return;auto PC=Cast<APlayerController>(GetController());if(!PC)return;
- FVector Up=GetActorUpVector();FCollisionQueryParams Params(SCENE_QUERY_STAT(VehicleExit),false,this);Params.AddIgnoredActor(Driver);
- for(float Side:{1.f,-1.f}){FVector Candidate=GetActorLocation()+GetActorRightVector()*Side*220;FHitResult Floor;
-  if(!GetWorld()->LineTraceSingleByChannel(Floor,Candidate+Up*300,Candidate-Up*400,ECC_Visibility,Params))continue;
-  FVector P=Floor.ImpactPoint+Up*100;FQuat Q=FRotationMatrix::MakeFromXZ(GetActorForwardVector(),Up).ToQuat();
-  if(GetWorld()->OverlapBlockingTestByChannel(P,Q,ECC_Pawn,FCollisionShape::MakeCapsule(42,96),Params))continue;
+ auto Mode=GetWorld()->GetAuthGameMode<APlanetGameMode>();if(!Mode)return;
+ FVector Up=-Mode->GravityAt(GetActorLocation()).GetSafeNormal();FVector Forward=FVector::VectorPlaneProject(GetActorForwardVector(),Up).GetSafeNormal();
+ if(Forward.IsNearlyZero())Forward=FVector::VectorPlaneProject(Driver->GetActorForwardVector(),Up).GetSafeNormal();
+ FVector Right=FVector::CrossProduct(Up,Forward).GetSafeNormal();FQuat Q=FRotationMatrix::MakeFromXZ(Forward,Up).ToQuat();
+ FCollisionQueryParams Params(SCENE_QUERY_STAT(VehicleExit),false,this);Params.AddIgnoredActor(Driver);
+ float HalfHeight=Driver->GetCapsuleComponent()->GetScaledCapsuleHalfHeight(),Radius=Driver->GetCapsuleComponent()->GetScaledCapsuleRadius();
+ FCollisionShape Shape=FCollisionShape::MakeCapsule(Radius,HalfHeight);
+ TArray<FVector> Directions={Right,-Right,-Forward,Forward,(Right-Forward).GetSafeNormal(),(-Right-Forward).GetSafeNormal(),(Right+Forward).GetSafeNormal(),(-Right+Forward).GetSafeNormal()};
+ for(float Distance:{300.f,400.f,500.f})for(FVector Direction:Directions){FVector Candidate=GetActorLocation()+Direction*Distance;FHitResult Floor;
+  if(!GetWorld()->LineTraceSingleByChannel(Floor,Candidate+Up*400,Candidate-Up*800,ECC_Visibility,Params))continue;
+  if(FVector::DotProduct(Floor.ImpactNormal,Up)<Driver->GetCharacterMovement()->GetWalkableFloorZ())continue;
+  FVector P=Floor.ImpactPoint+Up*(HalfHeight+12);
+  if(GetWorld()->OverlapBlockingTestByChannel(P,Q,ECC_Pawn,Shape,Params))continue;
+  FHitResult Obstruction;if(GetWorld()->SweepSingleByChannel(Obstruction,GetActorLocation()+Up*(HalfHeight+80),P,Q,ECC_Pawn,Shape,Params))continue;
   auto C=Driver;Driver=nullptr;C->SetActorLocationAndRotation(P,Q);C->SetActorHiddenInGame(false);C->SetActorEnableCollision(true);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);PC->Possess(C);Throttle=Steering=0;Braking=true;return;
  }
 }

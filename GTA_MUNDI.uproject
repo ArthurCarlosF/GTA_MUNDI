@@ -3,6 +3,7 @@
   "EngineAssociation": "5.5",
   "Category": "Games",
   "Description": "Planetary geographic exploration foundation",
+  "DisableEnginePluginsByDefault": true,
   "Modules": [
     {
       "Name": "GTA_MUNDI",
@@ -11,6 +12,15 @@
     }
   ],
   "Plugins": [
+    {"Name":"AnimationData","Enabled":true},
+    {"Name":"ACLPlugin","Enabled":true},
+    {"Name":"ControlRig","Enabled":true},
+    {"Name":"ControlRigSpline","Enabled":true},
+    {"Name":"FullBodyIK","Enabled":true},
+    {"Name":"IKRig","Enabled":true},
+    {"Name":"EnhancedInput","Enabled":true},
+    {"Name":"ContentBrowserAssetDataSource","Enabled":true},
+    {"Name":"ContentBrowserClassDataSource","Enabled":true},
     {
       "Name": "EditorScriptingUtilities",
       "Enabled": true

@@ -18,6 +18,8 @@ from disk_guard import check,ROOT
 
 STEP=.005;N=32
 SOUTH,WEST,NORTH,EAST=-20.045,-44.095,-19.93,-43.99
+if (ROOT/'Data/osm_provenance.json').exists():
+    WEST,SOUTH,EAST,NORTH=json.loads((ROOT/'Data/osm_provenance.json').read_text(encoding='utf-8'))['bbox']
 def key(lat,lon):return math.floor(lat/STEP),math.floor(lon/STEP)
 def ecef(lat,lon,h):
     t=np.radians(lat);l=np.radians(lon);a=6378137.;f=1/298.257223563;e2=f*(2-f);v=a/np.sqrt(1-e2*np.sin(t)**2)

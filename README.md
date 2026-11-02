@@ -17,6 +17,7 @@ setup_unreal compila, cria material de cores por vértice e salva o mapa Bootstr
 ## Controles
 WASD: andar/dirigir. Mouse: câmera. Shift: correr. Espaço: pular/frear. E: entrar/sair do carro. R: recuperar personagem/carro. F: remover construção apontada, alteração persistida.
 Console: `ExpandWorld 10000`, `Visit Tirol`, `Visit Lindeia`, `SaveWorld`. Visit é ferramenta de desenvolvimento e pode posicionar o jogador sobre um marco; não é navegação final.
+Para adicionar fonte geográfica além do pacote atual: `powershell -ExecutionPolicy Bypass -File Tools/expand_world.ps1 -RadiusMeters 12000`. A ferramenta preserva a cobertura anterior e os IDs, baixa apenas via cache limitado e recompila as regiões offline. Reinicie o jogo após atualizar o pacote. A ferramenta inicial limita esse fluxo a 12 km; áreas maiores exigem extratos regionais apropriados.
 
 ## Dados reais
 A coleta cobre Cidade Industrial, Itaú Power Shopping, ViaShopping Barreiro, Lindéia, Barreiro, Tirol, Jatobá e arredores. O ponto de início é uma rua mapeada próxima ao rótulo OSM Cidade Industrial. Não representa um endereço pessoal informado pelo usuário.

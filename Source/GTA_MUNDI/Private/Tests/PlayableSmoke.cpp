@@ -8,11 +8,19 @@
 #include "PlanetGameMode.h"
 #include "GeoWorldActor.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/PlayerInput.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 class FPlayableSmokeCommand : public IAutomationLatentCommand {
  FAutomationTestBase* Test;int Phase=0;double Started=FPlatformTime::Seconds(),PhaseStarted=Started;
  TWeakObjectPtr<APlanetCharacter> Character;TWeakObjectPtr<APlanetGameMode> Mode;FVector Before=FVector::ZeroVector;
+ float BeforeBrakeSpeed=0;
+ void SetDrivingKeys(APlayerController* PC,int Gas,bool Right,bool Brake){
+  PC->InputKey(FInputKeyParams(EKeys::W,Gas>0?IE_Pressed:IE_Released,Gas>0?1.:0.));
+  PC->InputKey(FInputKeyParams(EKeys::S,Gas<0?IE_Pressed:IE_Released,Gas<0?1.:0.));
+  PC->InputKey(FInputKeyParams(EKeys::D,Right?IE_Pressed:IE_Released,Right?1.:0.));
+  PC->InputKey(FInputKeyParams(EKeys::SpaceBar,Brake?IE_Pressed:IE_Released,Brake?1.:0.));
+ }
 public:
  explicit FPlayableSmokeCommand(FAutomationTestBase* InTest):Test(InTest){}
  virtual bool Update() override {
@@ -36,14 +44,31 @@ public:
    if(Now-PhaseStarted<2)return false;
    C->SetActorLocation(Car->GetActorLocation()+Car->GetActorRightVector()*260+FVector(0,0,100));
    Test->TestTrue(TEXT("Enter vehicle"),Car->Enter(C));Test->TestTrue(TEXT("Controller possesses vehicle"),PC->GetPawn()==Car);
-   Before=Car->GetActorLocation();Car->DriveInput(1,0,false);Phase=4;PhaseStarted=Now;break;
+   Before=Car->GetActorLocation();SetDrivingKeys(PC,1,false,false);Phase=4;PhaseStarted=Now;break;
   case 4:
    if(Now-PhaseStarted<1.5)return false;
    Test->TestTrue(TEXT("Vehicle accelerates on mapped road"),FVector::Dist(Before,Car->GetActorLocation())>50&&Car->SpeedKmh()>1);
-   Car->DriveInput(0,0,true);Phase=5;PhaseStarted=Now;break;
+   BeforeBrakeSpeed=Car->SpeedKmh();SetDrivingKeys(PC,0,false,true);Phase=5;PhaseStarted=Now;break;
   case 5:
    if(Now-PhaseStarted<2)return false;
-   Car->Exit();Test->TestTrue(TEXT("Exit vehicle restores character possession"),PC->GetPawn()==C);
+   Test->TestTrue(TEXT("Vehicle brakes"),Car->SpeedKmh()<BeforeBrakeSpeed);
+   SetDrivingKeys(PC,-1,false,false);Phase=6;PhaseStarted=Now;break;
+  case 6:
+   if(Now-PhaseStarted<1.5)return false;
+   Test->TestTrue(TEXT("Reverse produces backwards velocity"),FVector::DotProduct(Car->GetVelocity(),Car->GetActorForwardVector())<-20);
+   SetDrivingKeys(PC,0,false,true);Phase=7;PhaseStarted=Now;break;
+  case 7:
+   if(Now-PhaseStarted<1.5)return false;
+   Before=Car->GetActorForwardVector();SetDrivingKeys(PC,1,true,false);Phase=8;PhaseStarted=Now;break;
+  case 8:
+   if(Now-PhaseStarted<4)return false;
+   Test->AddInfo(FString::Printf(TEXT("Steering measured %.2f degrees at %.2f km/h"),FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Before,Car->GetActorForwardVector()),-1.,1.))),Car->SpeedKmh()));
+   Test->TestTrue(TEXT("Steering changes vehicle direction"),FVector::DotProduct(Before,Car->GetActorForwardVector())<.999);
+   Test->TestTrue(TEXT("Vehicle remains upright while steering"),FVector::DotProduct(Car->GetActorUpVector(),-Mode->GravityAt(Car->GetActorLocation()).GetSafeNormal())>.75);
+   SetDrivingKeys(PC,0,false,true);Phase=9;PhaseStarted=Now;break;
+  case 9:
+   if(Now-PhaseStarted<2)return false;
+   SetDrivingKeys(PC,0,false,false);Car->Exit();Test->TestTrue(TEXT("Exit vehicle restores character possession"),PC->GetPawn()==C);
    Test->TestFalse(TEXT("Character visible after exit"),C->IsHidden());Test->TestTrue(TEXT("Character collision restored"),C->GetActorEnableCollision());
    return true;
   }return false;

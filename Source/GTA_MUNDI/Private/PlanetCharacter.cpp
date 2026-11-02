@@ -3,14 +3,20 @@
 #include "PlanetVehicle.h"
 #include "GeoWorldActor.h"
 #include "GameFramework/PlayerController.h"
+#include "Engine/World.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InputComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Animation/AnimInstance.h"
 #include "UObject/ConstructorHelpers.h"
 APlanetCharacter::APlanetCharacter(){
  PrimaryActorTick.bCanEverTick=true; bUseControllerRotationYaw=false;
- auto Arm=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm")); Arm->SetupAttachment(RootComponent); Arm->TargetArmLength=500; Arm->bUsePawnControlRotation=true;
+ auto Arm=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm")); Arm->SetupAttachment(RootComponent);Arm->SetRelativeLocation(FVector(0,0,65));Arm->TargetArmLength=500; Arm->bUsePawnControlRotation=true;
  auto Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));Camera->SetupAttachment(Arm);
  auto Visual=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PlaceholderBody")); Visual->SetupAttachment(RootComponent);
  static ConstructorHelpers::FObjectFinder<UStaticMesh> Shape(TEXT("/Engine/BasicShapes/Cube.Cube"));
@@ -21,6 +27,13 @@ APlanetCharacter::APlanetCharacter(){
  for(auto Limb:{LeftArm,RightArm,LeftLeg,RightLeg}){Limb->SetupAttachment(RootComponent);Limb->SetStaticMesh(Shape.Object);Limb->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
  LeftArm->SetRelativeLocation(FVector(0,-32,12));RightArm->SetRelativeLocation(FVector(0,32,12));LeftArm->SetRelativeScale3D(FVector(.14,.14,.62));RightArm->SetRelativeScale3D(FVector(.14,.14,.62));
  LeftLeg->SetRelativeLocation(FVector(0,-13,-56));RightLeg->SetRelativeLocation(FVector(0,13,-56));LeftLeg->SetRelativeScale3D(FVector(.18,.18,.67));RightLeg->SetRelativeScale3D(FVector(.18,.18,.67));
+ static ConstructorHelpers::FObjectFinder<USkeletalMesh> Manny(TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"));
+ static ConstructorHelpers::FClassFinder<UAnimInstance> Animation(TEXT("/Game/Characters/Mannequins/Animations/ABP_Manny"));
+ if(Manny.Succeeded()){
+  GetMesh()->SetSkeletalMesh(Manny.Object);GetMesh()->SetRelativeLocation(FVector(0,0,-90));GetMesh()->SetRelativeRotation(FRotator(0,-90,0));
+  if(Animation.Succeeded())GetMesh()->SetAnimInstanceClass(Animation.Class);
+  Visual->SetHiddenInGame(true);Head->SetHiddenInGame(true);for(auto Limb:{LeftArm,RightArm,LeftLeg,RightLeg})Limb->SetHiddenInGame(true);
+ }
  GetCharacterMovement()->bOrientRotationToMovement=true;GetCharacterMovement()->MaxWalkSpeed=450;GetCharacterMovement()->JumpZVelocity=450;
 }
 void APlanetCharacter::Tick(float dt){Super::Tick(dt);

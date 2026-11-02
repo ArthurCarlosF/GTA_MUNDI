@@ -1,0 +1,12 @@
+{
+  "scope": "Python JSON input loading for initial streaming envelope; NOT Unreal frame time or GPU memory",
+  "tiles": 28,
+  "buildings": 301,
+  "vertices": 269555,
+  "triangles": 139377,
+  "json_bytes": 16883170,
+  "read_parse_seconds": 6.96916710000005,
+  "python_traced_peak_bytes": 59263574,
+  "world_tiles": 504,
+  "world_buildings": 3442
+}

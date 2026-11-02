@@ -13,6 +13,11 @@ if material is None:
     unreal.MaterialEditingLibrary.connect_material_property(rough,'',unreal.MaterialProperty.MP_ROUGHNESS)
     unreal.MaterialEditingLibrary.recompile_material(material)
     unreal.EditorAssetLibrary.save_asset(path)
-unreal.EditorLevelLibrary.new_level('/Game/Maps/Bootstrap')
-unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,0,250),unreal.Rotator(0,0,0))
+unreal.EditorAssetLibrary.make_directory('/Game/Maps')
+if unreal.EditorAssetLibrary.does_asset_exist('/Game/Maps/Bootstrap'):
+    unreal.EditorLoadingAndSavingUtils.load_map('/Game/Maps/Bootstrap')
+elif not unreal.EditorLevelLibrary.new_level('/Game/Maps/Bootstrap'):
+    raise RuntimeError('Could not create Bootstrap map')
+if not any(isinstance(a,unreal.PlayerStart) for a in unreal.EditorLevelLibrary.get_all_level_actors()):
+    unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,0,250),unreal.Rotator(0,0,0))
 unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)

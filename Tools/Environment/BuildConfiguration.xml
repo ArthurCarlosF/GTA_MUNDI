@@ -3,7 +3,11 @@
   <BuildConfiguration>
     <MaxParallelActions>2</MaxParallelActions>
     <bAllowUBAExecutor>false</bAllowUBAExecutor>
+    <bAllowUBALocalExecutor>false</bAllowUBALocalExecutor>
   </BuildConfiguration>
+  <ParallelExecutor>
+    <ProcessPriority>AboveNormal</ProcessPriority>
+  </ParallelExecutor>
   <WindowsPlatform>
     <Compiler>VisualStudio2022</Compiler>
     <CompilerVersion>14.38.33130</CompilerVersion>

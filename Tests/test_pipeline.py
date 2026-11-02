@@ -3,6 +3,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Tools'))
 from geoworld import convert
 from world_cache import WorldCache
+from download_region import expanded_bounds
 class PipelineTests(unittest.TestCase):
  def test_import(self):
   with tempfile.TemporaryDirectory() as d:
@@ -23,4 +24,8 @@ class PipelineTests(unittest.TestCase):
  def test_radius_validation(self):
   with tempfile.TemporaryDirectory() as d:
    with self.assertRaises(ValueError):WorldCache(d).expand(0,0,-1)
+ def test_expansion_preserves_previous_coverage(self):
+  previous=(-44.1,-20.05,-43.99,-19.93);b=expanded_bounds(1000,-19.96,-44.02,previous);self.assertEqual(b,previous)
+  b=expanded_bounds(12000,-19.96,-44.02,previous);self.assertLess(b[0],previous[0]);self.assertLess(b[1],previous[1]);self.assertGreater(b[2],previous[2]);self.assertGreater(b[3],previous[3])
+  with self.assertRaises(ValueError):expanded_bounds(0,-19,-44)
 if __name__=='__main__':unittest.main()

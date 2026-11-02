@@ -2,7 +2,7 @@
 
 ## C++ real, MSVC 14.38
 Comando: `powershell -ExecutionPolicy Bypass -File Tools/Environment/test_core.ps1`.
-Resultado da execução mais recente: **86 checks passed**, compilação e processo concluídos com exit 0.
+Resultado da execução mais recente: **90 checks passed**, compilação e processo concluídos com exit 0. Os limites de velocidade de avanço e ré também foram verificados.
 Cobertura: referências WGS84 equador/polo, ECEF↔ENU em double, inversão geográfica em 60 combinações de latitude/longitude/altitude incluindo grandes altitudes, gravidade radial e inverso do quadrado, base ortogonal, curvatura, IDs negativos/bordas, rebasing e frames vizinhos.
 Forças de veículo: suporte estático da suspensão, ausência de força de tração sem contato, amortecimento, aceleração/ré/frenagem, oposição ao deslizamento e círculo de atrito. São testes das funções usadas pelo carro, não validação de condução na Engine.
 
@@ -19,6 +19,12 @@ Criação inicial da junction sem elevação recebeu acesso negado; script eleva
 Overpass retornou 502/406/timeout; coleta real foi concluída pela API OSM, com 16 extratos limitados e merge por IDs.
 Primeira interpolação DEM/geóide falhou em bordas de arquivos; mosaico e margem do recorte corrigiram o caso, e testes de continuidade passaram.
 
-## Ainda não executado
-Compilação UHT/Unreal, smoke test PlayableSmoke, teste visual, colisões em runtime, direção/entrada/saída reais, desempenho/FPS/memória GPU e executável empacotado.
-Smoke automatizado escrito em Source/GTA_MUNDI/Private/Tests/PlayableSmoke.cpp e Tools/smoke_test.ps1; não declarar aprovado antes de ler relatório.
+## Execução na Unreal 5.5.4
+A instalação terminou em D:\UE_5.5. O projeto compilou e ligou com sucesso; Bootstrap.umap e o material procedural foram salvos. AnimationData/ACL foram habilitados para os assets oficiais Manny, corrigindo a inicialização.
+O teste PlayableSmoke já executou caminhada, salto, gravidade radial, entrada, posse, colisões e desembarque. A primeira falha de desembarque foi corrigida procurando uma posição livre na direção radial. O teste de direção ainda não está aprovado: as chamadas diretas de entrada eram sobrescritas pelos eixos de teclado a cada frame. A versão atual usa eventos reais de teclas mantidas e está em recompilação.
+O relatório mais recente anterior à correção acusou falhas de aceleração e curva. Não declarar condução validada antes de obter um novo relatório Success.
+Teste visual, benchmark Unreal e executável empacotado permanecem pendentes.
+Expansão: seis testes de pipeline passaram após a adição do planejador de cobertura. `Tools/expand_world.ps1 -RadiusMeters 1000` foi executado e preservou o pacote existente ao reconhecer que o raio já estava coberto; não foi baixada uma nova área nesse teste.
+Benchmark de entrada inicial executado: 28 tiles, 301 prédios, 269555 vértices, 139377 triângulos, 16883170 bytes JSON, 6.969s para ler/parsear com tracemalloc, pico Python 59263574 bytes. Não é FPS nem memória Unreal; relatório em Artifacts/scene_input_benchmark.json.
+
+Novo relatório: GTA_MUNDI.PlayableSmoke = Success, 02/11/2026 19:23:53 (São Paulo). Acelerou, freou, fez ré e curva (162.03 graus, 41.74 km/h ao fim), permaneceu na vertical, desembarcou e restaurou posse/visibilidade/colisão. Entradas de condução foram eventos reais do PlayerController. Relatório em Saved/TestReports/index.json.

@@ -11,6 +11,9 @@ struct Vec { double x,y,z;
  double norm() const{return std::sqrt(dot(*this));}
 };
 struct Geo {double lat,lon,alt;};
+// ENU is right-handed; Unreal uses East/South/Up for a left-handed scene.
+inline Vec enuToUnreal(Vec v){return {v.x,-v.y,v.z};}
+inline Vec unrealToEnu(Vec v){return {v.x,-v.y,v.z};}
 struct Body {
  double a=6378137.0, inverseFlattening=298.257223563, mu=3.986004418e14;
  Vec ecef(Geo p) const {

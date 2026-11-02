@@ -1,8 +1,15 @@
 param([string]$EngineRoot='D:\UE_5.5')
 $ErrorActionPreference='Stop'
+. "$PSScriptRoot\Environment\project_environment.ps1"
 $Project=Join-Path $PSScriptRoot '..\GTA_MUNDI.uproject'
 python "$PSScriptRoot\disk_guard.py"
 if ($LASTEXITCODE -ne 0) {throw '50 GiB storage reserve reached'}
 if (!(Test-Path "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat")) {throw 'Engine installation not ready'}
 & "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -map=/Game/Maps/Bootstrap -stage -pak -archive "-archivedirectory=$PSScriptRoot\..\Build"
 if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
+$Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$Packaged=Join-Path $Root 'Build\Windows\GTA_MUNDI'
+if (Test-Path $Packaged) {
+ Copy-Item -LiteralPath "$Root\CREDITS.md" -Destination "$Packaged\CREDITS.md" -Force
+ Copy-Item -LiteralPath "$Root\Data\Copernicus_DEM_License.pdf" -Destination "$Packaged\Copernicus_DEM_License.pdf" -Force
+}
