@@ -1,0 +1,11 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+*.sln
+*.obj
+__pycache__/
+Data/cache/
+Tests/core_tests.exe

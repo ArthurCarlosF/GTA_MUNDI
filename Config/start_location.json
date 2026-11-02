@@ -1,0 +1,13 @@
+{
+  "configured": false,
+  "latitude": null,
+  "longitude": null,
+  "altitude_ellipsoid_m": null,
+  "radius_m": 250,
+  "test_region": "Synthetic equatorial test area; NOT Contagem or user street",
+  "test_origin": {
+    "latitude": 0,
+    "longitude": 0,
+    "altitude_ellipsoid_m": 0
+  }
+}
