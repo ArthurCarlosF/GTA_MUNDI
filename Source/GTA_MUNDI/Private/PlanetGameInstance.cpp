@@ -3,6 +3,7 @@
 #include "Engine/NetDriver.h"
 #include "Engine/NetworkDelegates.h"
 #include "HAL/FileManager.h"
+#include "HAL/PlatformMisc.h"
 #include "HAL/PlatformProcess.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
@@ -21,6 +22,19 @@ void UPlanetGameInstance::Init(){
  if(Data->TryGetStringField(TEXT("key"),Hex)&&PlanetLogin::DecodeKey(Hex,ClientKey)){
   if(!IFileManager::Get().Delete(*Path,false,true,true))ClientKey.Reset();
  }
+}
+void UPlanetGameInstance::StartGameInstance(){
+ if(FParse::Param(FCommandLine::Get(),TEXT("HeadlessHost"))){
+  // The Windows game can host with ?listen. Remove the viewport's local player before the map opens.
+  for(int32 Index=GetNumLocalPlayers()-1;Index>=0;--Index){
+   if(!RemoveLocalPlayer(GetLocalPlayerByIndex(Index))){
+    UE_LOG(LogTemp,Error,TEXT("Headless host could not remove its local player"));
+    FPlatformMisc::RequestExit(false);
+    return;
+   }
+  }
+ }
+ Super::StartGameInstance();
 }
 void UPlanetGameInstance::ReceivedNetworkEncryptionToken(const FString& Token,const FOnEncryptionKeyResponse& Delegate){
  PlanetLogin::FTicket Ticket;FString Path;

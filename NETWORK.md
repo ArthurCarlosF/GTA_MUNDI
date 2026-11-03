@@ -1,6 +1,6 @@
 # Servidor GTA MUNDI no próprio computador
 
-O modo de rede foi implementado para um servidor dedicado neste PC e até oito jogadores. O modo sozinho continua acessível por `INICIAR_JOGO.cmd`. A validação do pacote, da sessão com dois clientes e da conexão pela internet deve ser registrada em `TEST_RESULTS.md` antes de anunciar a entrega.
+O modo de rede inicia um anfitrião sem interface ou jogador local neste PC e aceita até oito jogadores. O modo sozinho continua acessível por `INICIAR_JOGO.cmd`. O pacote passou na sessão criptografada com dois clientes neste PC. `TEST_RESULTS.md` registra o alcance de cada teste.
 
 1. Depois de construir o pacote Windows, abra `INICIAR_SERVIDOR.cmd` no PC anfitrião. O convite usa o IPv4 local. Para divulgar um endereço externo, execute `INICIAR_SERVIDOR.cmd -AdvertisedHost ENDERECO_PUBLICO`. Nessa configuração, `servidor-lan.json` contém o convite para a rede local.
 2. Entregue aos jogadores a distribuição `Build/Windows` e o arquivo público `Saved/Network/servidor.json`. Eles abrem `GTA_MUNDI_Entrar.exe`, carregam o convite, criam uma conta ou entram com uma existente e iniciam o jogo. Para restringir novos cadastros, reinicie o servidor com `-ClosedRegistration`.

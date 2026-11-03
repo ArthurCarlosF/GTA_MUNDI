@@ -1,11 +1,16 @@
-param([string]$EngineRoot='D:\UE_5.5')
+param([string]$EngineRoot='D:\UE_5.5',[switch]$ReuseCooked)
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot\Environment\project_environment.ps1"
 $Project=Join-Path $PSScriptRoot '..\GTA_MUNDI.uproject'
 python "$PSScriptRoot\disk_guard.py"
 if ($LASTEXITCODE -ne 0) {throw '50 GiB storage reserve reached'}
 if (!(Test-Path "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat")) {throw 'Engine installation not ready'}
-& "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -iterate -map=/Game/Maps/Bootstrap -stage -pak -prereqs -archive "-archivedirectory=$PSScriptRoot\..\Build" '-ubtargs=-Compiler=VisualStudio2022 -CompilerVersion=14.38.33130 -MaxParallelActions=1 -NoUBA -NoUBALocal'
+$CookArgs=@('-cook','-iterate')
+if ($ReuseCooked) {
+ if (!(Test-Path -LiteralPath "$TaskProjectRoot\Saved\Cooked\Windows\GTA_MUNDI\AssetRegistry.bin")) {throw 'No existing Windows cook to reuse'}
+ $CookArgs=@('-skipcook')
+}
+& "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build @CookArgs -map=/Game/Maps/Bootstrap -stage -pak -prereqs -archive "-archivedirectory=$PSScriptRoot\..\Build" '-ubtargs=-Compiler=VisualStudio2022 -CompilerVersion=14.38.33130 -MaxParallelActions=1 -NoUBA -NoUBALocal'
 if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $Packaged=Join-Path $Root 'Build\Windows\GTA_MUNDI'

@@ -49,7 +49,7 @@ try {
  $Invite=Get-Content -LiteralPath $InvitePath -Raw | ConvertFrom-Json
  $Started=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
  $GameLog=Join-Path $State "game-server-$Started.log"
- $GameArgs=@('/Game/Maps/Bootstrap','-server','-nullrhi','-nosound','-unattended',"-port=$GamePort",('"-UserDir='+$State+'\GameUser"'),('"-AuthTicketDir='+$State+'\Tickets"'),('"-AbsLog='+$GameLog+'"'))
+ $GameArgs=@('/Game/Maps/Bootstrap?listen','-HeadlessHost','-nullrhi','-nosound','-unattended',"-port=$GamePort",('"-UserDir='+$State+'\GameUser"'),('"-AuthTicketDir='+$State+'\Tickets"'),('"-AbsLog='+$GameLog+'"'))
  $Game=Start-Process -FilePath $Exe -ArgumentList $GameArgs -WorkingDirectory $PackRoot -WindowStyle Hidden -PassThru
  $Deadline=(Get-Date).AddMinutes(15)
  do {

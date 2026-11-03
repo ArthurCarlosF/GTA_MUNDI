@@ -3,6 +3,8 @@
 Projeto Unreal Engine 5.5.4 em C++, com base planetária e dados reais de Contagem/Belo Horizonte.
 **Consulte PROGRESS.md e TEST_RESULTS.md para saber exatamente o que foi executado. Código escrito não equivale a build jogável validado.**
 
+Para jogar neste PC, abra `INICIAR_JOGO.cmd`. A distribuição testada está em `Build/Windows`. Para hospedar uma sessão, abra `INICIAR_SERVIDOR.cmd` e siga `NETWORK.md`.
+
 ## Preparar e abrir
 Engine escolhida: `D:\UE_5.5`. MSVC 14.38 recuperado isoladamente em Dependencies/MSVC, com hashes verificados contra o catálogo Microsoft. Windows SDK 10.0.22621 disponível.
 

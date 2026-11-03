@@ -53,7 +53,7 @@ async def run(engine,packaged):
         process=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));processes[role]=process
         print(f'{role} started (PID {process.pid})',flush=True)
     try:
-        launch('server','/Game/Maps/Bootstrap',['-server','-multihome=127.0.0.1',f'-port={game_port}',f'-AuthTicketDir={store.tickets}'])
+        launch('server','/Game/Maps/Bootstrap?listen',['-game','-HeadlessHost','-multihome=127.0.0.1',f'-port={game_port}',f'-AuthTicketDir={store.tickets}'])
         def ready():
             if processes['server'].poll() is not None:raise RuntimeError('Unreal server exited before listening; inspect server.log')
             log=(run_dir/'server.log').read_text(encoding='utf-8',errors='replace')
