@@ -5,7 +5,7 @@ $Project=Join-Path $PSScriptRoot '..\GTA_MUNDI.uproject'
 python "$PSScriptRoot\disk_guard.py"
 if ($LASTEXITCODE -ne 0) {throw '50 GiB storage reserve reached'}
 if (!(Test-Path "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat")) {throw 'Engine installation not ready'}
-& "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -iterative -map=/Game/Maps/Bootstrap -stage -pak -archive "-archivedirectory=$PSScriptRoot\..\Build" '-ubtargs=-Compiler=VisualStudio2022 -CompilerVersion=14.38.33130 -MaxParallelActions=1 -NoUBA -NoUBALocal'
+& "$EngineRoot\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$Project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -iterate -map=/Game/Maps/Bootstrap -stage -pak -prereqs -archive "-archivedirectory=$PSScriptRoot\..\Build" '-ubtargs=-Compiler=VisualStudio2022 -CompilerVersion=14.38.33130 -MaxParallelActions=1 -NoUBA -NoUBALocal'
 if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
 $Root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $Packaged=Join-Path $Root 'Build\Windows\GTA_MUNDI'
@@ -17,5 +17,6 @@ python "$PSScriptRoot\verify_distribution.py" --install-missing
 if ($LASTEXITCODE -ne 0) {throw 'Dados geograficos do pacote nao passaram na verificacao'}
 foreach($Name in 'GTA_MUNDI_Entrar.exe','GTA_MUNDI_Contas.exe') {
  $Binary=Join-Path $Root "Build\NetworkTools\$Name"
- if (Test-Path -LiteralPath $Binary) {Copy-Item -LiteralPath $Binary -Destination "$Root\Build\Windows\$Name" -Force}
+ if (!(Test-Path -LiteralPath $Binary)) {throw "Execute Tools/Network/build_launchers.ps1 para gerar $Name"}
+ Copy-Item -LiteralPath $Binary -Destination "$Root\Build\Windows\$Name" -Force
 }

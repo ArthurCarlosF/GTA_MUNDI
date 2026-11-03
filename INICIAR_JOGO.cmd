@@ -1,6 +1,10 @@
 @echo off
-if exist "%~dp0Build\Windows\GTA_MUNDI.exe" (
- start "GTA MUNDI" "%~dp0Build\Windows\GTA_MUNDI.exe" -d3d11 -windowed -ResX=1280 -ResY=720
+setlocal
+set "TEMP=%~dp0Dependencies\Temp"
+set "TMP=%TEMP%"
+if not exist "%TEMP%" mkdir "%TEMP%"
+if exist "%~dp0Build\Windows\GTA_MUNDI.exe" if exist "%~dp0Build\Windows\GTA_MUNDI\Data\generated\world.json" (
+ start "GTA MUNDI" "%~dp0Build\Windows\GTA_MUNDI.exe" -d3d11 -windowed -ResX=1280 -ResY=720 "-UserDir=%~dp0."
  exit /b 0
 )
 set "UE_LocalDataCachePath=%~dp0DerivedDataCache"
@@ -17,4 +21,4 @@ if not exist "%~dp0Binaries\Win64\UnrealEditor-GTA_MUNDI.dll" (
  pause
  exit /b 1
 )
-start "GTA MUNDI" "D:\UE_5.5\Engine\Binaries\Win64\UnrealEditor.exe" "%~dp0GTA_MUNDI.uproject" /Game/Maps/Bootstrap -game -d3d11 -windowed -ResX=1280 -ResY=720 -NoSplash
+start "GTA MUNDI" "D:\UE_5.5\Engine\Binaries\Win64\UnrealEditor.exe" "%~dp0GTA_MUNDI.uproject" /Game/Maps/Bootstrap -game -d3d11 -windowed -ResX=1280 -ResY=720 -NoSplash "-UserDir=%~dp0."
