@@ -39,3 +39,7 @@ Os testes geográficos exigem dados coletados e gerados; os de pipeline básico 
 ## Espaço e limites
 Instalações, dependências e caches do projeto em D:. Preservar mais de 50 GiB livres; scripts fazem checagem. A memória virtual do Windows permanece em C:, conforme configuração do computador.
 Ver ARCHITECTURE.md, KNOWN_LIMITATIONS.md, ROADMAP.md e NEXT_STEPS.md para continuidade.
+
+Para refinar os dados após `prepare_world.py`, execute `Tools/refine_spawn.py`, `Tools/prepare_npc_routes.py` e `Tools/enrich_landmarks.py` nessa ordem. A preparação dos contornos PBH usa `Tools/prepare_municipal_buildings.py`; por padrão ela gera uma camada de revisão, e `--install` aplica a camada já preparada ao mapa. A fonte e seus limites estão em `Data/references/survey.json` e `CREDITS.md`.
+
+O modo online e o servidor neste PC são documentados em `NETWORK.md`. Para reconstruir o launcher e o serviço de contas independentes do Python do jogador, use `Tools/Network/build_launchers.ps1`. Leia `TEST_RESULTS.md` para distinguir verificações concluídas de testes pendentes.

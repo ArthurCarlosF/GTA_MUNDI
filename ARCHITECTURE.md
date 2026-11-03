@@ -21,6 +21,12 @@ APlanetCharacter usa CharacterMovement com SetGravityDirection, câmera de terce
 APlanetVehicle usa corpos rígidos Chaos nativos com quatro suspensões por raycast, círculo de atrito, aceleração, frenagem, ré e esterçamento. Entrada/saída troca a posse do controlador e verifica espaço livre no desembarque. Este veículo não usa skeletal mesh nem ChaosWheeledVehicle; não alegar validação dinâmica antes dos testes Unreal.
 World Partition e PCG não estão ativos: o protótipo usa tiles procedurais próprios. ChaosVehiclesPlugin habilitado como opção de evolução.
 
+`APlanetWorldState` inicializa o mesmo referencial e os tiles locais no servidor e nos clientes. No servidor, a área ativa é a união das vizinhanças dos jogadores; no cliente, são os tiles do jogador local. O multiplayer mantém a origem regional comum e usa Large World Coordinates, enquanto o modo sozinho pode rebasear. IDs de construções removidas são replicados e persistidos no servidor.
+
+Personagens usam a replicação de movimento da Unreal. O servidor concede posse de veículos, valida proximidade e aplica a física e as entradas de condução. Pedestres são simulados no servidor sobre rotas amostradas de vias OSM; desvio local evita obstáculos e veículos próximos. O cliente recebe o estado visual e o movimento dos NPCs. O primeiro conjunto de rotas fica perto da área inicial.
+
+O serviço de contas usa SQLite, scrypt e HTTPS. O launcher confirma o certificado por um convite fornecido pelo anfitrião. Cada login gera identificador, prova e chave AES-GCM independentes; o jogo exige criptografia da conexão e consome a prova no servidor. Os arquivos privados do serviço ficam fora da pasta distribuída. A validação de conexão externa é independente dos testes de protocolo em loopback.
+
 ## Recursos do computador
 Engine em D:\UE_5.5. Toolchain MSVC 14.38 verificada por SHA-256, isolada em Dependencies/MSVC. Uma junction de descoberta no Visual Studio aponta para D:, sem copiar o toolchain para C: nem alterar versões existentes.
 Scripts direcionam TEMP e DDC para o projeto e limitam compilação a duas ações. disk_guard.py preserva a reserva de 50 GiB em D:; C: ainda contém memória virtual e arquivos do Windows.

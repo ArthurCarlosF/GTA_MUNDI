@@ -13,4 +13,5 @@ Dependencies/
 /Content/Characters/
 Data/raw/
 Data/generated/
+/Data/references/*.jpg
 *.log

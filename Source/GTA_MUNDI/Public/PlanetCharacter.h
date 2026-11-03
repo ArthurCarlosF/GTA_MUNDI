@@ -11,6 +11,10 @@ public:
  virtual void Tick(float DeltaSeconds) override;
  virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 private:
+ UFUNCTION(Server,Reliable) void ServerInteract();
+ UFUNCTION(Server,Reliable) void ServerRemove();
+ UFUNCTION(Server,Reliable) void ServerRecover();
+ UFUNCTION(Server,Reliable) void ServerSprint(bool Running);
  void Forward(float Value); void Right(float Value); void Turn(float Value); void Look(float Value); void Run(); void Walk();
  void Interact(); void Remove(); void Recover();
  UPROPERTY() TObjectPtr<UStaticMeshComponent> LeftArm;

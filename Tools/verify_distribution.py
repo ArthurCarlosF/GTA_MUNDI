@@ -1,0 +1,29 @@
+"""Verify the cooked Windows distribution has the exact geodata required by runtime."""
+import argparse,hashlib,json,shutil
+from pathlib import Path
+from disk_guard import ROOT,check
+
+def verify(install_missing=False):
+    source=ROOT/'Data/generated';pack=ROOT/'Build/Windows';project=pack/'GTA_MUNDI';destination=project/'Data/generated'
+    for path in (pack/'GTA_MUNDI.exe',project/'Binaries/Win64/GTA_MUNDI.exe'):
+        if not path.is_file():raise FileNotFoundError(path)
+    manifest=json.loads((source/'world.json').read_text(encoding='utf-8'));entries=['world.json','npc_routes.json']+[entry['file'] for entry in manifest['tiles']]
+    copied=0
+    def ensure(original,staged,expected=None):
+        nonlocal copied
+        if not original.is_file():raise FileNotFoundError(original)
+        if not staged.is_file() or staged.stat().st_size!=original.stat().st_size or (expected and hashlib.sha256(staged.read_bytes()).hexdigest()!=expected):
+            if not install_missing:raise ValueError('Missing or stale staged file: '+str(staged))
+            check(original.stat().st_size);staged.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,staged);copied+=1
+    for name in entries:
+        original=(source/name).resolve();staged=(destination/name).resolve()
+        if not original.is_relative_to(source.resolve()) or not staged.is_relative_to(destination.resolve()):raise ValueError('Tile path escapes its directory')
+        match=next((entry.get('sha256') for entry in manifest['tiles'] if entry['file']==name),None)
+        if name in ('world.json','npc_routes.json'):match=hashlib.sha256(original.read_bytes()).hexdigest()
+        ensure(original,staged,match)
+    configuration=ROOT/'Config/start_location.json';ensure(configuration,project/'Config/start_location.json',hashlib.sha256(configuration.read_bytes()).hexdigest())
+    assert not (pack/'GTA_MUNDI/Saved/NetworkServer').exists(),'Private server state must remain outside the distribution'
+    print(f'Windows distribution: {len(manifest["tiles"])} tiles, spawn and NPC routes verified; {copied} staged data files copied.')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--install-missing',action='store_true');args=parser.parse_args();verify(args.install_missing)

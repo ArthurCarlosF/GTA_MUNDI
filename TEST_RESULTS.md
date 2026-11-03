@@ -30,3 +30,11 @@ Benchmark de entrada inicial executado: 28 tiles, 301 prédios, 269555 vértices
 Novo relatório: GTA_MUNDI.PlayableSmoke = Success, 02/11/2026 19:23:53 (São Paulo). Acelerou, freou, fez ré e curva (162.03 graus, 41.74 km/h ao fim), permaneceu na vertical, desembarcou e restaurou posse/visibilidade/colisão. Entradas de condução foram eventos reais do PlayerController. Relatório em Saved/TestReports/index.json.
 
 Reexecução 02/11/2026 19:56:26: PlayableSmoke Success, incluindo inspeção das normais nos ProceduralMeshComponents reais após correção de winding. Condução aprovada novamente (curva170.11 graus;45.82km/h ao fim).
+
+Em 02/11/2026 21:03:44, `PlayableSmoke` passou com o novo estado de mundo, cálculo linear de normais e a primeira integração de rede. O log registrou oito NPCs criados em rotas OSM; essa execução ainda não tinha a nova asserção de movimento de NPC. A versão seguinte inclui esse teste e o teste criptografado com dois clientes.
+
+Contas: **7 testes passaram** (scrypt/salt, senha não armazenada, nomes inválidos/duplicados, rejeição de credenciais, expiração, aleatoriedade e limites). HTTPS: **4 testes passaram** usando conexões reais de loopback e confirmação da identidade do servidor. Estes testes não comprovam a conexão UDP da Unreal nem acesso externo.
+
+Fidelidade: **2 testes passaram** para quatro posições OSM das chaminés e três contornos do ViaShopping com faixas e cores distintas. A fotografia foi observada; Street View teve timeout. Acervo municipal PBH identificado e arquivo CSV de 201.778.709 bytes verificado contra MD5 publicado A667B79A21806AD80ECBBA286FADAF96. Catálogo WFS confirma EPSG:31983.
+
+Desempenho: captura WindowsEditor 00002 confirmou o cenário e um NPC; teste após 120 s marcou 2,69 FPS, 59 amostras, p95 597 ms, 28 tiles, aproximadamente 1.548 MiB físicos. Uma captura de alta resolução ocorreu dentro da janela e causou uma pausa de 14,3 s; o resultado não aprova fluidez. Corrigidos o horário da captura (posterior à medição) e o perfil leve para próxima execução. Encontrada também ligação incorreta do material, em correção pelo script do editor.

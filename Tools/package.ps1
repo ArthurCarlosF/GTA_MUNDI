@@ -13,3 +13,9 @@ if (Test-Path $Packaged) {
  Copy-Item -LiteralPath "$Root\CREDITS.md" -Destination "$Packaged\CREDITS.md" -Force
  Copy-Item -LiteralPath "$Root\Data\Copernicus_DEM_License.pdf" -Destination "$Packaged\Copernicus_DEM_License.pdf" -Force
 }
+python "$PSScriptRoot\verify_distribution.py" --install-missing
+if ($LASTEXITCODE -ne 0) {throw 'Dados geograficos do pacote nao passaram na verificacao'}
+foreach($Name in 'GTA_MUNDI_Entrar.exe','GTA_MUNDI_Contas.exe') {
+ $Binary=Join-Path $Root "Build\NetworkTools\$Name"
+ if (Test-Path -LiteralPath $Binary) {Copy-Item -LiteralPath $Binary -Destination "$Root\Build\Windows\$Name" -Force}
+}

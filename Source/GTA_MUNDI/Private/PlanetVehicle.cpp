@@ -1,6 +1,8 @@
 #include "PlanetVehicle.h"
 #include "PlanetCharacter.h"
 #include "PlanetGameMode.h"
+#include "PlanetWorldState.h"
+#include "Net/UnrealNetwork.h"
 #include "PlanetCore/VehicleForces.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -15,6 +17,7 @@
 #include "Engine/World.h"
 APlanetVehicle::APlanetVehicle(){
  PrimaryActorTick.bCanEverTick=true;PrimaryActorTick.TickGroup=TG_PrePhysics;
+ bReplicates=true;SetReplicateMovement(true);SetNetUpdateFrequency(30);SetMinNetUpdateFrequency(10);
  bUseControllerRotationPitch=false;bUseControllerRotationYaw=false;bUseControllerRotationRoll=false;
  Braking=true;
  Chassis=CreateDefaultSubobject<UBoxComponent>(TEXT("Chassis"));SetRootComponent(Chassis);Chassis->SetBoxExtent(FVector(205,92,38));Chassis->SetCollisionProfileName(TEXT("PhysicsActor"));
@@ -27,12 +30,14 @@ APlanetVehicle::APlanetVehicle(){
  auto Arm=CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));Arm->SetupAttachment(Chassis);Arm->SetRelativeLocation(FVector(0,0,120));Arm->TargetArmLength=850;Arm->bUsePawnControlRotation=true;
  auto Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));Camera->SetupAttachment(Arm);
 }
-void APlanetVehicle::BeginPlay(){Super::BeginPlay();Chassis->SetMassOverrideInKg(NAME_None,1200,true);Chassis->SetCenterOfMass(FVector(0,0,-20));}
+void APlanetVehicle::BeginPlay(){Super::BeginPlay();Chassis->SetSimulatePhysics(HasAuthority());if(HasAuthority()){Chassis->SetMassOverrideInKg(NAME_None,1200,true);Chassis->SetCenterOfMass(FVector(0,0,-20));}}
 void APlanetVehicle::Tick(float dt){
- Super::Tick(dt);auto Mode=GetWorld()->GetAuthGameMode<APlanetGameMode>();if(!Mode||dt<=0)return;
+ Super::Tick(dt);auto Mode=GetWorld()->GetGameState<APlanetWorldState>();if(!Mode||dt<=0)return;
+ if(!HasAuthority()){if(IsLocallyControlled()){InputSendElapsed+=dt;if(InputSendElapsed>=.05f){ServerDrive(Throttle,Steering,Braking);InputSendElapsed=0;}}return;}
  auto PC=GetWorld()->GetFirstPlayerController();auto PlayerPawn=PC?PC->GetPawn():nullptr;
  // Parked bodies sleep before their ground tile unloads; wake only after ground returns.
- if(!Driver&&PlayerPawn&&FVector::Dist2D(GetActorLocation(),PlayerPawn->GetActorLocation())>160000){
+ double ClosestPlayer=TNumericLimits<double>::Max();for(auto It=GetWorld()->GetPlayerControllerIterator();It;++It)if(auto Pawn=It->Get()->GetPawn())ClosestPlayer=FMath::Min(ClosestPlayer,FVector::Dist2D(GetActorLocation(),Pawn->GetActorLocation()));
+ if(!Driver&&ClosestPlayer>160000){
   if(Chassis->IsSimulatingPhysics()){Chassis->SetPhysicsLinearVelocity(FVector::ZeroVector);Chassis->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);Chassis->SetSimulatePhysics(false);}return;
  }
  if(!Chassis->IsSimulatingPhysics()){
@@ -62,14 +67,14 @@ void APlanetVehicle::Tick(float dt){
 float APlanetVehicle::SpeedKmh()const{return Chassis->GetPhysicsLinearVelocity().Size()*.036f;}
 void APlanetVehicle::Gas(float v){Throttle=v;}void APlanetVehicle::Steer(float v){Steering=v;}void APlanetVehicle::BrakeOn(){Braking=true;}void APlanetVehicle::BrakeOff(){Braking=false;}
 void APlanetVehicle::Turn(float v){AddControllerYawInput(v);}void APlanetVehicle::Look(float v){AddControllerPitchInput(v);}
-void APlanetVehicle::Recover(){auto Mode=GetWorld()->GetAuthGameMode<APlanetGameMode>();if(!Mode)return;FVector Up=-Mode->GravityAt(GetActorLocation()).GetSafeNormal();
+void APlanetVehicle::Recover(){if(!HasAuthority()){ServerRecover();return;}auto Mode=GetWorld()->GetGameState<APlanetWorldState>();if(!Mode)return;FVector Up=-Mode->GravityAt(GetActorLocation()).GetSafeNormal();
  SetActorRotation(FRotationMatrix::MakeFromXZ(FVector::VectorPlaneProject(GetActorForwardVector(),Up).GetSafeNormal(),Up).ToQuat(),ETeleportType::TeleportPhysics);SetActorLocation(GetActorLocation()+Up*250,false,nullptr,ETeleportType::TeleportPhysics);Chassis->SetPhysicsLinearVelocity(FVector::ZeroVector);Chassis->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
 }
-bool APlanetVehicle::Enter(APlanetCharacter* C){if(!C||Driver||FVector::Dist(C->GetActorLocation(),GetActorLocation())>500)return false;
- auto PC=Cast<APlayerController>(C->GetController());if(!PC)return false;Driver=C;Throttle=Steering=0;Braking=false;C->GetCharacterMovement()->DisableMovement();C->SetActorHiddenInGame(true);C->SetActorEnableCollision(false);PC->Possess(this);return true;
+bool APlanetVehicle::Enter(APlanetCharacter* C){if(!HasAuthority()||!C||Driver||FVector::Dist(C->GetActorLocation(),GetActorLocation())>500)return false;
+ auto PC=Cast<APlayerController>(C->GetController());if(!PC)return false;Driver=C;Throttle=Steering=0;Braking=false;C->GetCharacterMovement()->DisableMovement();C->SetActorHiddenInGame(true);C->SetActorEnableCollision(false);PC->Possess(this);OnRep_Driver(nullptr);ForceNetUpdate();return true;
 }
-void APlanetVehicle::Exit(){if(!Driver)return;auto PC=Cast<APlayerController>(GetController());if(!PC)return;
- auto Mode=GetWorld()->GetAuthGameMode<APlanetGameMode>();if(!Mode)return;
+void APlanetVehicle::Exit(){if(!HasAuthority()){ServerExit();return;}if(!Driver)return;auto PC=Cast<APlayerController>(GetController());if(!PC)return;
+ auto Mode=GetWorld()->GetGameState<APlanetWorldState>();if(!Mode)return;
  FVector Up=-Mode->GravityAt(GetActorLocation()).GetSafeNormal();FVector Forward=FVector::VectorPlaneProject(GetActorForwardVector(),Up).GetSafeNormal();
  if(Forward.IsNearlyZero())Forward=FVector::VectorPlaneProject(Driver->GetActorForwardVector(),Up).GetSafeNormal();
  FVector Right=FVector::CrossProduct(Up,Forward).GetSafeNormal();FQuat Q=FRotationMatrix::MakeFromXZ(Forward,Up).ToQuat();
@@ -83,9 +88,18 @@ void APlanetVehicle::Exit(){if(!Driver)return;auto PC=Cast<APlayerController>(Ge
   FVector P=Floor.ImpactPoint+Up*(HalfHeight+12);
   if(GetWorld()->OverlapBlockingTestByChannel(P,Q,ECC_Pawn,Shape,Params))continue;
   FHitResult Obstruction;if(GetWorld()->SweepSingleByChannel(Obstruction,GetActorLocation()+Up*(HalfHeight+80),P,Q,ECC_Pawn,Shape,Params))continue;
-  auto C=Driver;Driver=nullptr;C->SetActorLocationAndRotation(P,Q);C->SetActorHiddenInGame(false);C->SetActorEnableCollision(true);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);PC->Possess(C);Throttle=Steering=0;Braking=true;return;
+  auto C=Driver;Driver=nullptr;C->SetActorLocationAndRotation(P,Q);C->SetActorHiddenInGame(false);C->SetActorEnableCollision(true);C->GetCharacterMovement()->SetMovementMode(MOVE_Walking);PC->Possess(C);Throttle=Steering=0;Braking=true;OnRep_Driver(C);ForceNetUpdate();return;
  }
 }
+void APlanetVehicle::ServerDrive_Implementation(float GasValue,float SteerValue,bool Brake){if(Driver&&FMath::IsFinite(GasValue)&&FMath::IsFinite(SteerValue))DriveInput(GasValue,SteerValue,Brake);}
+void APlanetVehicle::ServerExit_Implementation(){Exit();}
+void APlanetVehicle::ReleaseForDisconnect(){if(!HasAuthority())return;auto Previous=Driver;Driver=nullptr;Throttle=Steering=0;Braking=true;OnRep_Driver(Previous);if(Previous)Previous->Destroy();ForceNetUpdate();}
+void APlanetVehicle::ServerRecover_Implementation(){Recover();}
+void APlanetVehicle::OnRep_Driver(APlanetCharacter* PreviousDriver){
+ if(PreviousDriver&&PreviousDriver!=Driver){PreviousDriver->SetActorHiddenInGame(false);PreviousDriver->SetActorEnableCollision(true);PreviousDriver->GetCharacterMovement()->SetMovementMode(MOVE_Walking);}
+ if(Driver){Driver->SetActorHiddenInGame(true);Driver->SetActorEnableCollision(false);Driver->GetCharacterMovement()->DisableMovement();}
+}
+void APlanetVehicle::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps)const{Super::GetLifetimeReplicatedProps(OutLifetimeProps);DOREPLIFETIME(APlanetVehicle,Driver);}
 void APlanetVehicle::SetupPlayerInputComponent(UInputComponent* I){Super::SetupPlayerInputComponent(I);I->BindAxis("Forward",this,&APlanetVehicle::Gas);I->BindAxis("Right",this,&APlanetVehicle::Steer);I->BindAxis("Turn",this,&APlanetVehicle::Turn);I->BindAxis("LookUp",this,&APlanetVehicle::Look);
  I->BindAction("Jump",IE_Pressed,this,&APlanetVehicle::BrakeOn);I->BindAction("Jump",IE_Released,this,&APlanetVehicle::BrakeOff);I->BindAction("Interact",IE_Pressed,this,&APlanetVehicle::Exit);I->BindAction("Recover",IE_Pressed,this,&APlanetVehicle::Recover);
 }

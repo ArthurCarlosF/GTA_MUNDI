@@ -1,0 +1,11 @@
+{
+  "scope": "Visual reference survey; incomplete. No claim of a city-wide exact replica.",
+  "google_street_view": {"status":"attempted_browser_timeout","url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-19.955966,-44.025742","imagery_inspected":false},
+  "references": [
+    {"place":"ViaShopping Barreiro","source":"https://commons.wikimedia.org/wiki/File:Viashopping1.jpg","image":"Viashopping1.jpg","author":"Andrevruas","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","photo_date":"2026-08-14","inspected":true,"observed":["broad horizontal dark gray and lighter gray facade bands","glazed lower facade and connecting volumes","yellow ViaShopping lettering","palm trees, poles and pedestrian routes","integrated bus station with platforms below shopping volume"],"not_measured":["absolute building height","rear facade","current tenants beyond visible photograph","accurate facade dimensions"]},
+    {"place":"ViaShopping Barreiro","source":"https://www.viashoppingbarreiro.com.br/pt-BR","verified":{"address":"Avenida Afonso Vaz de Melo, 640, Barreiro, Belo Horizonte"}},
+    {"place":"ItaúPower Shopping","source":"https://itaupowershopping.com.br/","verified":{"address":"Avenida General David Sarnoff, 5160, Cidade Industrial, Contagem"}},
+    {"place":"Chaminés da Itaú","source":"https://portal.contagem.mg.gov.br/portal/turismo/0/9/66979/chamines-da-itau","verified":{"count":4,"height_range_m":[50,60]},"not_measured":["individual chimney heights","exact diameters","current surfaces"]},
+    {"place":"Barreiro","source":"https://prefeitura.pbh.gov.br/prodabel/bhgeo","status":"municipal orthophoto and vector catalog identified; assets not downloaded or integrated"}
+  ]
+}

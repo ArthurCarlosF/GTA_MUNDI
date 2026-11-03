@@ -5,6 +5,8 @@
 #include "Engine/World.h"
 #include "PlanetCharacter.h"
 #include "PlanetVehicle.h"
+#include "PlanetPedestrian.h"
+#include "EngineUtils.h"
 #include "PlanetGameMode.h"
 #include "GeoWorldActor.h"
 #include "GameFramework/PlayerController.h"
@@ -17,6 +19,7 @@ class FPlayableSmokeCommand : public IAutomationLatentCommand {
  FAutomationTestBase* Test;int Phase=0;double Started=FPlatformTime::Seconds(),PhaseStarted=Started;
  TWeakObjectPtr<APlanetCharacter> Character;TWeakObjectPtr<APlanetGameMode> Mode;FVector Before=FVector::ZeroVector;
  float BeforeBrakeSpeed=0;
+ TMap<TWeakObjectPtr<APlanetPedestrian>,FVector> Pedestrians;
  void SetDrivingKeys(APlayerController* PC,int Gas,bool Right,bool Brake){
   PC->InputKey(FInputKeyParams(EKeys::W,Gas>0?IE_Pressed:IE_Released,Gas>0?1.:0.));
   PC->InputKey(FInputKeyParams(EKeys::S,Gas<0?IE_Pressed:IE_Released,Gas<0?1.:0.));
@@ -44,6 +47,8 @@ public:
     Test->TestTrue(TEXT("Terrain shading normals face planetary sky"),FVector::DotProduct(Normal,-Mode->GravityAt(Position).GetSafeNormal())>.5);++TerrainChecks;
    }
    Test->TestTrue(TEXT("Terrain normals inspected in live procedural meshes"),TerrainChecks>0);
+   for(TActorIterator<APlanetPedestrian> It(W);It;++It)Pedestrians.Add(*It,It->GetActorLocation());
+   Test->TestTrue(TEXT("Mapped-route pedestrians spawned"),Pedestrians.Num()>0);
    Test->TestTrue(TEXT("Character aligned against radial gravity"),FVector::DotProduct(C->GetActorUpVector(),-Mode->GravityAt(C->GetActorLocation()).GetSafeNormal())>.99);
    Before=C->GetActorLocation();Phase=1;PhaseStarted=Now;break; }
   case 1:
@@ -81,6 +86,7 @@ public:
    if(Now-PhaseStarted<2)return false;
    SetDrivingKeys(PC,0,false,false);Car->Exit();Test->TestTrue(TEXT("Exit vehicle restores character possession"),PC->GetPawn()==C);
    Test->TestFalse(TEXT("Character visible after exit"),C->IsHidden());Test->TestTrue(TEXT("Character collision restored"),C->GetActorEnableCollision());
+   {int32 Moving=0;for(const auto& Pair:Pedestrians)if(Pair.Key.IsValid()&&Pair.Key->WaypointsReached()>0&&FVector::Dist2D(Pair.Value,Pair.Key->GetActorLocation())>30)++Moving;Test->TestTrue(TEXT("NPCs walk and reach mapped waypoints"),Moving>0);}
    return true;
   }return false;
  }

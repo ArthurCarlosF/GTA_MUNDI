@@ -6,11 +6,18 @@ material=unreal.EditorAssetLibrary.load_asset(path)
 if material is None:
     material=asset_tools.create_asset('M_World','/Game/Materials',unreal.Material,unreal.MaterialFactoryNew())
     material.set_editor_property('two_sided', True)
+if unreal.MaterialEditingLibrary.get_material_property_input_node(material,unreal.MaterialProperty.MP_BASE_COLOR) is None:
     vertex=unreal.MaterialEditingLibrary.create_material_expression(material,unreal.MaterialExpressionVertexColor)
-    unreal.MaterialEditingLibrary.connect_material_property(vertex,'RGB',unreal.MaterialProperty.MP_BASE_COLOR)
+    if not unreal.MaterialEditingLibrary.connect_material_property(vertex,'',unreal.MaterialProperty.MP_BASE_COLOR):
+        raise RuntimeError('Could not connect geographic vertex colors')
+    unreal.MaterialEditingLibrary.recompile_material(material)
+    unreal.EditorAssetLibrary.save_asset(path)
+    unreal.log('M_World base color connected to actual mesh vertex colors')
+if unreal.MaterialEditingLibrary.get_material_property_input_node(material,unreal.MaterialProperty.MP_ROUGHNESS) is None:
     rough=unreal.MaterialEditingLibrary.create_material_expression(material,unreal.MaterialExpressionConstant)
     rough.set_editor_property('r',.88)
-    unreal.MaterialEditingLibrary.connect_material_property(rough,'',unreal.MaterialProperty.MP_ROUGHNESS)
+    if not unreal.MaterialEditingLibrary.connect_material_property(rough,'',unreal.MaterialProperty.MP_ROUGHNESS):
+        raise RuntimeError('Could not connect geographic material roughness')
     unreal.MaterialEditingLibrary.recompile_material(material)
     unreal.EditorAssetLibrary.save_asset(path)
 unreal.EditorAssetLibrary.make_directory('/Game/Maps')

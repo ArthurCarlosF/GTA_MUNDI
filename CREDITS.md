@@ -18,3 +18,9 @@ https://earth-info.nga.mil/
 Ruas e contornos seguem a completude do OSM. Alturas e larguras sem informações são estimadas. O DSM inclui estruturas/vegetação e não fornece fachadas. Não foram usadas imagens ou modelos do Google Maps/Street View.
 
 O código do jogo é separado dessas bases de dados. Bibliotecas de ferramentas offline (PROJ/pyproj, rasterio/GDAL, scipy, numpy e shapely/GEOS) mantêm suas licenças próprias nos pacotes em Dependencies/python.
+
+Referência visual ViaShopping: Andrevruas, Viashopping1.jpg, fotografia de 14/08/2026, Wikimedia Commons, CC BY-SA 4.0. Fonte: https://commons.wikimedia.org/wiki/File:Viashopping1.jpg . Licença: https://creativecommons.org/licenses/by-sa/4.0/ . Fotografia original preservada em Data/references; não incorporada como textura. Levantamento e limites registrados em Data/references/survey.json.
+
+Chaminés da Itaú: posições e alturas das quatro feições OSM identificadas no levantamento, faixa de altura e patrimônio confirmados pela Prefeitura de Contagem: https://portal.contagem.mg.gov.br/portal/turismo/0/9/66979/chamines-da-itau . Diâmetros e acabamento da modelagem são aproximações.
+
+Camada municipal de edificações: Prefeitura de Belo Horizonte / Prodabel, Edificação — 20230502_edificacao, Creative Commons Attribution conforme a página oficial: https://ckan.pbh.gov.br/dataset/edificacao_1/resource/fb07f4e1-6b08-49e4-bd26-ff83c4d7be67 . Reprojeção SIRGAS 2000 / UTM 23S (EPSG:31983) para WGS84; contornos extrudados com altura relativa média MDE menos média MDT. Aparência de paredes e telhados não foi medida. Catálogo geográfico oficial: https://prefeitura.pbh.gov.br/bhgeo/acesso-aos-dados .

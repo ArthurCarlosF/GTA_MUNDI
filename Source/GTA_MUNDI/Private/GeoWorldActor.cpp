@@ -1,7 +1,6 @@
 #include "GeoWorldActor.h"
-#include "PlanetGameMode.h"
+#include "PlanetWorldState.h"
 #include "ProceduralMeshComponent.h"
-#include "KismetProceduralMeshLibrary.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
@@ -18,7 +17,9 @@ FVector JsonVector(const TArray<TSharedPtr<FJsonValue>>& A){return FVector(A[0]-
 void Section(UProceduralMeshComponent* Mesh,int32 Index,const TSharedPtr<FJsonObject>& Json,UMaterialInterface* Material){
  TArray<FVector> V;TArray<int32> I;TArray<FVector2D> UV;TArray<FColor> C;TArray<FVector> Normals;TArray<FProcMeshTangent> Tangents;
  auto Color=Json->GetArrayField(TEXT("color"));FColor Tint(uint8(Color[0]->AsNumber()),uint8(Color[1]->AsNumber()),uint8(Color[2]->AsNumber()));
+ const TArray<TSharedPtr<FJsonValue>>* VertexColors=nullptr;Json->TryGetArrayField(TEXT("vertex_colors"),VertexColors);
  for(const auto& Item:Json->GetArrayField(TEXT("vertices"))){FVector E=JsonVector(Item->AsArray());auto U=Planet::enuToUnreal({E.X,E.Y,E.Z});FVector P=FVector(U.x,U.y,U.z)*100;V.Add(P);UV.Add(FVector2D(P.X/500,P.Y/500));C.Add(Tint);}
+ if(VertexColors&&VertexColors->Num()==C.Num())for(int32 IndexColor=0;IndexColor<C.Num();++IndexColor){auto RGB=(*VertexColors)[IndexColor]->AsArray();if(RGB.Num()==3)C[IndexColor]=FColor(uint8(RGB[0]->AsNumber()),uint8(RGB[1]->AsNumber()),uint8(RGB[2]->AsNumber()));}
  for(const auto& Item:Json->GetArrayField(TEXT("indices")))I.Add(int32(Item->AsNumber()));
  if(V.Num()==0||I.Num()==0)return;
  // Reflecting ENU north into Unreal south reverses triangle winding.
@@ -43,24 +44,24 @@ void Section(UProceduralMeshComponent* Mesh,int32 Index,const TSharedPtr<FJsonOb
 }
 }
 AGeoWorldActor::AGeoWorldActor(){PrimaryActorTick.bCanEverTick=true;}
-bool AGeoWorldActor::Initialize(APlanetGameMode* InMode){
+bool AGeoWorldActor::Initialize(APlanetWorldState* InMode){
  Mode=InMode;TSharedPtr<FJsonObject> Manifest;if(!ReadJson(FPaths::ProjectDir()/TEXT("Data/generated/world.json"),Manifest))return false;
  Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Materials/M_World.M_World"));
  for(const auto& Item:Manifest->GetArrayField(TEXT("tiles"))){auto J=Item->AsObject();FTile T;T.Id=J->GetStringField(TEXT("id"));T.File=J->GetStringField(TEXT("file"));T.Anchor=JsonVector(J->GetArrayField(TEXT("anchor")));T.Center=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Tiles.Add(T);}
  Landmarks=Manifest->GetArrayField(TEXT("landmarks"));TSharedPtr<FJsonObject> State;
- if(ReadJson(FPaths::ProjectSavedDir()/TEXT("game_state.json"),State))for(const auto& V:State->GetArrayField(TEXT("removed_buildings")))Removed.Add(V->AsString());
+ if(GetNetMode()!=NM_Client&&ReadJson(FPaths::ProjectSavedDir()/TEXT("game_state.json"),State))for(const auto& V:State->GetArrayField(TEXT("removed_buildings"))){Removed.Add(V->AsString());Mode->RecordRemoval(V->AsString());}
  // Spawn tile first so the pawn does not fall through an unloaded surface.
  for(const FTile& T:Tiles)if(FMath::Abs(T.Anchor.X-Mode->StartGeo.lat)<.00251&&FMath::Abs(T.Anchor.Y-Mode->StartGeo.lon)<.00251){LoadTile(T);break;}
  return true;
 }
-void AGeoWorldActor::LoadTile(const FTile& T){
+void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
  if(Loaded.Contains(T.Id))return;TSharedPtr<FJsonObject> Data;if(!ReadJson(FPaths::ProjectDir()/TEXT("Data/generated")/T.File,Data))return;
  auto Actor=GetWorld()->SpawnActor<AActor>();
  auto Root=NewObject<USceneComponent>(Actor);Actor->SetRootComponent(Root);Root->RegisterComponent();
  FVector Position=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Planet::Frame TileFrame(Mode->Earth,{T.Anchor.X,T.Anchor.Y,T.Anchor.Z});
  auto Axis=[this](Planet::Vec V){auto L=Planet::enuToUnreal(Mode->LocalFrame->localVector(V));return FVector(L.x,L.y,L.z);};
  FQuat Rotation=FRotationMatrix::MakeFromXZ(Axis(TileFrame.east),Axis(TileFrame.up)).ToQuat();Actor->SetActorLocationAndRotation(Position,Rotation);
- auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->bUseAsyncCooking=Loaded.Num()>0;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+ auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->bUseAsyncCooking=Loaded.Num()>0&&!Synchronous;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
  int Index=0;for(const auto& S:Data->GetArrayField(TEXT("sections")))Section(Terrain,Index++,S->AsObject(),Material);
  TArray<TWeakObjectPtr<AActor>> ChildActors;
  for(const auto& Entry:Data->GetArrayField(TEXT("buildings"))){auto J=Entry->AsObject();FString Id=J->GetStringField(TEXT("id"));if(Removed.Contains(Id))continue;
@@ -72,29 +73,35 @@ void AGeoWorldActor::LoadTile(const FTile& T){
 }
 void AGeoWorldActor::Tick(float dt){
  Super::Tick(dt);if(!Mode)return;Accumulator+=dt;if(Accumulator<.08f)return;Accumulator=0;
- auto PC=GetWorld()->GetFirstPlayerController();if(!PC||!PC->GetPawn())return;
- FVector P=PC->GetPawn()->GetActorLocation();FVector AbsoluteP=P+FVector(GetWorld()->OriginLocation);
+ TArray<FVector> Viewpoints;
+ for(auto It=GetWorld()->GetPlayerControllerIterator();It;++It){auto PC=It->Get();if(PC&&PC->GetPawn()&&(GetNetMode()!=NM_Client||PC->IsLocalController()))Viewpoints.Add(PC->GetPawn()->GetActorLocation());}
+ if(Viewpoints.IsEmpty())Viewpoints.Add(FVector::ZeroVector);
+ FVector P=Viewpoints[0];
+ auto DistanceToPlayers=[&Viewpoints](FVector Point){double Minimum=TNumericLimits<double>::Max();for(const FVector& View:Viewpoints)Minimum=FMath::Min(Minimum,FVector::Dist2D(View,Point));return Minimum;};
  const FTile* Nearest=nullptr;double Best=TNumericLimits<double>::Max();
- for(const FTile& T:Tiles){double Distance=FVector::Dist2D(AbsoluteP,T.Center);double OriginDistance=T.Center.Size2D();
+ for(const FTile& T:Tiles){double Distance=DistanceToPlayers(T.Center-FVector(GetWorld()->OriginLocation));double OriginDistance=T.Center.Size2D();
   if(Distance<StreamRadius*100+45000&&OriginDistance<WorldRadius*100+45000&&!Loaded.Contains(T.Id)&&Distance<Best){Best=Distance;Nearest=&T;}
  }
  if(Nearest)LoadTile(*Nearest);
  TArray<FString> Evict;
- for(auto& Pair:Loaded){if(FVector::Dist2D(P,Pair.Value->GetActorLocation())>(StreamRadius+900)*100)Evict.Add(Pair.Key);}
+ for(auto& Pair:Loaded){if(DistanceToPlayers(Pair.Value->GetActorLocation())>(StreamRadius+900)*100)Evict.Add(Pair.Key);}
  for(const FString& Id:Evict){if(auto Group=Buildings.Find(Id))for(auto& B:*Group)if(B.IsValid())B->Destroy();Buildings.Remove(Id);Loaded[Id]->Destroy();Loaded.Remove(Id);}
- if(P.Size2D()>200000){FIntVector Shift(FMath::RoundToInt(P.X),FMath::RoundToInt(P.Y),0);GetWorld()->SetNewWorldOrigin(GetWorld()->OriginLocation+Shift);}
+ if(GetNetMode()==NM_Standalone&&P.Size2D()>200000){FIntVector Shift(FMath::RoundToInt(P.X),FMath::RoundToInt(P.Y),0);GetWorld()->SetNewWorldOrigin(GetWorld()->OriginLocation+Shift);}
 }
+bool AGeoWorldActor::EnsureLoadedAt(FVector Position){double Best=TNumericLimits<double>::Max();const FTile* Nearest=nullptr;for(const FTile& Tile:Tiles){double Distance=FVector::DistSquared2D(Position+FVector(GetWorld()->OriginLocation),Tile.Center);if(Distance<Best){Best=Distance;Nearest=&Tile;}}if(!Nearest||Best>75000.*75000.)return false;LoadTile(*Nearest,true);return Loaded.Contains(Nearest->Id);}
 void AGeoWorldActor::ExpandWorld(double Meters){WorldRadius=FMath::Clamp(Meters,250.,25000.);}
-bool AGeoWorldActor::TeleportToLandmark(const FString& Name){
+bool AGeoWorldActor::TeleportToLandmark(const FString& Name,APawn* TargetPawn){
  for(const auto& V:Landmarks){auto J=V->AsObject();if(J->GetStringField(TEXT("name")).Contains(Name,ESearchCase::IgnoreCase)){
   double H;if(!J->TryGetNumberField(TEXT("height_ellipsoid_m"),H))continue;
   FVector Target=Mode->FromGeo({J->GetNumberField(TEXT("lat")),J->GetNumberField(TEXT("lon")),H});
   for(const FTile& T:Tiles)if(FVector::Dist2D(T.Center,Target+FVector(GetWorld()->OriginLocation))<65000)LoadTile(T);
-  if(auto P=GetWorld()->GetFirstPlayerController()->GetPawn()){P->SetActorLocation(Target+FVector(0,0,1500));return true;}
+  auto PC=GetWorld()->GetFirstPlayerController();auto P=TargetPawn?TargetPawn:(PC?PC->GetPawn():nullptr);if(P){P->SetActorLocation(Target+FVector(0,0,1500));return true;}
  }}return false;
 }
-void AGeoWorldActor::RemoveBuilding(AActor* Building){if(!Building||!Building->ActorHasTag(TEXT("GeoBuilding")))return;Removed.Add(Building->Tags[0].ToString());Building->Destroy();SaveState();}
+void AGeoWorldActor::RemoveBuilding(AActor* Building){if(GetNetMode()==NM_Client||!Building||!Building->ActorHasTag(TEXT("GeoBuilding")))return;FString Id=Building->Tags[0].ToString();Removed.Add(Id);Mode->RecordRemoval(Id);Building->Destroy();SaveState();}
+void AGeoWorldActor::ApplyRemoved(const TArray<FString>& Ids){for(const FString& Id:Ids)Removed.Add(Id);for(auto& Group:Buildings)for(auto& Building:Group.Value)if(Building.IsValid()&&Removed.Contains(Building->Tags[0].ToString()))Building->Destroy();}
 void AGeoWorldActor::SaveState(){
+ if(GetNetMode()==NM_Client)return;
  TSharedRef<FJsonObject> J=MakeShared<FJsonObject>();TArray<TSharedPtr<FJsonValue>> Values;for(const auto& Id:Removed)Values.Add(MakeShared<FJsonValueString>(Id));J->SetArrayField(TEXT("removed_buildings"),Values);
  FString Text;FJsonSerializer::Serialize(J,TJsonWriterFactory<>::Create(&Text));FString Destination=FPaths::ProjectSavedDir()/TEXT("game_state.json"),Temp=Destination+TEXT(".tmp");
  IFileManager::Get().MakeDirectory(*FPaths::ProjectSavedDir(),true);if(FFileHelper::SaveStringToFile(Text,*Temp))IFileManager::Get().Move(*Destination,*Temp,true,true);

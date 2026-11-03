@@ -13,6 +13,12 @@ try {
  if ($LASTEXITCODE -ne 0) {throw 'Elevation acquisition failed'}
  python Tools/prepare_world.py
  if ($LASTEXITCODE -ne 0) {throw 'Tile compilation failed'}
+ python Tools/refine_spawn.py
+ if ($LASTEXITCODE -ne 0) {throw 'Spawn refinement failed'}
+ python Tools/prepare_npc_routes.py
+ if ($LASTEXITCODE -ne 0) {throw 'Pedestrian routes failed'}
+ python Tools/enrich_landmarks.py
+ if ($LASTEXITCODE -ne 0) {throw 'Landmark detail generation failed'}
  python -m unittest discover -s Tests -p 'test_*.py' -v
  if ($LASTEXITCODE -ne 0) {throw 'Expanded world validation failed'}
 } finally {Pop-Location}
