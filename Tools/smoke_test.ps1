@@ -9,7 +9,7 @@ $Executable="$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 $LaunchArgs=@($Project)
 if ($Packaged) {
  if ($WorldOnly) {throw 'Use the editor build for the isolated world persistence test.'}
- $Executable=Join-Path $TaskProjectRoot 'Build\Windows\GTA_MUNDI\Binaries\Win64\GTA_MUNDI.exe'
+ $Executable=Join-Path $TaskProjectRoot 'Build\Windows\GTA_MUNDI.exe'
  $LaunchArgs=@()
  $Run=Join-Path $TaskProjectRoot ('Saved\PackagedTests\'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
  New-Item -ItemType Directory -Path $Run -Force | Out-Null
