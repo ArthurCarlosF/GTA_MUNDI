@@ -1,13 +1,13 @@
 # Limitações conhecidas
 
-- O projeto já compila e abre na Engine. O smoke de condução ainda está em correção; pacote independente e inspeção visual permanecem pendentes.
-- Cobertura geográfica é o retângulo documentado, não todo um círculo de 10 km nem todo o município. O mapa inclui os locais solicitados segundo OSM.
-- Contornos e ruas seguem OSM, mas dependem da completude do mapeamento. Alturas/larguras sem tags são aproximadas; não há fachadas fotográficas, interiores ou reprodução de todas as casas.
-- Copernicus é um modelo de superfície de 30 m, incluindo vegetação/estruturas. Não é levantamento topográfico atual de rua. Grading de ruas é uma aproximação procedural.
+- O editor abre o projeto. Os testes de movimento, condução, NPCs, streaming e persistência passaram com as camadas municipais instaladas. A distribuição Windows e a avaliação visual permanecem pendentes.
+- A cobertura segue o retângulo documentado, centrado na região industrial e incluindo os bairros e marcos solicitados segundo o OSM.
+- Ruas seguem o OSM. Os volumes de edificações vêm do OSM, PBH e GeoContagem. Larguras sem tags, acabamentos de fachadas, perfis de telhados e detalhes de interiores continuam aproximados ou pendentes.
+- O relevo usa o modelo de superfície Copernicus de 30 m, que inclui vegetação e estruturas. O nivelamento de ruas é procedural.
 - Junções de vias são sobreposições de polígonos; pontes/túneis/layers, calçadas detalhadas, marcas viárias, rampas, escadas e rotatórias visuais exigem refinamento.
 - O personagem usa Manny oficial; o carro ainda usa geometria simples. Pedestres com rotas OSM foram adicionados perto do início. Não há tráfego de veículos NPC, missões, combate ou conteúdo cinematográfico nesta base.
-- A integração multiplayer, com contas e criptografia, precisa concluir a validação em dois clientes e no pacote. Alcance externo depende da rede do anfitrião e precisa de teste de outra conexão.
-- Física Chaos customizada com raycasts precisa de ajuste e validação na Engine. Testes de forças isoladas não comprovam estabilidade do carro em jogo.
+- A sessão criptografada com dois clientes, incluindo NPCs e condução compartilhada, passou no próprio PC usando a Unreal. Falta repetir na distribuição Windows e testar a rede local a partir de outro dispositivo e pela internet.
+- A física Chaos com suspensão por raycast passou no teste jogável local. A circulação em toda a região e as interações em sessões longas ainda precisam de medição.
 - Streaming usa leitura e criação incrementais no game thread; ainda não é pipeline assíncrono completo. Cache de geometria é offline. Não há expansão automática da fonte além dos tiles baixados.
 - Rebasing regional foi implementado; atravessar todo o planeta e mudar entre planetas ainda requer troca de frame e LOD global.
 - Persistência atual cobre construções removidas; posição/estado completo de veículo e personagem ainda não são salvos.

@@ -66,15 +66,27 @@ async def run(engine,packaged):
             ticket=await asyncio.to_thread(request_json,'127.0.0.1',auth_port,pin,'/register',credentials)
             key_file=session_key_file(ticket['ticket'],ticket['session_key']);keys.append(key_file)
             launch(role,game_url('127.0.0.1',game_port,ticket['ticket'],ticket['proof']),['-game',f'-SessionKeyFile={key_file}'])
+        first_failure=None
         def reports_ready():
+            nonlocal first_failure
             results={role:latest_report(run_dir/role/'index.json') for role in processes}
             for role,process in processes.items():
                 if process.poll() is not None and not results[role]:raise RuntimeError(f'{role} exited without a fresh automation result; inspect {role}.log')
-            if any(result and result['state']!='Success' for result in results.values()):raise RuntimeError('Network automation failed; inspect the per-peer reports')
+            if any(result and result['state']!='Success' for result in results.values()):
+                if first_failure is None:
+                    first_failure=time.monotonic()
+                if all(results.values()) or time.monotonic()-first_failure>30:
+                    states=', '.join(f'{role}: {result["state"] if result else "pending"}' for role,result in results.items())
+                    raise RuntimeError(f'Network automation failed ({states}); see {run_dir}')
             return results if all(results.values()) else None
         results=await wait_for(reports_ready,1200,'server and both client reports')
-        summary={'server_and_clients':{role:entry['state'] for role,entry in results.items()},'scope':'Actual encrypted Unreal UDP on loopback; no public Internet reachability claim','test_directory':str(run_dir)}
-        (ROOT/'Artifacts/network_validation.json').write_text(json.dumps(summary,indent=2),encoding='utf-8');print(json.dumps(summary,indent=2),flush=True)
+        summary={'server_and_clients':{role:entry['state'] for role,entry in results.items()},
+                 'build':'Windows distribution' if packaged else 'Unreal editor executable',
+                 'scope':'Actual encrypted Unreal UDP on loopback; no public Internet reachability claim',
+                 'test_directory':str(run_dir)}
+        report_name='network_validation_packaged.json' if packaged else 'network_validation.json'
+        (ROOT/'Artifacts'/report_name).write_text(json.dumps(summary,indent=2),encoding='utf-8')
+        print(json.dumps(summary,indent=2),flush=True)
     finally:
         for process in processes.values():
             if process.poll() is None:process.terminate()

@@ -31,6 +31,22 @@ APlanetVehicle::APlanetVehicle(){
  auto Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));Camera->SetupAttachment(Arm);
 }
 void APlanetVehicle::BeginPlay(){Super::BeginPlay();Chassis->SetSimulatePhysics(HasAuthority());if(HasAuthority()){Chassis->SetMassOverrideInKg(NAME_None,1200,true);Chassis->SetCenterOfMass(FVector(0,0,-20));}}
+void APlanetVehicle::PawnClientRestart(){
+ Super::PawnClientRestart();
+ // The parked vehicle starts with the brake on. Reset the owning client's input on every entry.
+ Throttle=0;
+ Steering=0;
+ Braking=false;
+ InputSendElapsed=0;
+}
+void APlanetVehicle::OnRep_ReplicatedMovement(){
+ if(HasAuthority()||!IsReplicatingMovement())return;
+ // Only the server integrates the chassis. Both the driver and observers use its pose.
+ if(Chassis->IsSimulatingPhysics())Chassis->SetSimulatePhysics(false);
+ const FRepMovement& Movement=GetReplicatedMovement();
+ const FVector Location=FRepMovement::RebaseOntoLocalOrigin(Movement.Location,this);
+ SetActorLocationAndRotation(Location,Movement.Rotation,false,nullptr,ETeleportType::TeleportPhysics);
+}
 void APlanetVehicle::Tick(float dt){
  Super::Tick(dt);auto Mode=GetWorld()->GetGameState<APlanetWorldState>();if(!Mode||dt<=0)return;
  if(!HasAuthority()){if(IsLocallyControlled()){InputSendElapsed+=dt;if(InputSendElapsed>=.05f){ServerDrive(Throttle,Steering,Braking);InputSendElapsed=0;}}return;}
@@ -64,7 +80,10 @@ void APlanetVehicle::Tick(float dt){
  if(Driver)Driver->SetActorLocation(GetActorLocation());
  if(GetActorLocation().Z<-1000000)Recover();
 }
-float APlanetVehicle::SpeedKmh()const{return Chassis->GetPhysicsLinearVelocity().Size()*.036f;}
+float APlanetVehicle::SpeedKmh()const{
+ const FVector Velocity=HasAuthority()?Chassis->GetPhysicsLinearVelocity():GetReplicatedMovement().LinearVelocity;
+ return Velocity.Size()*.036f;
+}
 void APlanetVehicle::Gas(float v){Throttle=v;}void APlanetVehicle::Steer(float v){Steering=v;}void APlanetVehicle::BrakeOn(){Braking=true;}void APlanetVehicle::BrakeOff(){Braking=false;}
 void APlanetVehicle::Turn(float v){AddControllerYawInput(v);}void APlanetVehicle::Look(float v){AddControllerPitchInput(v);}
 void APlanetVehicle::Recover(){if(!HasAuthority()){ServerRecover();return;}auto Mode=GetWorld()->GetGameState<APlanetWorldState>();if(!Mode)return;FVector Up=-Mode->GravityAt(GetActorLocation()).GetSafeNormal();

@@ -81,6 +81,7 @@ public:
     Key(PC,EKeys::E,false);if(PC->GetPawn()==Car.Get()){Test->TestTrue(TEXT("Server granted client vehicle possession"),Car->GetDriver()!=nullptr);Key(PC,EKeys::W,true);Phase=3;PhaseTime=Now;}
     else if(Now-PhaseTime>5){Test->AddError(TEXT("Vehicle possession did not replicate to owning client"));return true;}
    }else if(Phase==3&&Now-PhaseTime>2){
+    Test->AddInfo(FString::Printf(TEXT("Driver saw the car travel %.2f m"),MaximumCarTravel/100.));
     Test->TestTrue(TEXT("Client drive input moves server-owned physics"),MaximumCarTravel>100);Key(PC,EKeys::W,false);Key(PC,EKeys::SpaceBar,true);Phase=4;PhaseTime=Now;
    }else if(Phase==4&&Now-PhaseTime>2){Key(PC,EKeys::SpaceBar,false);Key(PC,EKeys::E,true);Phase=5;PhaseTime=Now;
    }else if(Phase==5){
@@ -91,6 +92,7 @@ public:
    int32 MovingNPCs=0;for(const auto& Entry:NPCPositions)if(Entry.Key.IsValid()&&FVector::Dist2D(Entry.Value,Entry.Key->GetActorLocation())>30)++MovingNPCs;
    Test->TestTrue(TEXT("Two authenticated players shared the world"),SeenTwo);
    Test->TestTrue(TEXT("Shared NPCs exist"),NPCPositions.Num()>0);Test->TestTrue(TEXT("NPC movement visible on this peer"),MovingNPCs>0);
+   Test->AddInfo(FString::Printf(TEXT("This peer saw the car travel %.2f m"),MaximumCarTravel/100.));
    Test->TestTrue(TEXT("Vehicle movement replicated to observer"),MaximumCarTravel>100);
    Test->TestTrue(TEXT("Driver entry and exit visible on observer"),SeenDriver&&SeenExit);
    if(Driver.IsValid())Test->TestTrue(TEXT("Observer sees avatar restored after exit"),!Driver->IsHidden()&&Driver->GetActorEnableCollision());

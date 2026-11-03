@@ -11,6 +11,8 @@ class GTA_MUNDI_API APlanetVehicle : public APawn {
 public:
  APlanetVehicle();virtual void Tick(float DeltaSeconds) override;
  virtual void BeginPlay() override;
+ virtual void PawnClientRestart() override;
+ virtual void OnRep_ReplicatedMovement() override;
  virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
  virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
  bool Enter(APlanetCharacter* Character);void Exit();float SpeedKmh() const;
