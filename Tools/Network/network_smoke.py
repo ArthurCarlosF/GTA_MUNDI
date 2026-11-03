@@ -1,11 +1,16 @@
 """Launch an isolated Unreal server and two real encrypted loopback clients."""
 import argparse,asyncio,hashlib,json,os,secrets,socket,subprocess,sys,time
 from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+runtime=ROOT/'Dependencies/python'
+if runtime.is_dir():
+    sys.path.insert(0,str(runtime))
+
 from account_service import AccountStore,create_app,ensure_certificate
 from client_launcher import request_json,session_key_file,game_url
 from aiohttp import web
 
-ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'Tools'))
 from disk_guard import check
 
@@ -39,18 +44,22 @@ async def run(engine,packaged):
     else:prefix=[str(engine/'Engine/Binaries/Win64/UnrealEditor-Cmd.exe'),str(ROOT/'GTA_MUNDI.uproject')]
     if not Path(prefix[0]).is_file():raise FileNotFoundError(prefix[0])
     env=dict(os.environ);env['UE-LocalDataCachePath']=str(ROOT/'DerivedDataCache');env['UE-ZenDataPath']=str(ROOT/'DerivedDataCache/Zen');env['UE-ZenSubprocessDataPath']=env['UE-ZenDataPath']
-    common=['-nullrhi','-nosound','-unattended','-nosplash','-stdout','-FullStdOutLogOutput','-forcelogflush',f'-ZenDataPath={env["UE-ZenDataPath"]}',
+    common=['-nullrhi','-nosound','-unattended','-nosplash','-stdout','-FullStdOutLogOutput',f'-ZenDataPath={env["UE-ZenDataPath"]}',
             '-ExecCmds=t.IdleWhenNotForeground 0,Slate.bAllowThrottling 0,t.MaxFPS 45,Automation RunTests GTA_MUNDI.NetworkSmoke','-TestExit=Automation Test Queue Empty']
     def launch(role,url,extra):
         report=run_dir/role;report.mkdir();log=run_dir/f'{role}.log';stream=log.open('wb');files.append(stream)
-        command=[*prefix,url,*extra,*common,f'-AbsLog={run_dir/(role+".unreal.log")}',f'-ReportExportPath={report}']
+        command=[*prefix,url,*extra,*common,f'-UserDir={run_dir/(role+"-user")}',
+                 f'-AbsLog={run_dir/(role+".unreal.log")}',f'-ReportExportPath={report}']
         process=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));processes[role]=process
         print(f'{role} started (PID {process.pid})',flush=True)
     try:
         launch('server','/Game/Maps/Bootstrap',['-server','-multihome=127.0.0.1',f'-port={game_port}',f'-AuthTicketDir={store.tickets}'])
         def ready():
             if processes['server'].poll() is not None:raise RuntimeError('Unreal server exited before listening; inspect server.log')
-            return 'listening on port' in (run_dir/'server.log').read_text(encoding='utf-8',errors='replace').lower()
+            log=(run_dir/'server.log').read_text(encoding='utf-8',errors='replace')
+            if 'CreateNamedNetDriver failed to create driver' in log:
+                raise RuntimeError('Unreal could not initialize the game network driver; inspect server.log')
+            return f'IpNetDriver listening on port {game_port}' in log
         await wait_for(ready,900,'Unreal server listen')
         for role in ('qa_alpha','qa_beta'):
             credentials={'name':role,'password':secrets.token_urlsafe(28)}

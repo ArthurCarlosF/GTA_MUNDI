@@ -14,6 +14,8 @@ Na pasta do projeto:
 
 setup_unreal compila, cria material de cores por vértice e salva o mapa Bootstrap. O script de smoke testa movimento, salto, posse do carro, aceleração e desembarque; seu relatório precisa ser lido antes de declarar sucesso.
 
+`Tools/smoke_test.ps1 -WorldOnly` usa um diretório de teste separado para verificar a remoção de uma construção, a troca de tiles em uma viagem até o Jatobá e a recuperação da alteração ao reabrir o mapa.
+
 ## Controles
 WASD: andar/dirigir. Mouse: câmera. Shift: correr. Espaço: pular/frear. E: entrar/sair do carro. R: recuperar personagem/carro. F: remover construção apontada, alteração persistida.
 Console: `ExpandWorld 10000`, `Visit Tirol`, `Visit Lindeia`, `SaveWorld`. Visit é ferramenta de desenvolvimento e pode posicionar o jogador sobre um marco; não é navegação final.
@@ -41,5 +43,7 @@ Instalações, dependências e caches do projeto em D:. Preservar mais de 50 GiB
 Ver ARCHITECTURE.md, KNOWN_LIMITATIONS.md, ROADMAP.md e NEXT_STEPS.md para continuidade.
 
 Para refinar os dados após `prepare_world.py`, execute `Tools/refine_spawn.py`, `Tools/prepare_npc_routes.py` e `Tools/enrich_landmarks.py` nessa ordem. A preparação dos contornos PBH usa `Tools/prepare_municipal_buildings.py`; por padrão ela gera uma camada de revisão, e `--install` aplica a camada já preparada ao mapa. A fonte e seus limites estão em `Data/references/survey.json` e `CREDITS.md`.
+
+Para preparar a camada municipal de Contagem, execute `python Tools/fetch_contagem_buildings.py` e depois `python Tools/prepare_contagem_buildings.py` com as dependências geográficas. O primeiro comando verifica os identificadores e guarda o recorte da região em cache. O segundo prepara malhas separadas com contornos e alturas do serviço público, preservando as edificações OSM sobrepostas. A integração exige `--install` e deve ocorrer com o jogo e o servidor fechados. Mantenha `CREDITS.md` na distribuição para atribuição da fonte.
 
 O modo online e o servidor neste PC são documentados em `NETWORK.md`. Para reconstruir o launcher e o serviço de contas independentes do Python do jogador, use `Tools/Network/build_launchers.ps1`. Leia `TEST_RESULTS.md` para distinguir verificações concluídas de testes pendentes.

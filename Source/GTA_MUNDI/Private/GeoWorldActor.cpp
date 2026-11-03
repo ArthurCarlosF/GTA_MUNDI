@@ -14,34 +14,68 @@
 namespace {
 bool ReadJson(const FString& File,TSharedPtr<FJsonObject>& Out){FString S;return FFileHelper::LoadFileToString(S,*File)&&FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),Out)&&Out.IsValid();}
 FVector JsonVector(const TArray<TSharedPtr<FJsonValue>>& A){return FVector(A[0]->AsNumber(),A[1]->AsNumber(),A[2]->AsNumber());}
-void Section(UProceduralMeshComponent* Mesh,int32 Index,const TSharedPtr<FJsonObject>& Json,UMaterialInterface* Material){
- TArray<FVector> V;TArray<int32> I;TArray<FVector2D> UV;TArray<FColor> C;TArray<FVector> Normals;TArray<FProcMeshTangent> Tangents;
- auto Color=Json->GetArrayField(TEXT("color"));FColor Tint(uint8(Color[0]->AsNumber()),uint8(Color[1]->AsNumber()),uint8(Color[2]->AsNumber()));
- const TArray<TSharedPtr<FJsonValue>>* VertexColors=nullptr;Json->TryGetArrayField(TEXT("vertex_colors"),VertexColors);
- for(const auto& Item:Json->GetArrayField(TEXT("vertices"))){FVector E=JsonVector(Item->AsArray());auto U=Planet::enuToUnreal({E.X,E.Y,E.Z});FVector P=FVector(U.x,U.y,U.z)*100;V.Add(P);UV.Add(FVector2D(P.X/500,P.Y/500));C.Add(Tint);}
- if(VertexColors&&VertexColors->Num()==C.Num())for(int32 IndexColor=0;IndexColor<C.Num();++IndexColor){auto RGB=(*VertexColors)[IndexColor]->AsArray();if(RGB.Num()==3)C[IndexColor]=FColor(uint8(RGB[0]->AsNumber()),uint8(RGB[1]->AsNumber()),uint8(RGB[2]->AsNumber()));}
- for(const auto& Item:Json->GetArrayField(TEXT("indices")))I.Add(int32(Item->AsNumber()));
- if(V.Num()==0||I.Num()==0)return;
- // Reflecting ENU north into Unreal south reverses triangle winding.
- // Preserve outward normals for lighting and one-sided collision queries.
- for(int32 Triangle=0;Triangle+2<I.Num();Triangle+=3)Swap(I[Triangle+1],I[Triangle+2]);
- // These color-only meshes do not need UV seam welding. The general Kismet
- // helper scans all vertices for every triangle corner, stalling large roads.
- // Accumulate indexed, area-weighted normals in linear time instead.
- Normals.SetNumZeroed(V.Num());Tangents.Reserve(V.Num());
- for(int32 Triangle=0;Triangle+2<I.Num();Triangle+=3){
-  int32 A=I[Triangle],B=I[Triangle+1],D=I[Triangle+2];
-  FVector Face=FVector::CrossProduct(V[D]-V[A],V[B]-V[A]);
-  Normals[A]+=Face;Normals[B]+=Face;Normals[D]+=Face;
+struct FGeoMeshData {
+ TArray<FVector> Vertices;
+ TArray<int32> Indices;
+ TArray<FVector2D> UV;
+ TArray<FColor> Colors;
+
+ void Append(const TSharedPtr<FJsonObject>& Json) {
+  const auto& Positions=Json->GetArrayField(TEXT("vertices"));
+  const auto& Triangles=Json->GetArrayField(TEXT("indices"));
+  if(Positions.IsEmpty()||Triangles.IsEmpty())return;
+
+  const int32 Offset=Vertices.Num();
+  const FVector RGB=JsonVector(Json->GetArrayField(TEXT("color")));
+  const FColor Tint(uint8(RGB.X),uint8(RGB.Y),uint8(RGB.Z));
+  const TArray<TSharedPtr<FJsonValue>>* VertexColors=nullptr;
+  Json->TryGetArrayField(TEXT("vertex_colors"),VertexColors);
+  const bool HasVertexColors=VertexColors&&VertexColors->Num()==Positions.Num();
+  for(int32 Index=0;Index<Positions.Num();++Index) {
+   const FVector ENU=JsonVector(Positions[Index]->AsArray());
+   const auto ESU=Planet::enuToUnreal({ENU.X,ENU.Y,ENU.Z});
+   const FVector Point=FVector(ESU.x,ESU.y,ESU.z)*100;
+   Vertices.Add(Point);
+   UV.Emplace(Point.X/500,Point.Y/500);
+   FColor Color=Tint;
+   if(HasVertexColors) {
+    const auto& Channels=(*VertexColors)[Index]->AsArray();
+    if(Channels.Num()==3)Color=FColor(uint8(Channels[0]->AsNumber()),uint8(Channels[1]->AsNumber()),uint8(Channels[2]->AsNumber()));
+   }
+   Colors.Add(Color);
+  }
+  // Reflecting ENU north into Unreal south reverses winding.
+  for(int32 Triangle=0;Triangle+2<Triangles.Num();Triangle+=3) {
+   Indices.Add(Offset+int32(Triangles[Triangle]->AsNumber()));
+   Indices.Add(Offset+int32(Triangles[Triangle+2]->AsNumber()));
+   Indices.Add(Offset+int32(Triangles[Triangle+1]->AsNumber()));
+  }
  }
- for(FVector& Normal:Normals){
-  Normal=Normal.GetSafeNormal(SMALL_NUMBER,FVector::UpVector);
-  FVector Tangent=FVector::VectorPlaneProject(FVector::ForwardVector,Normal).GetSafeNormal();
-  if(Tangent.IsNearlyZero())Tangent=FVector::VectorPlaneProject(FVector::RightVector,Normal).GetSafeNormal();
-  Tangents.Add(FProcMeshTangent(Tangent,false));
+
+ void Create(UProceduralMeshComponent* Mesh,UMaterialInterface* Material) const {
+  if(Indices.IsEmpty())return;
+  TArray<FVector> Normals;
+  Normals.Init(FVector::ZeroVector,Vertices.Num());
+  // Indexed, area-weighted normals avoid the general tangent helper's vertex search.
+  for(int32 Triangle=0;Triangle+2<Indices.Num();Triangle+=3) {
+   const int32 A=Indices[Triangle],B=Indices[Triangle+1],C=Indices[Triangle+2];
+   const FVector Face=FVector::CrossProduct(Vertices[C]-Vertices[A],Vertices[B]-Vertices[A]);
+   Normals[A]+=Face;
+   Normals[B]+=Face;
+   Normals[C]+=Face;
+  }
+  TArray<FProcMeshTangent> Tangents;
+  Tangents.Reserve(Vertices.Num());
+  for(FVector& Normal:Normals) {
+   Normal=Normal.GetSafeNormal(SMALL_NUMBER,FVector::UpVector);
+   FVector Tangent=FVector::VectorPlaneProject(FVector::ForwardVector,Normal).GetSafeNormal();
+   if(Tangent.IsNearlyZero())Tangent=FVector::VectorPlaneProject(FVector::RightVector,Normal).GetSafeNormal();
+   Tangents.Emplace(Tangent,false);
+  }
+  Mesh->CreateMeshSection(0,Vertices,Indices,Normals,UV,Colors,Tangents,true);
+  if(Material)Mesh->SetMaterial(0,Material);
  }
- Mesh->CreateMeshSection(Index,V,I,Normals,UV,C,Tangents,true);if(Material)Mesh->SetMaterial(Index,Material);
-}
+};
 }
 AGeoWorldActor::AGeoWorldActor(){PrimaryActorTick.bCanEverTick=true;}
 bool AGeoWorldActor::Initialize(APlanetWorldState* InMode){
@@ -62,12 +96,21 @@ void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
  auto Axis=[this](Planet::Vec V){auto L=Planet::enuToUnreal(Mode->LocalFrame->localVector(V));return FVector(L.x,L.y,L.z);};
  FQuat Rotation=FRotationMatrix::MakeFromXZ(Axis(TileFrame.east),Axis(TileFrame.up)).ToQuat();Actor->SetActorLocationAndRotation(Position,Rotation);
  auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->bUseAsyncCooking=Loaded.Num()>0&&!Synchronous;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
- int Index=0;for(const auto& S:Data->GetArrayField(TEXT("sections")))Section(Terrain,Index++,S->AsObject(),Material);
+ {
+  // Static tile layers share a material. Build them together so Chaos cooks collision once per tile.
+  FGeoMeshData TileMesh;
+  for(const auto& Layer:Data->GetArrayField(TEXT("sections")))TileMesh.Append(Layer->AsObject());
+  TileMesh.Create(Terrain,Material);
+ }
  TArray<TWeakObjectPtr<AActor>> ChildActors;
  for(const auto& Entry:Data->GetArrayField(TEXT("buildings"))){auto J=Entry->AsObject();FString Id=J->GetStringField(TEXT("id"));if(Removed.Contains(Id))continue;
   auto Building=GetWorld()->SpawnActor<AActor>();Building->Tags.Add(FName(*Id));Building->Tags.Add(TEXT("GeoBuilding"));
   auto Mesh=NewObject<UProceduralMeshComponent>(Building);Building->SetRootComponent(Mesh);Mesh->bUseAsyncCooking=true;Mesh->RegisterComponent();Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-  Building->SetActorTransform(Actor->GetActorTransform());Section(Mesh,0,J,Material);ChildActors.Add(Building);
+  Building->SetActorTransform(Actor->GetActorTransform());
+  FGeoMeshData BuildingMesh;
+  BuildingMesh.Append(J);
+  BuildingMesh.Create(Mesh,Material);
+  ChildActors.Add(Building);
  }
  Loaded.Add(T.Id,Actor);Buildings.Add(T.Id,MoveTemp(ChildActors));
 }

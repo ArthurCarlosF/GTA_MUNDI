@@ -5,6 +5,7 @@ The --install operation merges it into the region's existing tile files.
 """
 import argparse,csv,hashlib,json,math,os,re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 from prepare_world import ROOT,Frame,N,STEP,key,parse_osm
 from disk_guard import check
@@ -38,7 +39,7 @@ def terrain_z(tile,lat,lon):
     surface=tile['sections'][0]['vertices'];q=i*(N+1)+j
     return (1-v)*((1-u)*surface[q][2]+u*surface[q+1][2])+v*((1-u)*surface[q+N+1][2]+u*surface[q+N+2][2])
 
-def section(tile,buildings):
+def section(tile,buildings,kind='pbh_buildings',height_source='PBH mean DSM minus mean DTM'):
     frame=Frame(*tile['anchor']);vertices=[];triangles=[];colors=[];height_samples=[]
     def append(points,color,index):
         start=len(vertices);vertices.extend(points);colors.extend([color]*len(points));triangles.extend(start+i for i in index)
@@ -47,21 +48,25 @@ def section(tile,buildings):
         seed=int(hashlib.sha256(identity.encode()).hexdigest()[:2],16)%18
         roof_color=[141+seed,104+seed,83+seed] if area<250 else [145+seed,143+seed,137+seed]
         wall_color=[162+seed,151+seed,132+seed]
-        def local(lon,lat,z):
-            point=frame.local(lat,lon,tile['anchor'][2]);return [round(float(point[0]),4),round(float(point[1]),4),round(z,4)]
+        @lru_cache(maxsize=None)
+        def position(lon,lat):
+            point=frame.local(lat,lon,tile['anchor'][2])
+            floor=min(terrain_z(tile,lat,lon)-.5,roof_z-.7)
+            return round(float(point[0]),4),round(float(point[1]),4),round(floor,4)
+        roof=round(roof_z,4)
         for triangle in constrained_delaunay_triangles(polygon).geoms:
             coords=list(triangle.exterior.coords)[:3];a,b,c=coords
             cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);order=[0,2,1] if cross>0 else [0,1,2]
-            append([local(lon,lat,roof_z) for lon,lat in coords],roof_color,order)
+            append([(*position(lon,lat)[:2],roof) for lon,lat in coords],roof_color,order)
         for ring in [polygon.exterior,*polygon.interiors]:
             coords=list(ring.coords)
             for (lo,la),(next_lo,next_la) in zip(coords,coords[1:]):
                 if (lo,la)==(next_lo,next_la):continue
-                floor_a=min(terrain_z(tile,la,lo)-.5,roof_z-.7);floor_b=min(terrain_z(tile,next_la,next_lo)-.5,roof_z-.7)
-                append([local(lo,la,floor_a),local(next_lo,next_la,floor_b),local(lo,la,roof_z),local(next_lo,next_la,roof_z)],wall_color,[0,2,1,1,2,3])
+                start=position(lo,la);end=position(next_lo,next_la)
+                append([start,end,(*start[:2],roof),(*end[:2],roof)],wall_color,[0,2,1,1,2,3])
         height_samples.append(round(height,2))
-    return {'kind':'pbh_buildings','color':[152,137,119],'vertex_colors':colors,'vertices':vertices,'indices':triangles,'feature_count':len(buildings),
-            'height_min_m':min(height_samples),'height_max_m':max(height_samples),'height_source':'PBH mean DSM minus mean DTM','appearance_estimated':True}
+    return {'kind':kind,'color':[152,137,119],'vertex_colors':colors,'vertices':vertices,'indices':triangles,'feature_count':len(buildings),
+            'height_min_m':min(height_samples),'height_max_m':max(height_samples),'height_source':height_source,'appearance_estimated':True}
 
 def prepare(crs):
     check(900*1024**2)
@@ -103,13 +108,14 @@ def prepare(crs):
            'scope':'Municipal PBH footprints and elevation-derived heights; facade appearance estimated; independent staged tile sections', 'tiles':entries}
     write(STAGE/'manifest.json',audit);print(json.dumps({k:v for k,v in audit.items() if k!='tiles'},ensure_ascii=False,indent=2),flush=True)
 
-def install():
-    check(900*1024**2);audit=json.loads((STAGE/'manifest.json').read_text(encoding='utf-8'));path=REGION/'world.json';manifest=json.loads(path.read_text(encoding='utf-8'));tiles={t['id']:t for t in manifest['tiles']}
+def install(stage=STAGE,kind='pbh_buildings',metadata_key='municipal_fidelity'):
+    check(900*1024**2);audit=json.loads((stage/'manifest.json').read_text(encoding='utf-8'));path=REGION/'world.json';manifest=json.loads(path.read_text(encoding='utf-8'));tiles={t['id']:t for t in manifest['tiles']}
     for overlay in audit['tiles']:
-        entry=tiles[overlay['id']];tile_path=REGION/entry['file'];tile=json.loads(tile_path.read_text(encoding='utf-8'));mesh=json.loads((STAGE/overlay['file']).read_text(encoding='utf-8'))
-        tile['sections']=[s for s in tile['sections'] if s['kind']!='pbh_buildings'];tile['sections'].append(mesh)
+        entry=tiles[overlay['id']];tile_path=REGION/entry['file'];tile=json.loads(tile_path.read_text(encoding='utf-8'));mesh=json.loads((stage/overlay['file']).read_text(encoding='utf-8'))
+        if mesh['kind']!=kind:raise ValueError(f'Unexpected overlay kind in {overlay["file"]}')
+        tile['sections']=[s for s in tile['sections'] if s['kind']!=kind];tile['sections'].append(mesh)
         entry['bytes']=write(tile_path,tile);entry['sha256']=digest(tile_path,'sha256')
-    manifest['municipal_fidelity']={k:v for k,v in audit.items() if k!='tiles'};write(path,manifest)
+    manifest[metadata_key]={k:v for k,v in audit.items() if k!='tiles'};write(path,manifest)
     print(f'Installed {audit["added_buildings"]} municipal buildings across {len(audit["tiles"])} tiles.')
 
 if __name__=='__main__':

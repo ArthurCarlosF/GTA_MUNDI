@@ -10,9 +10,13 @@ if (!(Test-Path -LiteralPath $Exe) -or !(Test-Path -LiteralPath "$GameRoot\Data\
 $State=Join-Path $ProjectRoot 'Saved\NetworkServer'
 New-Item -ItemType Directory -Path $State -Force | Out-Null
 $AuthExe=Join-Path $PackRoot 'GTA_MUNDI_Contas.exe'
-if (Test-Path -LiteralPath $AuthExe) {$AuthPrefix=@()}
-else {$AuthExe=(Get-Command python.exe).Source;$AuthPrefix=@('"'+(Join-Path $ProjectRoot 'Tools\Network\account_service.py')+'"')}
-$AuthArgs=$AuthPrefix+@('--root',('"'+$GameRoot+'"'),'--state-dir',('"'+$State+'"'),'--port',$AuthPort,'--game-port',$GamePort)
+$UseFrozenAuth=Test-Path -LiteralPath $AuthExe
+if ($UseFrozenAuth) {$AuthPrefix=@()}
+else {
+ $AuthExe=(Get-Command python.exe).Source
+ $AuthPrefix=@('"'+(Join-Path $ProjectRoot 'Tools\Network\account_service.py')+'"')
+}
+$AuthArgs=$AuthPrefix+@('--root',('"'+$GameRoot+'"'),'--state-dir',('"'+$State+'"'),'--host','0.0.0.0','--port',$AuthPort,'--game-port',$GamePort)
 if ($ClosedRegistration) {$AuthArgs+='--closed-registration'}
 $Auth=$null;$Game=$null
 try {
@@ -24,14 +28,14 @@ try {
  $PublicInvite=Join-Path $ProjectRoot 'Saved\Network\servidor.json'
  New-Item -ItemType Directory -Path (Split-Path -Parent $PublicInvite) -Force | Out-Null
  $Invite | ConvertTo-Json | Set-Content -LiteralPath $PublicInvite -Encoding utf8
- $GameLog=Join-Path $State 'game-server.log'
- $GameArgs=@('/Game/Maps/Bootstrap','-server','-nullrhi','-nosound','-unattended','-forcelogflush',"-port=$GamePort",('"-AuthTicketDir='+$State+'\Tickets"'),('"-AbsLog='+$GameLog+'"'))
+ $GameLog=Join-Path $State ('game-server-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+'.log')
+ $GameArgs=@('/Game/Maps/Bootstrap','-server','-nullrhi','-nosound','-unattended',"-port=$GamePort",('"-UserDir='+$State+'\GameUser"'),('"-AuthTicketDir='+$State+'\Tickets"'),('"-AbsLog='+$GameLog+'"'))
  $Game=Start-Process -FilePath $Exe -ArgumentList $GameArgs -WorkingDirectory $PackRoot -WindowStyle Hidden -PassThru
  $Deadline=(Get-Date).AddMinutes(15)
  do {
   if ($Game.HasExited -or (Get-Date) -gt $Deadline) {throw "Servidor nao abriu a porta UDP $GamePort. Consulte $GameLog"}
   Start-Sleep -Seconds 1
- } until ((Test-Path -LiteralPath $GameLog) -and (Select-String -LiteralPath $GameLog -SimpleMatch "listening on port $GamePort" -Quiet))
+ } until ((Test-Path -LiteralPath $GameLog) -and (Select-String -LiteralPath $GameLog -SimpleMatch "IpNetDriver listening on port $GamePort" -Quiet))
  $Auth=Start-Process -FilePath $AuthExe -ArgumentList $AuthArgs -WindowStyle Hidden -PassThru
  Write-Host "Servidor GTA MUNDI: jogo UDP $GamePort, contas HTTPS TCP $AuthPort."
  Write-Host "Convite para jogadores: $PublicInvite"
@@ -39,5 +43,9 @@ try {
  while (!$Game.HasExited -and !$Auth.HasExited) {Start-Sleep -Seconds 1}
  throw 'Um processo do servidor encerrou. Consulte o log do jogo em Saved/NetworkServer.'
 } finally {
- foreach($Process in @($Game,$Auth)) {if ($null -ne $Process -and !$Process.HasExited) {$Process.Kill()}}
+ if ($null -ne $Game -and !$Game.HasExited) {$Game.Kill()}
+ if ($null -ne $Auth -and !$Auth.HasExited) {
+  if ($UseFrozenAuth) {& taskkill.exe /PID $Auth.Id /T /F | Out-Null}
+  else {$Auth.Kill()}
+ }
 }

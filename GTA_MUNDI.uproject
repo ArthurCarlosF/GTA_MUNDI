@@ -13,6 +13,7 @@
   ],
   "Plugins": [
     {"Name":"AESGCMHandlerComponent","Enabled":true},
+    {"Name":"OnlineSubsystemUtils","Enabled":true},
     {"Name":"AnimationData","Enabled":true},
     {"Name":"ACLPlugin","Enabled":true},
     {"Name":"ControlRig","Enabled":true},

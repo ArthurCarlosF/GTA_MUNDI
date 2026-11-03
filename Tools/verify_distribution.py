@@ -7,22 +7,42 @@ def verify(install_missing=False):
     source=ROOT/'Data/generated';pack=ROOT/'Build/Windows';project=pack/'GTA_MUNDI';destination=project/'Data/generated'
     for path in (pack/'GTA_MUNDI.exe',project/'Binaries/Win64/GTA_MUNDI.exe'):
         if not path.is_file():raise FileNotFoundError(path)
-    manifest=json.loads((source/'world.json').read_text(encoding='utf-8'));entries=['world.json','npc_routes.json']+[entry['file'] for entry in manifest['tiles']]
+    manifest=json.loads((source/'world.json').read_text(encoding='utf-8'))
+    tile_hashes={entry['file']:entry.get('sha256') for entry in manifest['tiles']}
+    entries=['world.json','npc_routes.json',*tile_hashes]
     copied=0
+    def digest(path):
+        with path.open('rb') as stream:
+            return hashlib.file_digest(stream,'sha256').hexdigest()
     def ensure(original,staged,expected=None):
         nonlocal copied
-        if not original.is_file():raise FileNotFoundError(original)
-        if not staged.is_file() or staged.stat().st_size!=original.stat().st_size or (expected and hashlib.sha256(staged.read_bytes()).hexdigest()!=expected):
-            if not install_missing:raise ValueError('Missing or stale staged file: '+str(staged))
-            check(original.stat().st_size);staged.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(original,staged);copied+=1
+        if not original.is_file():
+            raise FileNotFoundError(original)
+        original_hash=digest(original)
+        if expected and original_hash!=expected:
+            raise ValueError('Source tile differs from the map manifest: '+str(original))
+        if staged.is_file() and staged.stat().st_size==original.stat().st_size and digest(staged)==original_hash:
+            return
+        if not install_missing:
+            raise ValueError('Missing or stale staged file: '+str(staged))
+        check(original.stat().st_size)
+        staged.parent.mkdir(parents=True,exist_ok=True)
+        temporary=staged.with_suffix(staged.suffix+'.tmp')
+        shutil.copy2(original,temporary)
+        if digest(temporary)!=original_hash:
+            raise ValueError('Copied file differs from the source: '+str(temporary))
+        temporary.replace(staged)
+        copied+=1
     for name in entries:
         original=(source/name).resolve();staged=(destination/name).resolve()
         if not original.is_relative_to(source.resolve()) or not staged.is_relative_to(destination.resolve()):raise ValueError('Tile path escapes its directory')
-        match=next((entry.get('sha256') for entry in manifest['tiles'] if entry['file']==name),None)
-        if name in ('world.json','npc_routes.json'):match=hashlib.sha256(original.read_bytes()).hexdigest()
-        ensure(original,staged,match)
-    configuration=ROOT/'Config/start_location.json';ensure(configuration,project/'Config/start_location.json',hashlib.sha256(configuration.read_bytes()).hexdigest())
-    assert not (pack/'GTA_MUNDI/Saved/NetworkServer').exists(),'Private server state must remain outside the distribution'
+        ensure(original,staged,tile_hashes.get(name))
+    ensure(ROOT/'Config/start_location.json',project/'Config/start_location.json')
+    for root in (pack,project):
+        for directory in ('Saved/NetworkServer','Saved/Network'):
+            state=root/directory
+            if any((state/name).exists() for name in ('accounts.sqlite3','TLS/server.key','Tickets')):
+                raise ValueError('Private server state found in the distribution: '+str(state))
     print(f'Windows distribution: {len(manifest["tiles"])} tiles, spawn and NPC routes verified; {copied} staged data files copied.')
 
 if __name__=='__main__':

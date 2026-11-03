@@ -121,9 +121,24 @@ def create_app(store,game_port=7777,registration=True,world_hash=''):
 
 def main():
     from aiohttp import web
-    parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--state-dir',type=Path);parser.add_argument('--host',default='0.0.0.0');parser.add_argument('--port',type=int,default=8765);parser.add_argument('--game-port',type=int,default=7777);parser.add_argument('--closed-registration',action='store_true');parser.add_argument('--init-only',action='store_true')
-    args=parser.parse_args();root=args.root.resolve();network=args.state_dir.resolve() if args.state_dir else root/'Saved/Network';store=AccountStore(network,network/'Tickets',lifetime=600);context,fingerprint=ensure_certificate(network/'TLS')
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--root',type=Path,default=ROOT)
+    parser.add_argument('--state-dir',type=Path)
+    parser.add_argument('--host',default='127.0.0.1')
+    parser.add_argument('--port',type=int,default=8765)
+    parser.add_argument('--game-port',type=int,default=7777)
+    parser.add_argument('--closed-registration',action='store_true')
+    parser.add_argument('--init-only',action='store_true')
+    args=parser.parse_args()
+    root=args.root.resolve()
+    network=args.state_dir.resolve() if args.state_dir else root/'Saved/Network'
+    if getattr(sys,'frozen',False):
+        distribution=Path(sys.executable).resolve().parent
+        if args.state_dir is None or network.is_relative_to(distribution):
+            parser.error('Use INICIAR_SERVIDOR.ps1 com dados de contas fora da pasta de distribuicao.')
     world_hash=hashlib.sha256((root/'Data/generated/world.json').read_bytes()).hexdigest()
+    store=AccountStore(network,network/'Tickets',lifetime=600)
+    context,fingerprint=ensure_certificate(network/'TLS')
     invitation={'server':'127.0.0.1','auth_port':args.port,'game_port':args.game_port,'certificate_sha256':fingerprint,'world_hash':world_hash}
     (network/'server-invite.json').write_text(json.dumps(invitation,indent=2),encoding='utf-8')
     print('Conta HTTPS pronta. Convite publico: Saved/Network/server-invite.json',flush=True)
