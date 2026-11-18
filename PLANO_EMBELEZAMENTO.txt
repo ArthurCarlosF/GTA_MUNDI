@@ -1,0 +1,9 @@
+[X] Deixar personagem igual gente
+[ ] Criar o primeiro modelo de carro do jogo
+[ ] Criar modelo genérico de prédio
+[ ] Criar modelo genérico de casa
+[ ] Criar modelo genérico de rua
+[ ] Criar modelo genérico de pedestre/NPC
+[ ] Criar réplica da minha casa
+[ ] Criar réplica do ITAU SHOPPING
+[ ] Criar réplica do Via Shopping

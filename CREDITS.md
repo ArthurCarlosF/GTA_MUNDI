@@ -1,5 +1,7 @@
 # Créditos dos dados
 
+Protagonista humano e três animações de locomoção: Microsoft Rocketbox Avatar Library, `Male_Adult_07_facial`, Copyright (c) 2020 Microsoft, licença MIT. Fonte: https://github.com/microsoft/Microsoft-Rocketbox . A licença integral está em `Data/licenses/Microsoft_Rocketbox_LICENSE.txt` e acompanha a distribuição Windows. Texturas de pele, tecido e cabelo adaptadas a materiais da Unreal; modelo de 1,82 m com esqueleto e formas faciais. Nenhum modelo, rosto, textura ou animação de GTA foi utilizado. Fontes fixadas e hashes em `Data/references/protagonist_sources.json`; reprodução por `Tools/fetch_protagonist.py` e `Tools/import_protagonist.py`.
+
 Personagem Manny e animações: conteúdo oficial dos templates da Epic Games, incluído na instalação Unreal Engine 5.5.4. Uso neste projeto Unreal conforme termos da Engine: https://www.unrealengine.com/eula/unreal . Os arquivos não foram criados originalmente por este projeto; a preparação é reproduzida por Tools/Environment/install_template_assets.ps1.
 
 Map data © OpenStreetMap contributors. Dados derivados da base OpenStreetMap sob Open Database License (ODbL) 1.0.

@@ -1,5 +1,6 @@
 #include "PlanetGameMode.h"
 #include "PlanetCharacter.h"
+#include "PlanetProtagonist.h"
 #include "PlanetVehicle.h"
 #include "PlanetPlayerController.h"
 #include "PlanetHUD.h"
@@ -13,6 +14,8 @@
 #include "GeoWorldActor.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SkyLightComponent.h"
@@ -31,7 +34,7 @@
 #include "HAL/FileManager.h"
 APlanetGameMode::APlanetGameMode(){
  PrimaryActorTick.bCanEverTick=true;PrimaryActorTick.bStartWithTickEnabled=false;
- DefaultPawnClass=APlanetCharacter::StaticClass();PlayerControllerClass=APlanetPlayerController::StaticClass();HUDClass=APlanetHUD::StaticClass();
+ DefaultPawnClass=APlanetProtagonist::StaticClass();PlayerControllerClass=APlanetPlayerController::StaticClass();HUDClass=APlanetHUD::StaticClass();
  GameStateClass=APlanetWorldState::StaticClass();
  LocalFrame=MakeUnique<Planet::Frame>(Earth,StartGeo);
 }
@@ -70,6 +73,22 @@ void APlanetGameMode::StartPlay(){
  if(FParse::Value(FCommandLine::Get(),TEXT("CaptureAfter="),CaptureAfter)&&CaptureAfter>0){
   // Automated captures must not inherit mouse movement from other desktop work.
   if(auto PC=GetWorld()->GetFirstPlayerController())PC->SetIgnoreLookInput(true);
+  FString CharacterView;
+  if(FParse::Value(FCommandLine::Get(),TEXT("CharacterView="),CharacterView)) {
+   FTimerHandle PortraitTimer;
+   GetWorld()->GetTimerManager().SetTimer(PortraitTimer,FTimerDelegate::CreateWeakLambda(this,[this,CharacterView](){
+    auto PC=GetWorld()->GetFirstPlayerController();auto Pawn=PC?PC->GetPawn():nullptr;
+    if(!Pawn)return;
+    const bool Face=CharacterView.Equals(TEXT("Face"),ESearchCase::IgnoreCase);
+    const FVector Up=Pawn->GetActorUpVector(),Forward=Pawn->GetActorForwardVector();
+    const FVector Target=Pawn->GetActorLocation()+Up*(Face?65.:0.);
+    const FVector Eye=Target+Forward*(Face?140.:350.);
+    if(auto View=GetWorld()->SpawnActor<ACameraActor>(Eye,FRotationMatrix::MakeFromXZ(Target-Eye,Up).Rotator())) {
+     View->GetCameraComponent()->SetFieldOfView(Face?38.f:65.f);
+     PC->SetViewTarget(View);
+    }
+   }),FMath::Max(1.f,CaptureAfter-2.f),false);
+  }
   FTimerHandle CaptureTimer;GetWorld()->GetTimerManager().SetTimer(CaptureTimer,FTimerDelegate::CreateWeakLambda(this,[this](){if(auto PC=GetWorld()->GetFirstPlayerController())PC->ConsoleCommand(TEXT("HighResShot 1280x720"));}),CaptureAfter,false);
  }
  if(FParse::Value(FCommandLine::Get(),TEXT("ExitAfter="),ExitAfter)&&ExitAfter>0){

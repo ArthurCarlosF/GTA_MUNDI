@@ -5,11 +5,11 @@
 - Ruas seguem o OSM. Os volumes de edificações vêm do OSM, PBH e GeoContagem. Larguras sem tags, acabamentos de fachadas, perfis de telhados e detalhes de interiores continuam aproximados ou pendentes.
 - O relevo usa o modelo de superfície Copernicus de 30 m, que inclui vegetação e estruturas. O nivelamento de ruas é procedural.
 - Junções de vias são sobreposições de polígonos; pontes/túneis/layers, calçadas detalhadas, marcas viárias, rampas, escadas e rotatórias visuais exigem refinamento.
-- O personagem usa Manny oficial; o carro ainda usa geometria simples. Pedestres com rotas OSM foram adicionados perto do início. Não há tráfego de veículos NPC, missões, combate ou conteúdo cinematográfico nesta base.
+- O protagonista usa um modelo humano licenciado da Microsoft Rocketbox, com pele, cabelo, roupas e três animações. Não há personalização do rosto/roupas nem atuação facial ou cinematográfica completa. Os pedestres continuam com Manny oficial; o carro ainda usa geometria simples. Pedestres com rotas OSM foram adicionados perto do início. Não há tráfego de veículos NPC, missões, combate ou conteúdo cinematográfico nesta base.
 - A sessão criptografada com dois clientes passou na Unreal e no pacote Windows neste PC. Falta testar a rede local a partir de outro dispositivo e pela internet.
 - A física Chaos com suspensão por raycast passou no teste jogável local. A circulação em toda a região e as interações em sessões longas ainda precisam de medição.
 - Streaming usa leitura e criação incrementais no game thread; ainda não é pipeline assíncrono completo. Cache de geometria é offline. Não há expansão automática da fonte além dos tiles baixados.
 - Rebasing regional foi implementado; atravessar todo o planeta e mudar entre planetas ainda requer troca de frame e LOD global.
 - Persistência atual cobre construções removidas; posição/estado completo de veículo e personagem ainda não são salvos.
-- O pacote atingiu 59,99 FPS na cena inicial parada, em DirectX 11 no perfil leve, e usou 733 MiB de RAM durante a medição. A fluidez durante a travessia da região e a memória de vídeo precisam de medição própria.
+- O pacote de 03/11 atingiu 59,99 FPS na cena inicial anterior, parada, em DirectX 11 no perfil leve, e usou 733 MiB de RAM durante a medição. Esse resultado não mede o protagonista humano nem o novo ponto inicial. A fluidez durante a travessia da região e a memória de vídeo precisam de medição própria.
 - Não apagar arquivos alheios para liberar espaço. Reserva do usuário: mais de 50 GiB livres em D:.

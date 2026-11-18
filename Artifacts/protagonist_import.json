@@ -1,0 +1,28 @@
+{
+  "mesh": "/Game/Protagonist/SK_Protagonist.SK_Protagonist",
+  "skeleton": "/Game/Protagonist/SK_Protagonist_Skeleton.SK_Protagonist_Skeleton",
+  "materials": [
+    "/Game/Protagonist/Materials/M_Protagonist_Body.M_Protagonist_Body",
+    "/Game/Protagonist/Materials/M_Protagonist_Head.M_Protagonist_Head",
+    "/Game/Protagonist/Materials/M_Protagonist_Opacity.M_Protagonist_Opacity"
+  ],
+  "animations": [
+    "/Game/Protagonist/Animations/A_Protagonist_Idle.A_Protagonist_Idle",
+    "/Game/Protagonist/Animations/A_Protagonist_Walk.A_Protagonist_Walk",
+    "/Game/Protagonist/Animations/A_Protagonist_Run.A_Protagonist_Run"
+  ],
+  "blendspace": "/Game/Protagonist/Animations/BS_Protagonist.BS_Protagonist",
+  "license": "MIT / Copyright (c) 2020 Microsoft",
+  "bounds_cm": {
+    "origin": [
+      0.0,
+      2.985639,
+      90.967083
+    ],
+    "half_extent": [
+      67.411407,
+      17.256075,
+      91.026462
+    ]
+  }
+}

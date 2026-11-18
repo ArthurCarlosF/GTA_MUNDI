@@ -24,8 +24,8 @@ Console: `ExpandWorld 10000`, `Visit Tirol`, `Visit Lindeia`, `SaveWorld`. Visit
 Para adicionar fonte geográfica além do pacote atual: `powershell -ExecutionPolicy Bypass -File Tools/expand_world.ps1 -RadiusMeters 12000`. A ferramenta preserva a cobertura anterior e os IDs, baixa apenas via cache limitado e recompila as regiões offline. Reinicie o jogo após atualizar o pacote. A ferramenta inicial limita esse fluxo a 12 km; áreas maiores exigem extratos regionais apropriados.
 
 ## Dados reais
-A coleta cobre Cidade Industrial, Itaú Power Shopping, ViaShopping Barreiro, Lindéia, Barreiro, Tirol, Jatobá e arredores. O ponto de início é uma rua mapeada próxima ao rótulo OSM Cidade Industrial. Não representa um endereço pessoal informado pelo usuário.
-Config/start_location.json contém latitude/longitude/altura elipsoidal. Alterar origem requer regenerar o pacote de dados coerentemente; world.json e a configuração devem concordar.
+A coleta cobre Cidade Industrial, Itaú Power Shopping, ViaShopping Barreiro, Lindéia, Barreiro, Tirol, Jatobá e arredores. O ponto de início usa as coordenadas solicitadas pelo usuário: latitude -19.97414126328992, longitude -44.0440260662731. O carro fica na Rua Professora Josefina Wanderlei Azevedo, próxima ao ponto.
+Config/start_location.json contém latitude/longitude/altura elipsoidal. `Tools/set_spawn_location.py LATITUDE LONGITUDE` preserva os tiles municipais, calcula a altura na malha existente e atualiza a origem em world.json e na configuração. Depois execute `Tools/prepare_npc_routes.py` e atualize os dados da distribuição com `Tools/verify_distribution.py --install-missing`.
 
 Reprodução da coleta/geração:
 1. `powershell -ExecutionPolicy Bypass -File Tools/Environment/install_python_deps.ps1`

@@ -1,15 +1,17 @@
 {
   "configured": true,
-  "latitude": -19.95596629055429,
-  "longitude": -44.025742291289475,
-  "altitude_ellipsoid_m": 937.877429485321,
+  "latitude": -19.97414126328992,
+  "longitude": -44.0440260662731,
+  "altitude_ellipsoid_m": 975.8521013163042,
   "radius_m": 10000,
   "stream_radius_m": 1100,
-  "spawn_description": "Actual mapped road nearest OSM Cidade Industrial place label; regional spawn chosen for the requested area, not a user street address",
-  "vehicle_latitude": -19.955876099186153,
-  "vehicle_longitude": -44.025747665982216,
-  "vehicle_altitude_ellipsoid_m": 938.9997415542603,
-  "spawn_osm_way": "way:1545742537",
-  "spawn_road_name": "Praça Antônio Mourão Guimarães",
-  "vehicle_yaw_degrees": 93.22505879469068
+  "spawn_description": "Exact WGS84 coordinates requested by user; height sampled from compiled collision terrain",
+  "vehicle_latitude": -19.97426182949808,
+  "vehicle_longitude": -44.04403302036721,
+  "vehicle_altitude_ellipsoid_m": 978.5321718755873,
+  "spawn_osm_way": "way:29177019",
+  "spawn_road_name": "Rua Professora Josefina Wanderlei Azevedo",
+  "vehicle_yaw_degrees": -66.98573079291016,
+  "spawn_road_distance_m": 5.887525373787369,
+  "spawn_exact_coordinates": true
 }
