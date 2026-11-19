@@ -1,5 +1,6 @@
 #include "../Source/GTA_MUNDI/Public/PlanetCore/Geodesy.h"
 #include "../Source/GTA_MUNDI/Public/PlanetCore/VehicleForces.h"
+#include "../Source/GTA_MUNDI/Public/PlanetCore/Minimap.h"
 #include <iostream>
 #include <cstdlib>
 using namespace Planet;
@@ -37,5 +38,21 @@ int main(){
  check(tire(-1000,0,-1,false,300000,.016,1200).forward>0,"reverse speed limit");
  check(enuToUnreal({0,1,0}).y==-1,"geographic north maps to Unreal negative Y");
  check((unrealToEnu(enuToUnreal({123.,-456.,789.}))-Vec{123.,-456.,789.}).norm()<1e-12,"scene handedness roundtrip");
+ auto mapOrigin=Minimap::project(0,0);check(mapOrigin.x==65536&&mapOrigin.y==65536,"Mercator equator and prime meridian");
+ auto mapSpawn=Minimap::project(-19.97414126328992,-44.0440260662731);
+ check(std::abs(mapSpawn.x-49500.05948733737)<1e-9&&std::abs(mapSpawn.y-72960.30699831521)<1e-9,"actual spawn agrees with independent PROJ EPSG3857");
+ check(std::abs(Minimap::metersPerPixel(-19.97414126328992)-1.1224859840863661)<1e-12,"ground scale compensates for Mercator latitude distortion");
+ check(Minimap::project(-19.973,-44.044).y<mapSpawn.y,"geographic north appears above player");
+ check(Minimap::project(-19.974,-44.043).x>mapSpawn.x,"geographic east appears right of player");
+ auto tileBounds=Minimap::bounds(49500,72960);check(tileBounds.west<-4902958.554183189&&tileBounds.east>-4902958.554183189&&tileBounds.south<-2269967.856112209&&tileBounds.north>-2269967.856112209,"requested image bounding box contains exact spawn");
+ check(std::abs(tileBounds.east-Minimap::bounds(49501,72960).west)<1e-9,"adjacent imagery columns share exact edge");
+ check(std::abs(tileBounds.south-Minimap::bounds(49500,72961).north)<1e-9,"adjacent imagery rows share exact edge");
+ check(Minimap::project(0,180).x==Minimap::project(0,-180).x,"map wraps international date line");
+ check(std::isfinite(Minimap::project(90,0).y)&&Minimap::project(90,0).y>=0,"map projection safely clamps poles");
+ threw=false;try{Minimap::project(NAN,0);}catch(const std::invalid_argument&){threw=true;}check(threw,"nonfinite map position rejected");
+ // Moving one tile must translate the background continuously, without resetting UVs.
+ const double boundaryLon=double(49501)/double(1<<17)*360.-180.;
+ auto westOfEdge=Minimap::project(-19.974,boundaryLon-1e-8),eastOfEdge=Minimap::project(-19.974,boundaryLon+1e-8);
+ check(eastOfEdge.x>westOfEdge.x&&eastOfEdge.x-westOfEdge.x<1e-5,"map scrolling stays continuous across tile boundary");
  std::cout<<checks<<" checks passed\n";
 }

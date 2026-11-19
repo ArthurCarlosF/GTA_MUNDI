@@ -18,6 +18,10 @@ if (Test-Path $Packaged) {
  Copy-Item -LiteralPath "$Root\CREDITS.md" -Destination "$Packaged\CREDITS.md" -Force
  Copy-Item -LiteralPath "$Root\Data\Copernicus_DEM_License.pdf" -Destination "$Packaged\Copernicus_DEM_License.pdf" -Force
  Copy-Item -LiteralPath "$Root\Data\licenses\Microsoft_Rocketbox_LICENSE.txt" -Destination "$Packaged\Microsoft_Rocketbox_LICENSE.txt" -Force
+ New-Item -ItemType Directory -Path "$Packaged\Data\references" -Force | Out-Null
+ foreach($Source in 'aerial_sources.json','protagonist_sources.json') {
+  Copy-Item -LiteralPath "$Root\Data\references\$Source" -Destination "$Packaged\Data\references\$Source" -Force
+ }
 }
 python "$PSScriptRoot\verify_distribution.py" --install-missing
 if ($LASTEXITCODE -ne 0) {throw 'Dados geograficos do pacote nao passaram na verificacao'}

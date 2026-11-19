@@ -19,6 +19,9 @@ setup_unreal compila, cria material de cores por vértice e salva o mapa Bootstr
 `Tools/smoke_test.ps1 -WorldOnly` usa um diretório de teste separado para verificar a remoção de uma construção, a troca de tiles em uma viagem até o Jatobá e a recuperação da alteração ao reabrir o mapa.
 
 ## Controles
+
+O minimapa no canto inferior direito acompanha o personagem e o carro usando fotografias aéreas reais. Norte fica para cima; a seta azul indica sua posição e direção. A largura mostrada corresponde a 500 m, com escala de 100 m. A imagem precisa de internet e dos serviços municipais disponíveis. Contagem usa fotos de 2023 e Belo Horizonte de 2015; mudanças posteriores às fotos podem diferir do Google Maps. Fora da cobertura ou sem conexão, o painel informa que a imagem está indisponível. `Tools/minimap_check.ps1 -Packaged` verifica carregamento real, caminhada, troca para o carro e mudança de bairro, com capturas do executável.
+
 WASD: andar/dirigir. Mouse: câmera. Shift: correr. Espaço: pular/frear. E: entrar/sair do carro. R: recuperar personagem/carro. F: remover construção apontada, alteração persistida.
 Console: `ExpandWorld 10000`, `Visit Tirol`, `Visit Lindeia`, `SaveWorld`. Visit é ferramenta de desenvolvimento e pode posicionar o jogador sobre um marco; não é navegação final.
 Para adicionar fonte geográfica além do pacote atual: `powershell -ExecutionPolicy Bypass -File Tools/expand_world.ps1 -RadiusMeters 12000`. A ferramenta preserva a cobertura anterior e os IDs, baixa apenas via cache limitado e recompila as regiões offline. Reinicie o jogo após atualizar o pacote. A ferramenta inicial limita esse fluxo a 12 km; áreas maiores exigem extratos regionais apropriados.

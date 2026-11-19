@@ -1,0 +1,32 @@
+{
+  "purpose": "Live geographic aerial imagery for the in-game minimap",
+  "projection": "EPSG:3857, XYZ zoom 17, 256 pixel tiles",
+  "runtime_storage": "Memory only, at most 64 decoded textures and four concurrent HTTPS requests. No bulk export or packaged imagery.",
+  "sources": [
+    {
+      "provider": "Prefeitura Municipal de Contagem / GeoContagem",
+      "year": 2023,
+      "survey_date": "2023-08",
+      "item": "https://geoprocessamento.contagem.mg.gov.br/portal/sharing/rest/content/items/2633d95913da4661abf0612a99e0444d?f=pjson",
+      "service": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/Hosted/Imagem_2023/MapServer",
+      "description": "ADS100 aerial orthophoto, source GSD 8 cm; the minimap displays the lower-resolution zoom 17 service tiles",
+      "license_note": "Municipal open data catalog declares CC BY 4.0. The image item's own licenseInfo field is empty. Displayed through the public tile service, attributed; no bulk export.",
+      "catalog": "https://contaspublicas.contagem.mg.gov.br/dadosAbertos"
+    },
+    {
+      "provider": "Prefeitura de Belo Horizonte / Prodabel",
+      "year": 2015,
+      "service": "https://geoservicos.pbh.gov.br/ortofoto/ORTOFOTO/wms",
+      "layer": "Ortofoto2015",
+      "catalog": "https://dados.pbh.gov.br/dataset/ortofoto-2015",
+      "access_documentation": "https://prefeitura.pbh.gov.br/bhgeo/acesso-aos-dados",
+      "license_note": "Dataset catalog lists no explicit license. This client displays the public WMS with attribution, as documented for creating external GIS systems; images are not packaged for redistribution."
+    }
+  ],
+  "limitations": [
+    "These are genuine municipal aerial photographs, not Google imagery; acquisition dates and colours may differ from Google Maps.",
+    "Imagery needs an Internet connection and availability of the municipal services.",
+    "Outside their photographic coverage, show unavailable imagery rather than fabricated geography.",
+    "No aerial photos are applied to the 3D scene by this feature."
+  ]
+}

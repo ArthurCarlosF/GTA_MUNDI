@@ -1,5 +1,7 @@
 # Limitações conhecidas
 
+- O minimapa usa fotografias municipais reais por HTTPS, com datas diferentes das imagens do Google Maps. Precisa de internet e da disponibilidade/cobertura desses serviços. Não altera os modelos ou texturas do cenário 3D. O cache é de memória e não oferece mapa aéreo offline.
+
 - A distribuição Windows passou nos testes de movimento, condução e NPCs. Streaming e persistência passaram na Unreal com o mesmo mapa municipal. A avaliação visual da cena inicial passou em janela normal.
 - A cobertura segue o retângulo documentado, centrado na região industrial e incluindo os bairros e marcos solicitados segundo o OSM.
 - Ruas seguem o OSM. Os volumes de edificações vêm do OSM, PBH e GeoContagem. Larguras sem tags, acabamentos de fachadas, perfis de telhados e detalhes de interiores continuam aproximados ou pendentes.

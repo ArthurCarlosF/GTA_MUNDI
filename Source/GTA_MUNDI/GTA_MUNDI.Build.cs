@@ -5,6 +5,6 @@ public class GTA_MUNDI : ModuleRules {
  bUseUnity = true;
  MinSourceFilesForUnityBuildOverride = 1;
  bEnableExceptions = true;
- PublicDependencyModuleNames.AddRange(new string[] {"Core", "CoreUObject", "Engine", "InputCore", "ProceduralMeshComponent", "Json", "JsonUtilities"});
+ PublicDependencyModuleNames.AddRange(new string[] {"Core", "CoreUObject", "Engine", "InputCore", "ProceduralMeshComponent", "Json", "JsonUtilities", "HTTP", "ImageWrapper"});
  }
 }
