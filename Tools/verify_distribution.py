@@ -9,7 +9,10 @@ def verify(install_missing=False):
         if not path.is_file():raise FileNotFoundError(path)
     manifest=json.loads((source/'world.json').read_text(encoding='utf-8'))
     tile_hashes={entry['file']:entry.get('sha256') for entry in manifest['tiles']}
+    tile_hashes.update({entry['road_file']:entry.get('road_sha256') for entry in manifest['tiles'] if entry.get('road_file')})
     entries=['world.json','npc_routes.json',*tile_hashes]
+    if manifest.get('roads'):
+        entries.extend([manifest['roads']['manifest'],manifest['roads']['rules'],'road_qa.json'])
     copied=0
     def digest(path):
         with path.open('rb') as stream:

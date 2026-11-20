@@ -1,0 +1,56 @@
+{
+  "validated_utc": "2026-11-20T02:22:50.683750+00:00",
+  "checks": {
+    "packaged_playable": {
+      "test": "GTA_MUNDI.PlayableSmoke",
+      "state": "Success",
+      "seconds": 23.767892837524414,
+      "report": "Saved\\PackagedTests\\20261119-231815-824\\Report\\index.json"
+    },
+    "world_persistence": {
+      "test": "GTA_MUNDI.WorldSmoke",
+      "state": "Success",
+      "seconds": 5.421854019165039,
+      "report": "Saved\\WorldTests\\20261119-162836-158\\Report\\index.json"
+    },
+    "editor_road_render": {
+      "test": "GTA_MUNDI.RoadSmoke",
+      "state": "Success",
+      "seconds": 43.93266677856445,
+      "report": "Saved/RoadTests/20261119-160631-417/Report/index.json"
+    },
+    "packaged_road_render": {
+      "test": "GTA_MUNDI.RoadSmoke",
+      "state": "Success",
+      "seconds": 44.001068115234375,
+      "report": "Saved\\RoadTests\\20261119-231849-431\\Report\\index.json"
+    },
+    "packaged_minimap": {
+      "test": "GTA_MUNDI.MinimapSmoke",
+      "state": "Success",
+      "seconds": 31.678586959838867,
+      "report": "Saved\\MinimapTests\\20261119-231946-006\\Report\\index.json"
+    }
+  },
+  "capture": "Saved\\CharacterVisualTests\\20261119-232240-529\\Gameplay\\Saved\\Screenshots\\Windows\\HighresScreenshot00000.png",
+  "all_504_tiles_geometry_audited": true,
+  "all_streets_visually_surveyed": false,
+  "fidelity_complete": false,
+  "prior_failed_attempts": [
+    "Artifacts/road_playable_smoke.log",
+    "Artifacts/road_playable_retry.log"
+  ],
+  "note": "Static ground correction validated in packaged loopback network, unchanged playable tests, streaming/persistence, five rendered pavement categories and minimap rebasing. No FPS measurement or external Internet reachability claim.",
+  "network": {
+    "server_and_clients": {
+      "server": "Success",
+      "qa_alpha": "Success",
+      "qa_beta": "Success"
+    },
+    "build": "Windows distribution",
+    "scope": "Actual encrypted Unreal UDP on loopback; no public Internet reachability claim",
+    "test_directory": "D:\\Projetos\\GTA_MUNDI\\Saved\\NetworkTests\\20261119-231726"
+  },
+  "static_geographic_ground_fix_validated": true,
+  "unit_tests": 9
+}

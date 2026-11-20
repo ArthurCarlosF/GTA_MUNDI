@@ -1,0 +1,152 @@
+{
+  "bbox": [
+    -44.095,
+    -20.045,
+    -43.99,
+    -19.93
+  ],
+  "sources": [
+    {
+      "key": "cg_pavement",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/Mapa_Logradouros_Extens%C3%A3o_e_Pavimenta%C3%A7%C3%A3o/MapServer/1",
+      "license": "CC BY 4.0; municipal open data catalog",
+      "id_field": "OBJECTID_12_13",
+      "count": 5321,
+      "pages": [
+        {
+          "file": "cg_pavement\\0.geojson",
+          "sha256": "372eb7ef9eca6e7e9acc02c1457181cc8d281aff15fcf40b274a10e46c06ae53"
+        },
+        {
+          "file": "cg_pavement\\500.geojson",
+          "sha256": "96e8dee1cee825849bb9dd8992e3485d34882806845efb98804955102fff3971"
+        },
+        {
+          "file": "cg_pavement\\1000.geojson",
+          "sha256": "8cd8172187b85f0877120c16b584dd7e0a0b0eaea9c729db777f6b701a6b8a38"
+        },
+        {
+          "file": "cg_pavement\\1500.geojson",
+          "sha256": "ee541655523750549bfe40ccf9ec834938f388a9b3b19c635299a7324867109d"
+        },
+        {
+          "file": "cg_pavement\\2000.geojson",
+          "sha256": "302202e65ae0188a58a59848e26785915d15b6f7d7aa14d2112df5d91b11dc69"
+        },
+        {
+          "file": "cg_pavement\\2500.geojson",
+          "sha256": "6f1d2238be54bc7b02653bd2b200a5e1aafe0ba664da2d0df05f6e4b7f5ce2e7"
+        },
+        {
+          "file": "cg_pavement\\3000.geojson",
+          "sha256": "12bb0a9c8b9b7805c6bd53df26191714428479a5c31aba4cab63a11bff818d3d"
+        },
+        {
+          "file": "cg_pavement\\3500.geojson",
+          "sha256": "4d28b825749b134cdc9f2ca8ec67f81ba6f81df4d62d510e454be055b4ac27f8"
+        },
+        {
+          "file": "cg_pavement\\4000.geojson",
+          "sha256": "1727febece8f04d4aaed733ee1d53c1869f3e722192ce7b3bab1491c9f715f21"
+        },
+        {
+          "file": "cg_pavement\\4500.geojson",
+          "sha256": "b66a950bd95e7ac790586156ddf8a9df57d80f16e5872468055fe41dc2919c53"
+        },
+        {
+          "file": "cg_pavement\\5000.geojson",
+          "sha256": "c1ad42aff408a959a3c9f2baa22237518f26de98855fdae2295f960a634dc92d"
+        }
+      ],
+      "file": "cg_pavement.geojson",
+      "sha256": "d1c6f45f79ed52e0a85477d70336ecddf7e21830c95407571d500d1428786406"
+    },
+    {
+      "key": "cg_edges",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer/11",
+      "license": "CC BY 4.0; municipal open data catalog",
+      "id_field": "OBJECTID",
+      "count": 3385,
+      "pages": [
+        {
+          "file": "cg_edges\\0.geojson",
+          "sha256": "33c4ae7f4f39766fc769c8b36ffba72e7df3cdbf819e678ac2afada6d498c882"
+        },
+        {
+          "file": "cg_edges\\500.geojson",
+          "sha256": "1c0ae8f4a95bdd953b86ba3b7341876d503cdf64ad421863e6750be5f5f1196b"
+        },
+        {
+          "file": "cg_edges\\1000.geojson",
+          "sha256": "5ffa977a947fe79c6e68085cb585121bd144920af935f7ad91fcfb83b1a46d2c"
+        },
+        {
+          "file": "cg_edges\\1500.geojson",
+          "sha256": "2fab6afbdd9ca272103260e7b56b7a45e520903481925b0eb5f1a772abbcc606"
+        },
+        {
+          "file": "cg_edges\\2000.geojson",
+          "sha256": "0aa9bc58d60a2cf8fbb412da428aea334a8421a2d69791a83da8a57ed803f1e5"
+        },
+        {
+          "file": "cg_edges\\2500.geojson",
+          "sha256": "fa14cce830ec78ea88d2da04b721b09789e216169660b5bc664101d5087ae785"
+        },
+        {
+          "file": "cg_edges\\3000.geojson",
+          "sha256": "fbfaf8ba4e1d7b5daccaf06e3b13408602ad59a971a771c1d9e757ac582d0d6f"
+        }
+      ],
+      "file": "cg_edges.geojson",
+      "sha256": "0acf94a997509003f04011745d7382b8e22c8fab8c1a132a049f3d1b719a8748"
+    },
+    {
+      "key": "cg_medians",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer/3",
+      "license": "CC BY 4.0; municipal open data catalog",
+      "id_field": "OBJECTID",
+      "count": 295,
+      "pages": [
+        {
+          "file": "cg_medians\\0.geojson",
+          "sha256": "3a574c56986a8643e7ac5642d8ca89586f2c77ba99da0edda5745c347d77ca0e"
+        }
+      ],
+      "file": "cg_medians.geojson",
+      "sha256": "e5bd5ff1afc78d2f591e20140dac3cc8f2e2dbe272b6695480fb64e30f3911cf"
+    },
+    {
+      "key": "pbh_pavement",
+      "file": "pbh_pavement.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/803646ad-6555-4709-9c82-a4b3df663d45/resource/c007813b-470e-43df-b764-65360f1dc3d8/download/20260803_trecho_pavimentacao.csv",
+      "catalog": "https://dados.pbh.gov.br/api/3/action/package_show?id=trecho-com-pavimentacao",
+      "license": "Creative Commons Atribuição",
+      "resource_name": "20260803_trecho_pavimentacao",
+      "md5": "9938a8f890b85a8ad09f5660d94156ff",
+      "sha256": "97010cf888c3c40230bf9bf8dfdbc1703f66bae5345889aaca2c1951965b8111"
+    },
+    {
+      "key": "pbh_streets",
+      "file": "pbh_streets.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/5497df8c-bf61-47b2-9af3-666aa9a95cf5/resource/9f9e2382-1676-473f-bc0e-a276c09ebdba/download/20261001_trecho_logradouro.csv",
+      "catalog": "https://dados.pbh.gov.br/api/3/action/package_show?id=trecho-logradouro-2",
+      "license": "Creative Commons Atribuição",
+      "resource_name": "20261001_trecho_logradouro",
+      "md5": "7c1669f555f60a08ad0cdf879a0c8538",
+      "sha256": "ea7065848ea8fa23ab3f5c400b8139519a37da52d59ce38da749a7521f013753"
+    }
+  ],
+  "accessed_utc": "2026-11-19T19:00:18.437052+00:00",
+  "notes": [
+    "OSM topology and tags retained; explicit OSM pavement retained on conflicts with municipal records.",
+    "GeoContagem pavement class proves paved/unpaved status, not asphalt composition. Curb-derived widths and offsets remain estimates.",
+    "PBH pavement exported 2026-08-03; per-segment observation date retained, often older. Only Ambos-side records classify the complete road.",
+    "PBH LARG_INICIO/LARG_FINAL are not interpreted as carriageway width. PBH street LARGURA is right of way including sidewalks and is not used as carriageway width.",
+    "Specific pavement materials are representative Epic Starter Content textures, not scans of the real streets.",
+    "Unknown paint, lane counts, sidewalk geometry and speed limits are not fabricated. Full visual fidelity remains pending."
+  ],
+  "tag_semantics": [
+    "https://wiki.openstreetmap.org/wiki/Key:oneway",
+    "https://wiki.openstreetmap.org/wiki/Key:width"
+  ]
+}

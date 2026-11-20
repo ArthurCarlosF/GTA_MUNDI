@@ -1,6 +1,8 @@
 # Próxima tarefa prioritária
 
-Embelezamento: o primeiro item de `PLANO_EMBELEZAMENTO.txt` foi concluído e validado em 18/11/2026. O protagonista é humano e o ponto inicial foi atualizado para as coordenadas solicitadas. Os demais itens seguem desmarcados; o usuário define a próxima implementação. Só marcar [X] após implementação completa e validação no jogo.
+Embelezamento: usuário escolheu o primeiro item pendente, ruas e organização viária. A camada das 504 áreas cruza OSM com pavimentação PBH/GeoContagem, meios-fios e canteiros. Mantém o ponto exato, as edificações municipais, o protagonista e o minimapa. Relatórios e lacunas em `Artifacts/road_fidelity_report.json` e `Artifacts/road_validation.json`; referências em `Data/references/roads_sources.json`.
+
+Não marcar o item de ruas [X] enquanto faltarem comprovações de pavimento, larguras, faixas, pintura, calçadas e limites no mapa completo. São 13.170 registros, apenas 45 com largura explícita no OSM e 794 com largura derivada de meios-fios, ainda estimada. Quatro registros têm indicação de existência/ausência de pintura, sem definir o desenho completo. As 613 divergências de superfície por trecho permanecem identificadas. O uso de regras genéricas não certifica uma réplica real. Pontes, sinalização e circulação de NPCs continuam tarefas próprias, sem marcar seus itens por esta alteração.
 
 Minimapa aéreo concluído e validado no executável em 19/11/2026, acompanhando personagem e carro, com fotos reais e norte fixo. Precisa de internet para carregar a imagem; fontes/datas podem diferir do Google Maps. Captura em `Artifacts/minimapa.png`.
 

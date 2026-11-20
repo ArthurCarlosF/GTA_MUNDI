@@ -71,6 +71,7 @@ public:
    if(Phase==0){
     auto Character=Cast<APlanetCharacter>(PC->GetPawn());if(!SeenTwo||NPCPositions.IsEmpty()||!Character||!Character->GetCharacterMovement()->IsMovingOnGround())return false;
     Test->TestTrue(TEXT("Client loaded geographic ground"),State->GeoWorld->LoadedCount()>0);
+    Test->TestTrue(TEXT("Geographic ground does not use a local-only movable network base"),Character->GetMovementBase()&&!MovementBaseUtility::UseRelativeLocation(Character->GetMovementBase()));
     auto Net=World->GetNetDriver();Test->TestTrue(TEXT("Gameplay connection uses AES-GCM encryption"),Net&&Net->ServerConnection&&Net->ServerConnection->IsEncryptionEnabled());
     Key(PC,EKeys::W,true);Phase=1;PhaseTime=Now;
    }else if(Phase==1){

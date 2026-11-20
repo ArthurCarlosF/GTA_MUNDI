@@ -6,6 +6,8 @@
     Resultado esperado: vias reconhecíveis e coerentes com as reais em toda a área atual do jogo, com materiais, larguras, faixas e sentidos correspondentes aos dados conferidos.
     Validação: testar inicialmente um trecho representativo e depois aplicar o processamento à região inteira. Conferir automaticamente a malha e inspecionar visualmente ruas e casos especiais. Registrar lacunas e estimativas; não considerar uma informação estimada como reprodução confirmada da realidade. Só marcar concluído após geração e validação das vias na região inteira. A implementação e a validação do comportamento dos NPCs pertencem ao item próprio de circulação.
 
+    Andamento em 19/11/2026: camada de pavimento gerada nas 504 áreas, cruzando OSM, PBH e GeoContagem; materiais por categoria, larguras explícitas/estimadas, junções e recortes de canteiros implementados. Item mantido pendente porque persistem lacunas de pavimento, largura, faixas, pintura, calçadas e velocidades. Detalhes e evidências em RELATORIO_RUAS.txt e TEST_RESULTS.md.
+
 [ ] Com o OpenStreetMap utilizar "Pontes, túneis, escadas e caminhos" para melhorar as conexões entre as partes da cidade
     Dependências: traçado das ruas e terreno de referência. Esta tarefa constrói e conecta a infraestrutura física; não programa o comportamento dos NPCs.
     Fontes e cruzamentos: combinar traçados, indicações de ponte/túnel, níveis e acessos do OpenStreetMap com modelos de terreno, levantamentos altimétricos municipais, dados de engenharia públicos e referências fotográficas autorizadas. Conferir altura do tabuleiro, vãos, entradas e saídas, rampas, escadas, largura, guarda-corpos e relação com as vias acima e abaixo.

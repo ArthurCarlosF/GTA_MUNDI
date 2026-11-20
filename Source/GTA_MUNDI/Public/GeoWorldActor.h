@@ -21,7 +21,7 @@ public:
  void ApplyRemoved(const TArray<FString>& Ids);
  bool EnsureLoadedAt(FVector Position);
 private:
- struct FTile {FString Id,File;FVector Center;FVector Anchor;};
+ struct FTile {FString Id,File,RoadFile;FVector Center;FVector Anchor;};
  TArray<FTile> Tiles;
  TArray<TSharedPtr<FJsonValue>> Landmarks;
  TSet<FString> Removed;
@@ -29,6 +29,7 @@ private:
  UPROPERTY() TObjectPtr<APlanetWorldState> Mode;
  UPROPERTY() TMap<FString,TObjectPtr<AActor>> Loaded;
  UPROPERTY() TObjectPtr<UMaterialInterface> Material;
+ UPROPERTY() TMap<FString,TObjectPtr<UMaterialInterface>> RoadMaterials;
  double StreamRadius=1100,WorldRadius=10000;
  float Accumulator=0;
  void LoadTile(const FTile& Tile,bool Synchronous=false);

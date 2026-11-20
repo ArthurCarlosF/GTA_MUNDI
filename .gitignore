@@ -11,6 +11,7 @@ Data/cache/
 Tests/core_tests.exe
 Dependencies/
 /Content/Characters/
+/Content/StarterContent/Textures/
 Data/raw/
 Data/generated/
 /Data/references/*.jpg

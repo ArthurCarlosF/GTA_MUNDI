@@ -1,0 +1,21 @@
+RELATÓRIO DE RUAS — 19/11/2026
+
+Abrangência: 504 áreas do mapa atual; 13,170 registros de vias/caminhos.
+Extensão analisada: 2158.6 km, incluindo caminhos de pedestres.
+
+Implementado: cruzamento OSM + pavimentação PBH/GeoContagem; materiais por categoria; larguras explícitas e estimadas identificadas; junções unificadas; recortes de canteiros; pavimento ajustado aos triângulos do terreno existente. Sentidos, faixas, limites e acessos disponíveis preservados em road_rules.json. Não implanta tráfego NPC ou sinalização dos itens seguintes.
+
+Fidelidade pendente:
+- 1181.4 km (54.7%) sem classificação de superfície. Há também vias apenas classificadas como pavimentadas, sem material específico confirmado.
+- 45 registros com largura explícita OSM; 794 com largura derivada de meios-fios (estimativa); 12331 com estimativa por classe/faixas.
+- 10795 sem número de faixas; 12225 sem limite numérico; 13166 sem indicação de existência/ausência de pintura.
+- 613 trechos curtos com divergências entre fontes, preservadas no relatório; prioridade do pavimento OSM explícito mantida, sem resolver divergências automaticamente como fato confirmado.
+- Calçadas e pintura detalhadas ainda não reproduzidas. O relevo de 30 m não é um levantamento do perfil vertical da pista. Materiais são representativos, sem reproduzir desgaste individual de cada rua.
+
+Validação de dados: 504 áreas, 1.042.179 triângulos de pavimento, índices/alturas/orientação/hashes conferidos; 9 testes de ruas + 6 geográficos + 6 de processamento + 102 verificações C++ aprovados. RoadSmoke aprovado no Editor em cinco categorias renderizadas, com apoio de colisão a menos de 10 cm do pavimento.
+
+A distribuição Windows foi gerada e as 504 áreas, novos tiles de ruas, ponto inicial, regras viárias e rotas NPC foram conferidos por hash. PlayableSmoke passou no executável sem alterar os testes (23,80 s), incluindo caminhada, salto, carro e pedestres. WorldSmoke passou (3,17 s), incluindo troca de área, remoção e persistência. RoadSmoke passou no Editor e no executável (44,01 s neste), em cinco categorias renderizadas. A câmera normal do executável foi capturada e inspecionada em Artifacts/ruas_gameplay.png. Não houve medição nova de FPS. Duas primeiras rodadas de movimento tiveram falhas diferentes durante carregamentos concorrentes e não contam como aprovação. A inspeção visual foi amostral; não percorreu todas as ruas reais.
+
+Após corrigir o terreno/construções para apoio estático, a sessão criptografada com servidor e dois clientes passou neste PC; caminhada/carro, troca de áreas, pisos e minimapa foram validados novamente. Esse teste não comprova acesso por LAN de outro dispositivo ou internet.
+
+O item permanece desmarcado no plano até implementação e validação completas da fidelidade exigida. Nenhum outro item foi marcado.

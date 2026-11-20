@@ -52,7 +52,7 @@ struct FGeoMeshData {
   }
  }
 
- void Create(UProceduralMeshComponent* Mesh,UMaterialInterface* Material) const {
+ void Create(UProceduralMeshComponent* Mesh,UMaterialInterface* Material,bool Collision=true) const {
   if(Indices.IsEmpty())return;
   TArray<FVector> Normals;
   Normals.Init(FVector::ZeroVector,Vertices.Num());
@@ -72,7 +72,7 @@ struct FGeoMeshData {
    if(Tangent.IsNearlyZero())Tangent=FVector::VectorPlaneProject(FVector::RightVector,Normal).GetSafeNormal();
    Tangents.Emplace(Tangent,false);
   }
-  Mesh->CreateMeshSection(0,Vertices,Indices,Normals,UV,Colors,Tangents,true);
+  Mesh->CreateMeshSection(0,Vertices,Indices,Normals,UV,Colors,Tangents,Collision);
   if(Material)Mesh->SetMaterial(0,Material);
  }
 };
@@ -81,7 +81,7 @@ AGeoWorldActor::AGeoWorldActor(){PrimaryActorTick.bCanEverTick=true;}
 bool AGeoWorldActor::Initialize(APlanetWorldState* InMode){
  Mode=InMode;TSharedPtr<FJsonObject> Manifest;if(!ReadJson(FPaths::ProjectDir()/TEXT("Data/generated/world.json"),Manifest))return false;
  Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Materials/M_World.M_World"));
- for(const auto& Item:Manifest->GetArrayField(TEXT("tiles"))){auto J=Item->AsObject();FTile T;T.Id=J->GetStringField(TEXT("id"));T.File=J->GetStringField(TEXT("file"));T.Anchor=JsonVector(J->GetArrayField(TEXT("anchor")));T.Center=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Tiles.Add(T);}
+ for(const auto& Item:Manifest->GetArrayField(TEXT("tiles"))){auto J=Item->AsObject();FTile T;T.Id=J->GetStringField(TEXT("id"));T.File=J->GetStringField(TEXT("file"));J->TryGetStringField(TEXT("road_file"),T.RoadFile);T.Anchor=JsonVector(J->GetArrayField(TEXT("anchor")));T.Center=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Tiles.Add(T);}
  Landmarks=Manifest->GetArrayField(TEXT("landmarks"));TSharedPtr<FJsonObject> State;
  if(GetNetMode()!=NM_Client&&ReadJson(FPaths::ProjectSavedDir()/TEXT("game_state.json"),State))for(const auto& V:State->GetArrayField(TEXT("removed_buildings"))){Removed.Add(V->AsString());Mode->RecordRemoval(V->AsString());}
  // Spawn tile first so the pawn does not fall through an unloaded surface.
@@ -95,18 +95,42 @@ void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
  FVector Position=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Planet::Frame TileFrame(Mode->Earth,{T.Anchor.X,T.Anchor.Y,T.Anchor.Z});
  auto Axis=[this](Planet::Vec V){auto L=Planet::enuToUnreal(Mode->LocalFrame->localVector(V));return FVector(L.x,L.y,L.z);};
  FQuat Rotation=FRotationMatrix::MakeFromXZ(Axis(TileFrame.east),Axis(TileFrame.up)).ToQuat();Actor->SetActorLocationAndRotation(Position,Rotation);
- auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->bUseAsyncCooking=Loaded.Num()>0&&!Synchronous;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+ // Geographic ground never moves relative to its tile. Treating it as a movable
+ // base makes client movement depend on a local-only component reference.
+ Root->SetMobility(EComponentMobility::Static);
+ auto Terrain=NewObject<UProceduralMeshComponent>(Actor);Terrain->SetupAttachment(Root);Terrain->SetMobility(EComponentMobility::Static);Terrain->bUseAsyncCooking=Loaded.Num()>0&&!Synchronous;Terrain->RegisterComponent();Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+ TSharedPtr<FJsonObject> RoadData;
+ const bool HasRoadOverlay=!T.RoadFile.IsEmpty()&&ReadJson(FPaths::ProjectDir()/TEXT("Data/generated")/T.RoadFile,RoadData);
+ if(!T.RoadFile.IsEmpty()&&!HasRoadOverlay)UE_LOG(LogTemp,Warning,TEXT("Road overlay unavailable for %s; preserving baseline roads"),*T.Id);
  {
   // Static tile layers share a material. Build them together so Chaos cooks collision once per tile.
   FGeoMeshData TileMesh;
-  for(const auto& Layer:Data->GetArrayField(TEXT("sections")))TileMesh.Append(Layer->AsObject());
+  for(const auto& Layer:Data->GetArrayField(TEXT("sections"))) {
+   auto Json=Layer->AsObject();FString Kind;Json->TryGetStringField(TEXT("kind"),Kind);
+   if(HasRoadOverlay&&Kind==TEXT("roads"))continue;
+   TileMesh.Append(Json);
+  }
   TileMesh.Create(Terrain,Material);
+ }
+ if(HasRoadOverlay)for(const auto& Layer:RoadData->GetArrayField(TEXT("sections"))) {
+  auto Json=Layer->AsObject();const FString Kind=Json->GetStringField(TEXT("kind")),Path=Json->GetStringField(TEXT("material"));
+  UMaterialInterface* RoadMaterial=nullptr;
+  if(auto Cached=RoadMaterials.Find(Path))RoadMaterial=*Cached;
+  else {
+   RoadMaterial=LoadObject<UMaterialInterface>(nullptr,*Path);
+   if(RoadMaterial)RoadMaterials.Add(Path,RoadMaterial);
+   else UE_LOG(LogTemp,Error,TEXT("Missing road material %s; prepare and cook road assets"),*Path);
+  }
+  auto Road=NewObject<UProceduralMeshComponent>(Actor);Road->SetupAttachment(Root);Road->SetMobility(EComponentMobility::Static);Road->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+  Road->SetCastShadow(false);Road->ComponentTags.Add(TEXT("RoadSurface"));Road->ComponentTags.Add(FName(*Kind));Road->RegisterComponent();
+  FGeoMeshData Mesh;Mesh.Append(Json);Mesh.Create(Road,RoadMaterial?RoadMaterial:Material.Get(),false);
  }
  TArray<TWeakObjectPtr<AActor>> ChildActors;
  for(const auto& Entry:Data->GetArrayField(TEXT("buildings"))){auto J=Entry->AsObject();FString Id=J->GetStringField(TEXT("id"));if(Removed.Contains(Id))continue;
   auto Building=GetWorld()->SpawnActor<AActor>();Building->Tags.Add(FName(*Id));Building->Tags.Add(TEXT("GeoBuilding"));
-  auto Mesh=NewObject<UProceduralMeshComponent>(Building);Building->SetRootComponent(Mesh);Mesh->bUseAsyncCooking=true;Mesh->RegisterComponent();Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+  auto Mesh=NewObject<UProceduralMeshComponent>(Building);Building->SetRootComponent(Mesh);Mesh->SetMobility(EComponentMobility::Static);Mesh->bUseAsyncCooking=true;
   Building->SetActorTransform(Actor->GetActorTransform());
+  Mesh->RegisterComponent();Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
   FGeoMeshData BuildingMesh;
   BuildingMesh.Append(J);
   BuildingMesh.Create(Mesh,Material);
