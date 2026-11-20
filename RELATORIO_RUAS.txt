@@ -18,4 +18,4 @@ A distribuição Windows foi gerada e as 504 áreas, novos tiles de ruas, ponto 
 
 Após corrigir o terreno/construções para apoio estático, a sessão criptografada com servidor e dois clientes passou neste PC; caminhada/carro, troca de áreas, pisos e minimapa foram validados novamente. Esse teste não comprova acesso por LAN de outro dispositivo ou internet.
 
-O item permanece desmarcado no plano até implementação e validação completas da fidelidade exigida. Nenhum outro item foi marcado.
+Critério atualizado em 20/11/2026 para todos os itens: concluir ao esgotar as fontes automáticas aproveitáveis, implementar suas melhorias e validar no jogo, registrando o que depender de dados do usuário. Não exige fidelidade de 100%. O item de ruas continua desmarcado porque ainda não concluímos a pesquisa/aproveitamento dessas fontes; as lacunas de fidelidade, isoladamente, não impedem a marcação pelo novo critério. Nenhum outro item foi marcado.
