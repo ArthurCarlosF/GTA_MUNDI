@@ -70,6 +70,7 @@ def document():
         'source_inventory':'road_source_inventory.json','photographic_observations':'road_photo_observations.json',
         'sequence_pagination_audit':'road_sequence_audit.json','photographic_review_audit':'road_photo_review_audit.json',
         'notes':['Explicit OSM pavement retained on conflict. All inferred widths/directions remain estimates.',
+            'Misplaced/incomplete public paving can use stable mapped kerb pairs or closed GeoContagem block boundaries. All service/parking roads and accepted local profiles are preserved; rejected/accepted proposals and source IDs are recorded in Artifacts/road_curb_alignment.json. These polygons are not a validated NPC routing graph.',
             'Current PBH pavement uses active dataset trecho-com-pavimentacao-3, export20261001; row observation dates are retained.',
             'Source review completion is distinct from full fidelity and from runtime validation. See checklist and runtime report.',
             'Representative materials and photographed paint dimensions are simulation, not scans or certified measurements.']}

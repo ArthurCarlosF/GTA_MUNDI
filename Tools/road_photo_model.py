@@ -79,13 +79,17 @@ def from_records(roads,base_stats,extra=None):
             if part.get('surface_source')=='KartaView dated photograph interpretation' and 'prior_surface' in part:
                 part['surface']=part['prior_surface'];part['surface_source']=part['prior_surface_source']
             piece=substring(line,part['from_m'],min(line.length,part['to_m']));width=part['width_m'];offset=part.get('center_offset_m',0.)
-            path=piece.offset_curve(offset,join_style='mitre') if offset else piece
+            alignment=part.get('curb_alignment')
+            path=LineString(alignment['centerline']) if alignment else piece.offset_curve(offset,join_style='mitre') if offset else piece
             if path.is_empty or path.geom_type!='LineString':path=piece
+            if alignment and part['surface']=='unknown' and alignment.get('surface'):
+                part['surface']=alignment['surface'];part['surface_source']='Mapped kerb corridor classification'
             photo=photo_index.match(road['id'],piece)
             if update_surface(road,part,photo):counts['photo_surface_upgraded_parts']+=1
             if photo:counts['photo_referenced_parts']+=1
             kind='sidewalk' if a.get('footway')=='sidewalk' else part['surface']
-            polygon=path.buffer(width*.5,cap_style='round',join_style='round',quad_segs=3)
+            polygon=shape(alignment['polygon']) if alignment else path.buffer(width*.5,cap_style='round',join_style='round',quad_segs=3)
+            if alignment:counts['curb_aligned_parts']+=1
             parts.append({'geometry':polygon,'surface':kind,'road_id':road['id'],'line':path,'info':{
                 'id':road['id'],'from_m':part['from_m'],'name':road['name'],'width_m':width,'lanes':a['lanes'],
                 'direction':part['direction'],'direction_estimated':part['direction_estimated'],'maxspeed_kmh':a['maxspeed_kmh'],'car_access':a['car_access']}})

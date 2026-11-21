@@ -20,6 +20,10 @@ def summarize(visual_reviewed=False):
     assert geometry['checks']['tiles']==504 and geometry['road_records']==13167
     assert geometry['checks']['vertices']==overlay['vertices']
     assert 'Ran 17 tests' in text(ART/'roads_sequence_units.log') and 'OK' in text(ART/'roads_sequence_units.log')
+    alignment=None
+    if (ART/'road_curb_alignment_validation.json').exists():
+        alignment=read(ART/'road_curb_alignment_validation.json')
+        assert 'Ran 8 tests' in text(ART/'road_curb_alignment_units.log') and 'OK' in text(ART/'road_curb_alignment_units.log')
     # Every final runtime report must postdate this installed overlay.
     installed=(GENERATED/'road_rules.json').stat().st_mtime
     checks={}
@@ -47,9 +51,9 @@ def summarize(visual_reviewed=False):
     report={'validated_utc':baseline['rechecked_utc'],'checks':checks,'network':network,'capture':relative(capture),
         'all_504_tiles_geometry_audited':True,'all_streets_visually_surveyed':False,'fidelity_complete':False,
         'automatic_source_work_completed':True,'source_inventory':'Data/references/road_source_inventory.json',
-        'unit_tests':17,'photo_references':photo['adopted_references'],'benchmark':{**benchmark,'report':relative(benchmark_path),
+        'unit_tests':25 if alignment else 17,'curb_alignment_validation':alignment,'photo_references':photo['adopted_references'],'benchmark':{**benchmark,'report':relative(benchmark_path),
             'limitations':'Stationary initial scene, DirectX11, RX550, 1280x720, internal resolution75%, shadows/post-processing0. Not a traversal or maximum-quality benchmark.'},
-        'note':'Roads item only. Nine rendered categories and normal gameplay visually reviewed; network on this PC (loopback), external LAN/internet not validated. Terrain/building bytes and exact spawn preserved.',
+        'note':'Roads item only. Nine rendered categories, reported alignment positions and normal gameplay visually reviewed; network on this PC (loopback), external LAN/internet not validated. Terrain/building bytes and exact spawn preserved.',
         'prior_failed_attempts':['Artifacts/road_playable_smoke.log','Artifacts/road_playable_retry.log'],
         'unsupported_test_invocation':'Earlier -Packaged -WorldOnly rejected by wrapper before running; corrected editor WorldOnly passed. No rejected invocation counted as a successful game test.'}
     save(ART/'road_runtime_validation.json',report);shutil.copy2(capture,ART/'ruas_gameplay.png')
@@ -72,7 +76,7 @@ O inventário Data/references/road_source_inventory.json delimita a pesquisa fei
 
 Validação
 - Geometria completa: {geometry['checks']['vertices']:,} vértices, {geometry['checks']['triangles']:,} triângulos, {geometry['checks']['sections']} seções. Índices, alturas, orientação e hashes aprovados.
-- 17 testes de processamento das ruas aprovados; executável aprovado em RoadSmoke (nove categorias), PlayableSmoke e MinimapSmoke. WorldSmoke aprovado no Editor; servidor e dois clientes aprovados no pacote, neste PC.
+- {report['unit_tests']} testes de processamento das ruas aprovados; executável aprovado em RoadSmoke (nove categorias), PlayableSmoke e MinimapSmoke. WorldSmoke aprovado no Editor; servidor e dois clientes aprovados no pacote, neste PC.
 - Capturas reais de ruas, câmera normal e minimapa inspecionadas. Cena inicial parada: {benchmark['average_fps']:.2f} FPS médios, p95 {benchmark['p95_frame_ms']:.2f} ms, {benchmark['process_physical_memory_mib']:.0f} MiB RAM. Medição no perfil leve descrito em Artifacts/road_runtime_validation.json; não representa travessia de toda a região ou qualidade máxima.
 - Os 504 arquivos de terreno/edificações e o ponto inicial exato foram preservados. Nenhum arquivo de outro projeto removido.
 
@@ -89,11 +93,11 @@ Evidências: Artifacts/road_runtime_validation.json, road_validation.json e road
     (ROOT/'RELATORIO_RUAS.txt').write_text(final,encoding='utf-8')
     plan_path=ROOT/'PLANO_EMBELEZAMENTO.txt';plan=plan_path.read_text(encoding='utf-8-sig')
     marker='[ ] Com o OpenStreetMap utilizar "Tipo de pavimento, faixas, mão única e velocidade"'
-    assert plan.count(marker)==1,'Roads item missing or already closed'
-    assert plan.count('[X]')==1 and plan.count('[ ]')==7,'Unexpected checklist edits'
-    plan=plan.replace(marker,marker.replace('[ ]','[X]'),1)
-    start=plan.index('    Andamento em 19/11/2026:');end=plan.index('\n\n[ ]',start)
-    plan=plan[:start]+'    Concluído em 21/11/2026 pelo critério geral: pesquisa das fontes identificadas e automaticamente aproveitáveis, melhorias aplicadas nas 504 áreas e validação real do executável. Referências, cobertura, estimativas e dependências restantes em RELATORIO_RUAS.txt, TEST_RESULTS.md e Data/references/road_source_inventory.json. O X não declara fidelidade integral; demais tarefas permanecem desmarcadas.'+plan[end:]
+    if marker in plan:
+        assert plan.count('[X]')==1 and plan.count('[ ]')==7,'Unexpected checklist edits'
+        plan=plan.replace(marker,marker.replace('[ ]','[X]'),1)
+        start=plan.index('    Andamento em 19/11/2026:');end=plan.index('\n\n[ ]',start)
+        plan=plan[:start]+'    Concluído em 21/11/2026 pelo critério geral: pesquisa das fontes identificadas e automaticamente aproveitáveis, melhorias aplicadas nas 504 áreas e validação real do executável. Referências, cobertura, estimativas e dependências restantes em RELATORIO_RUAS.txt, TEST_RESULTS.md e Data/references/road_source_inventory.json. O X não declara fidelidade integral; demais tarefas permanecem desmarcadas.'+plan[end:]
     assert plan.count('[X]')==2 and plan.count('[ ]')==6
     plan_path.write_text(plan,encoding='utf-8')
     print('Recorded final evidence, preserved 504 base files, and marked only the roads item X.')

@@ -7,7 +7,7 @@
       -43.99,
       -19.93
     ],
-    "accessed_utc": "2026-11-21T03:18:15.465664+00:00",
+    "accessed_utc": "2026-11-21T15:09:59.007150+00:00",
     "sources": [
       {
         "key": "cg_pavement",
@@ -411,6 +411,7 @@
     "photographic_review_audit": "road_photo_review_audit.json",
     "notes": [
       "Explicit OSM pavement retained on conflict. All inferred widths/directions remain estimates.",
+      "Misplaced/incomplete public paving can use stable mapped kerb pairs or closed GeoContagem block boundaries. All service/parking roads and accepted local profiles are preserved; rejected/accepted proposals and source IDs are recorded in Artifacts/road_curb_alignment.json. These polygons are not a validated NPC routing graph.",
       "Current PBH pavement uses active dataset trecho-com-pavimentacao-3, export20261001; row observation dates are retained.",
       "Source review completion is distinct from full fidelity and from runtime validation. See checklist and runtime report.",
       "Representative materials and photographed paint dimensions are simulation, not scans or certified measurements."
@@ -422,7 +423,7 @@
     "road_length_m": 2158217.14670531,
     "roads": 13167,
     "missing_maxspeed_kmh": 12222,
-    "surface_missing_m": 919440.2904500886,
+    "surface_missing_m": 858727.4186292435,
     "curb_profile_derived_m": 721254.0231950647,
     "missing_lanes": 10792,
     "municipal_direction_parts": 7211,
@@ -436,9 +437,9 @@
     "nonkerb_edge_profile_parts": 569,
     "nonkerb_edge_profile_m": 13050.072045028179,
     "surface_asphalt_parts": 31114,
-    "surface_unknown_parts": 41988,
+    "surface_unknown_parts": 39293,
     "surface_cobble_parts": 2904,
-    "surface_paved_parts": 15217,
+    "surface_paved_parts": 17912,
     "surface_concrete_parts": 1870,
     "surface_unpaved_parts": 2769,
     "surface_dirt_parts": 636,
@@ -448,24 +449,25 @@
     "surface_wood_parts": 1,
     "photo_surface_upgraded_parts": 783,
     "photo_referenced_parts": 2081,
-    "photo_paint_parts": 1274
+    "photo_paint_parts": 1274,
+    "curb_aligned_parts": 3416
   },
   "surface_area_m2": {
-    "unknown": 4417086.8881438915,
-    "unpaved": 207000.61362207396,
-    "asphalt": 4754702.028392841,
-    "paved": 2634961.1625003554,
-    "pavers": 22870.135242589673,
-    "concrete": 193156.15376052624,
-    "dirt": 62883.51162330638,
+    "unknown": 4117370.9657012587,
+    "unpaved": 206994.6786719703,
+    "asphalt": 4780433.044097062,
+    "paved": 3035908.987605483,
+    "pavers": 22856.414971405844,
+    "concrete": 192186.16784850994,
+    "dirt": 62875.10951353223,
     "wood": 10.684367520449964,
-    "curb": 321771.38991063944,
-    "cobble": 405484.04653954477,
-    "gravel": 853.5534116583831,
-    "sidewalk": 16447.883560944872,
-    "metal": 244.02282348679051,
-    "paint_white": 2289.749442340763,
-    "paint_yellow": 315.20469665169475
+    "curb": 321641.98627595726,
+    "cobble": 405348.46403331077,
+    "gravel": 853.245656281721,
+    "sidewalk": 16450.323166265844,
+    "metal": 243.83328535955707,
+    "paint_white": 2290.3828051944256,
+    "paint_yellow": 315.22237317873254
   },
   "tiles": [
     {
@@ -1290,7 +1292,7 @@
     {
       "id": "-4005_-8807",
       "file": "road_tiles/-4005_-8807.json",
-      "sha256": "2a294309d28bf020676189daa464078e2a59341b7570d7e36833f1930d13b7d6",
+      "sha256": "4706d7088bc9358824251bd664882f83d5e5b5107e3de9c9844012046b94f2d4",
       "sections": 4,
       "roads": 52
     },
@@ -1304,7 +1306,7 @@
     {
       "id": "-4005_-8805",
       "file": "road_tiles/-4005_-8805.json",
-      "sha256": "8f63922f33f6720d55113021ef512003ef48285cf4dfc6bfbee9c4d773fd579c",
+      "sha256": "e0eab5326ab813af8696e72cf766d48b5dc18ed07640d89857088b12b122721a",
       "sections": 6,
       "roads": 19
     },
@@ -1430,14 +1432,14 @@
     {
       "id": "-4004_-8808",
       "file": "road_tiles/-4004_-8808.json",
-      "sha256": "470a93cafe91c8d6804df33c1a10041bb6f0e076983a664fe438c1b147dc7761",
+      "sha256": "d881a852ae38d2dd2204e7ab46b5577479ff4dfcb82ab2c47fae8345ff8d2786",
       "sections": 6,
       "roads": 22
     },
     {
       "id": "-4004_-8807",
       "file": "road_tiles/-4004_-8807.json",
-      "sha256": "ff87028eb121c99ef75e8109ae10756fcac58753f573e6373fb77096df81b29f",
+      "sha256": "7ed230805261090bca25ccec1d03727911d98186a2539d9594df97738aeecffd",
       "sections": 5,
       "roads": 39
     },
@@ -1584,7 +1586,7 @@
     {
       "id": "-4003_-8807",
       "file": "road_tiles/-4003_-8807.json",
-      "sha256": "565015f8e046a5aff803da1f02a89caa071f1ec547656cf68f3dfbc7e7176b23",
+      "sha256": "8a3c8a32096c53365a7b4b252f8d8b1e71994ecebf4462c3924f602752bf8b1c",
       "sections": 6,
       "roads": 48
     },
@@ -1717,7 +1719,7 @@
     {
       "id": "-4002_-8809",
       "file": "road_tiles/-4002_-8809.json",
-      "sha256": "9ef55184d51a635bfa2ea6a1a91267eb87d3d96d2de843bf6c9fa42b1929c532",
+      "sha256": "163b900dc9e4a73fc2cc2995f6f69a34c82472aededf88b46b1869afb4716acd",
       "sections": 5,
       "roads": 45
     },
@@ -1731,7 +1733,7 @@
     {
       "id": "-4002_-8807",
       "file": "road_tiles/-4002_-8807.json",
-      "sha256": "e900ccd36bdcc339ce129de73acc7e8964510bb90954d3c722d4254a7ba8ab2e",
+      "sha256": "c1efcbf2028f77ab0acc0785a21fc8c815f157c179dc9133f7be740825c4d296",
       "sections": 7,
       "roads": 53
     },
@@ -1759,14 +1761,14 @@
     {
       "id": "-4002_-8803",
       "file": "road_tiles/-4002_-8803.json",
-      "sha256": "faf05245981303bba771569c1f851d06af2c1932a4a17b24b0fc1787d8ce5161",
+      "sha256": "d4aca40dff49621edb91e3cfc8914426c396789e3979acf91f939b7edf91d58b",
       "sections": 5,
       "roads": 46
     },
     {
       "id": "-4002_-8802",
       "file": "road_tiles/-4002_-8802.json",
-      "sha256": "c485a660ff24950cb176d769fa05f7a0ef23079cbc4ad649345ad4c692650812",
+      "sha256": "6dd036b5c16142d038ac7e98e1e54b247639fdf8ed5ea052865f4760d0d04a87",
       "sections": 6,
       "roads": 32
     },
@@ -1864,7 +1866,7 @@
     {
       "id": "-4001_-8809",
       "file": "road_tiles/-4001_-8809.json",
-      "sha256": "66175982ea75326cd62fed3d9de0bea0b2c75affe671eb0a3c2a01a0b0e108ba",
+      "sha256": "b0062dc16bdbe16bfc099951f28bf45a3ce154a6280702787c2f94d02be785bc",
       "sections": 5,
       "roads": 43
     },
@@ -1885,14 +1887,14 @@
     {
       "id": "-4001_-8806",
       "file": "road_tiles/-4001_-8806.json",
-      "sha256": "4811e21f24025b92a13adf19ad46cb8852ded920f8b7bbfcce8803d9a1b8cfbb",
+      "sha256": "a5c2ee614d3094a66acd08484f5024f2f6e5168d45d9a971013d8d9565a825f0",
       "sections": 6,
       "roads": 32
     },
     {
       "id": "-4001_-8805",
       "file": "road_tiles/-4001_-8805.json",
-      "sha256": "c98f8c2a21d0d23ee09a9cc2acab013e27444a9a5fd687e772da4ac55aa21a45",
+      "sha256": "c63647fc4032c43aaf4c90c4509bdd9b09589504bfe7a8192e9d952db9af096a",
       "sections": 6,
       "roads": 36
     },
@@ -1906,21 +1908,21 @@
     {
       "id": "-4001_-8803",
       "file": "road_tiles/-4001_-8803.json",
-      "sha256": "45753eb1303d33aa5138f45fda10715f8131e692a663d01d9d4681a3a67aca0b",
+      "sha256": "b7447914f2a232661eb3a330fd3afcf69651714a66341bc8a05ac295256d5016",
       "sections": 5,
       "roads": 47
     },
     {
       "id": "-4001_-8802",
       "file": "road_tiles/-4001_-8802.json",
-      "sha256": "75503bde3514c1b4c74b17b832340059d7d2e14857d443b4d57523d256f26c6c",
+      "sha256": "d08c670c68901fd55485e93fb7956402e84f7143778e68dad9b3ae22024a2876",
       "sections": 4,
       "roads": 34
     },
     {
       "id": "-4001_-8801",
       "file": "road_tiles/-4001_-8801.json",
-      "sha256": "06fa7872d5e24c23e9a5ee76ac1e1c8fc5df4ac6beb3342be19f1aa0dc0dde7b",
+      "sha256": "192aab757583daab43ea5b2df4927357485958fe6e7199e48556343d302180a6",
       "sections": 4,
       "roads": 22
     },
@@ -2004,14 +2006,14 @@
     {
       "id": "-4000_-8810",
       "file": "road_tiles/-4000_-8810.json",
-      "sha256": "50d6987929c0b5edd68ad66e9ff33ce8fa186df50870e27eec96ae145a39f941",
+      "sha256": "561e08e7dab8b670ea5ecc281d6ce74d1d385b7c42ac75b8d9c1ed4bd81574f1",
       "sections": 6,
       "roads": 42
     },
     {
       "id": "-4000_-8809",
       "file": "road_tiles/-4000_-8809.json",
-      "sha256": "426c751543ac9f264322e0829d0a74f55cd7348b9ea427702497adec6a682279",
+      "sha256": "71c2708ea2b313107e7dce93f4efd938d36b5d33346ef2dff555dcc924222c2f",
       "sections": 3,
       "roads": 37
     },
@@ -2025,14 +2027,14 @@
     {
       "id": "-4000_-8807",
       "file": "road_tiles/-4000_-8807.json",
-      "sha256": "11f4c00434886ec3920c53e6ff3c4154f1a1cbdb6781cc1bffb39a34f64e8d69",
+      "sha256": "4f66633aedc7f10a886112940bc6c8beeb41d3f8928c2ff7b31ca0183e0dda17",
       "sections": 6,
       "roads": 44
     },
     {
       "id": "-4000_-8806",
       "file": "road_tiles/-4000_-8806.json",
-      "sha256": "a6806a4aa466c4049961d7e4fa39aaeb09bf872f33eb8134edb98c22b9027e4f",
+      "sha256": "e4b9d437890e1307340d10877a70dd627ae0d3c021132550a9643605821a14b2",
       "sections": 7,
       "roads": 47
     },
@@ -2046,28 +2048,28 @@
     {
       "id": "-4000_-8804",
       "file": "road_tiles/-4000_-8804.json",
-      "sha256": "de710bc24b795d4e3da0206f7a62c05909b45ed72f76c8780a48c89d5a8956bb",
+      "sha256": "f0262e979397703aa8084b7c8f182733fffe9119c7d4f615b58d278ac1c49656",
       "sections": 5,
       "roads": 30
     },
     {
       "id": "-4000_-8803",
       "file": "road_tiles/-4000_-8803.json",
-      "sha256": "153ea0e541e70afd47daf9a000178cd312c6e168c4b266c2ecf7a9728a33dec4",
+      "sha256": "bf0fe8870866613eec3601521b0bfdb84afec5e5edf61352f496ad1418a6ef97",
       "sections": 5,
       "roads": 30
     },
     {
       "id": "-4000_-8802",
       "file": "road_tiles/-4000_-8802.json",
-      "sha256": "43308e357b304f710c7d4c73b27d89b7c3da7b3e94a74caf10d2b83ad60f1d3d",
+      "sha256": "d73fabe79c5a36681a7c97df41f6811501d066361e525916ed0caf9438687fd2",
       "sections": 4,
       "roads": 64
     },
     {
       "id": "-4000_-8801",
       "file": "road_tiles/-4000_-8801.json",
-      "sha256": "e9e67f1ab0284d77063f10323c9e6b125728f3bbd783bf5bef3c971e02fb579e",
+      "sha256": "a52fbee4e06aa050d31ac9c9339f8c177991809e0aa538bc40b07f44a25b37ca",
       "sections": 4,
       "roads": 33
     },
@@ -2144,21 +2146,21 @@
     {
       "id": "-3999_-8811",
       "file": "road_tiles/-3999_-8811.json",
-      "sha256": "134b3e5562bb5440f18b368938085a221552ab6c4bba36c86a84aa8f67f9eca9",
+      "sha256": "036f1ac7b8777047a3983fc7546ff2a122d4723a13a2e0ae0df02d5e3a17edaa",
       "sections": 4,
       "roads": 40
     },
     {
       "id": "-3999_-8810",
       "file": "road_tiles/-3999_-8810.json",
-      "sha256": "830090b3942ac2e49ae057c214dc07f68293876b310bf983524c4a9159949669",
+      "sha256": "e0bfc2f3697f676757a011893b163c4b831cd0693b62e8974049e55aaa862c86",
       "sections": 4,
       "roads": 51
     },
     {
       "id": "-3999_-8809",
       "file": "road_tiles/-3999_-8809.json",
-      "sha256": "07fe058b6400a4e8755e4d38b9d1b1b5faba25147fb163627322d9b550970434",
+      "sha256": "95b4142c5748ff56b32f990013ddf7bf0a1b36e61b6f2665ac417e3bd0542a3d",
       "sections": 3,
       "roads": 34
     },
@@ -2179,7 +2181,7 @@
     {
       "id": "-3999_-8806",
       "file": "road_tiles/-3999_-8806.json",
-      "sha256": "e4f65083ce9635eb1edfb6df4ec477dfb10c5707e0d6df1e12fcfa35a62a79b1",
+      "sha256": "bb29c5af38913f610df1a715f631c5ea35bce8aa33ef6b96df8cbcd112e00936",
       "sections": 6,
       "roads": 57
     },
@@ -2200,28 +2202,28 @@
     {
       "id": "-3999_-8803",
       "file": "road_tiles/-3999_-8803.json",
-      "sha256": "34e32443e5a500146b5b4eb1594038cb909994f55c757c4b50a2bfdd115ef18f",
+      "sha256": "bc71e4b55f0558cacfee9a1cdcb2c39ec421d2cfec9e35c52fb6c2ca9ddfdc9a",
       "sections": 3,
       "roads": 48
     },
     {
       "id": "-3999_-8802",
       "file": "road_tiles/-3999_-8802.json",
-      "sha256": "be4c28a44f826115c12f67a1d3df30b8470f4b465b744d7a9bf6ca5738b04618",
+      "sha256": "dc43e7a5d6769413c6e7a97162bdc4f07b64711bf5e3ae8d3d681fab29c7baa8",
       "sections": 5,
       "roads": 58
     },
     {
       "id": "-3999_-8801",
       "file": "road_tiles/-3999_-8801.json",
-      "sha256": "2a99b7ff100b1249b575132b6282807fb4e21b28bc811c83bfb890664fc9d474",
+      "sha256": "74b23e10295130dc0a8e9af2d5aaddad729f24a585f593646b4b1ee2539980e8",
       "sections": 4,
       "roads": 34
     },
     {
       "id": "-3999_-8800",
       "file": "road_tiles/-3999_-8800.json",
-      "sha256": "2598f3f93f3d78b97d95705539408e6fc60d0d50abc37eee62862200005e36bf",
+      "sha256": "002a4ec1cb6ecf249fb7600a86037dfa5d2d7e0989d913f99deb8d737595dcd3",
       "sections": 4,
       "roads": 28
     },
@@ -2291,14 +2293,14 @@
     {
       "id": "-3998_-8811",
       "file": "road_tiles/-3998_-8811.json",
-      "sha256": "32e7b1c8501ee3269c0deb235342b356013a28d98db5c799c335b6fce24b44ad",
+      "sha256": "c1648b8a4d0c473dfe8c465beb505e6b25cbb2b2aed67f97b5ad8916928c850b",
       "sections": 5,
       "roads": 51
     },
     {
       "id": "-3998_-8810",
       "file": "road_tiles/-3998_-8810.json",
-      "sha256": "a41e7113a68e36f0eb987560d5efd8d0321f04c7cad02817c3e47794c6c6a129",
+      "sha256": "c82505460a6655e57f6c1076a1df38f35f0f05ed472739ef3027de40f9ddc4e1",
       "sections": 5,
       "roads": 58
     },
@@ -2319,21 +2321,21 @@
     {
       "id": "-3998_-8807",
       "file": "road_tiles/-3998_-8807.json",
-      "sha256": "278fac0aaecc5a8ea56a7f5cc5cf953dd2d934992f3a4fdd81584dcaf0b3da13",
+      "sha256": "9b8e6c5774aa92597da4cff87fde15b1f3df3b1ef31b038a7083bc041684650a",
       "sections": 5,
       "roads": 48
     },
     {
       "id": "-3998_-8806",
       "file": "road_tiles/-3998_-8806.json",
-      "sha256": "021633d2c2882ccad77e716c615350631672ec5bcb5b4d4c66bf017cacb35113",
+      "sha256": "310ff73fb697d353802770e0ee4350c11ef92741fb6c2f082d64d25ce518e37b",
       "sections": 4,
       "roads": 32
     },
     {
       "id": "-3998_-8805",
       "file": "road_tiles/-3998_-8805.json",
-      "sha256": "35821ed0b95fb1ca2bac6a9533a8fc4d90aa7ab4d06d53948fd18106c0af90c3",
+      "sha256": "6b0fbf8fb541789b5ac3a49793a90d467b04a8c993259e1fbf4940febe6614e5",
       "sections": 4,
       "roads": 34
     },
@@ -2354,7 +2356,7 @@
     {
       "id": "-3998_-8802",
       "file": "road_tiles/-3998_-8802.json",
-      "sha256": "93cae0cc85a76702c7eea21fbc08cdc3dc120ba796e472be366b8737d222a4b9",
+      "sha256": "7215bc9e1f1b3d2c7ffb3428fd9cd4c88a1a92dff97f4750e2f7c97d6209ef72",
       "sections": 4,
       "roads": 90
     },
@@ -2368,14 +2370,14 @@
     {
       "id": "-3998_-8800",
       "file": "road_tiles/-3998_-8800.json",
-      "sha256": "106e82bcae182c206a20fcc6d451e9cf9ecf23445e901646ad2c31671c96efde",
+      "sha256": "0afd58576e3703b62f65c670accae5b227cd276ad2f2da251506184a26a2ed7c",
       "sections": 4,
       "roads": 40
     },
     {
       "id": "-3998_-8799",
       "file": "road_tiles/-3998_-8799.json",
-      "sha256": "b0e16b8a4ef112eca6b2e4eae4c1cbee1fb9d949b1843944431149430fc7014f",
+      "sha256": "b74639ead10470ee15be4ef87cb9cdd7fc76c54b41c338ffdc832ec3f0d0a8d6",
       "sections": 4,
       "roads": 42
     },
@@ -2431,7 +2433,7 @@
     {
       "id": "-3997_-8812",
       "file": "road_tiles/-3997_-8812.json",
-      "sha256": "4288fda7a3db5402294ce63436d4fd946e59892dd617a3d26c3b0da3b5dcc912",
+      "sha256": "2cbae9a31bd52a73ef8e1fa378df6bc48f3619a69b271707c580f40489c5343f",
       "sections": 4,
       "roads": 47
     },
@@ -2452,28 +2454,28 @@
     {
       "id": "-3997_-8809",
       "file": "road_tiles/-3997_-8809.json",
-      "sha256": "1bc541be49ccacb45c990442e7fbae7de3e3e2c77461ac40f645172d041185c5",
+      "sha256": "845936a5fab76d5c8d3697e4288f9ee3ee44f975898855956696aca329e37ac9",
       "sections": 7,
       "roads": 44
     },
     {
       "id": "-3997_-8808",
       "file": "road_tiles/-3997_-8808.json",
-      "sha256": "0ff9af5f0b41c77c61d3e87ad133e841b9196a426f9a3ea8cca60079b3ceac2d",
+      "sha256": "55548ce33181b7845ad074b2d548aba0af6a99aef8747a9fbe8ec42d8426cd0d",
       "sections": 5,
       "roads": 53
     },
     {
       "id": "-3997_-8807",
       "file": "road_tiles/-3997_-8807.json",
-      "sha256": "ca9e944875a0b69d65b08c8ba35102e11739b08fcb398b481a879c97b9bceebf",
+      "sha256": "c8b83e76d92f80b17af3a99250addff050e87a5ddd20e7fe5412162ae43efb10",
       "sections": 6,
       "roads": 57
     },
     {
       "id": "-3997_-8806",
       "file": "road_tiles/-3997_-8806.json",
-      "sha256": "9e03d24642e3e052127c3886a4eb0f12972bca262b773ad5083933b9cfa4bb57",
+      "sha256": "cb3e0d77fad3c2bb77a916ed364721854b81d38617092247c8efb372cb67d451",
       "sections": 4,
       "roads": 44
     },
@@ -2501,7 +2503,7 @@
     {
       "id": "-3997_-8802",
       "file": "road_tiles/-3997_-8802.json",
-      "sha256": "4db7f616c147285ab97e5916f77fdd4bc112144c81da5bfe0709fecd3dc8464a",
+      "sha256": "f270a5b45366a598f48c13730df47f1c127e93073fb687b637974304164edef2",
       "sections": 4,
       "roads": 71
     },
@@ -2515,14 +2517,14 @@
     {
       "id": "-3997_-8800",
       "file": "road_tiles/-3997_-8800.json",
-      "sha256": "3d9fd2ee0a02c5f8bd7584c2b1e6712cad54ed6518ec8033d9e803b1b64e3a99",
+      "sha256": "578240479b225a34154d92a3114e265b572fc3648b17e1ee55b9f7e491e97b90",
       "sections": 5,
       "roads": 45
     },
     {
       "id": "-3997_-8799",
       "file": "road_tiles/-3997_-8799.json",
-      "sha256": "11cbec038cb5e80a78ee4d333f9711dd02ebebe4042583d795234eeb8f7ca071",
+      "sha256": "4b4f52368ea33355359c4e8602172760ee1c3d3c2e8d2889028ee94ee9330d0a",
       "sections": 6,
       "roads": 36
     },
@@ -2564,14 +2566,14 @@
     {
       "id": "-3996_-8814",
       "file": "road_tiles/-3996_-8814.json",
-      "sha256": "65208dd76c72c94f63a993ba56a8954fb5d31f5da3248f8b010fbb1a770aeae4",
+      "sha256": "5292e5e2f265a4160a012f14c319e817b223ed4e135a4869196801de015d4a4c",
       "sections": 4,
       "roads": 47
     },
     {
       "id": "-3996_-8813",
       "file": "road_tiles/-3996_-8813.json",
-      "sha256": "54f929912db68740c1e6ac62d904dd2a83f8995046e0d890d8e24c06e53cc1c5",
+      "sha256": "ffac31174652bed9183f2e73944a791d46824bcd73aefb6ef1c4962ea541d819",
       "sections": 4,
       "roads": 38
     },
@@ -2585,63 +2587,63 @@
     {
       "id": "-3996_-8811",
       "file": "road_tiles/-3996_-8811.json",
-      "sha256": "91a5075c41b472b67c8034f218fe21ad2456d4117310d47f1c45fa419285396b",
+      "sha256": "05bba3cb6966cbe82348a31bb5f89b3e989c80061550a1e27eb3c6c71af64889",
       "sections": 4,
       "roads": 29
     },
     {
       "id": "-3996_-8810",
       "file": "road_tiles/-3996_-8810.json",
-      "sha256": "c67df24b22b530e4f9728444ca12e27f0ef5342b844f9dc72ba81faa410274a4",
+      "sha256": "31e394907444c93b4d6dfd0bfe7a5d0e316f1ab23ac08f6277e04b2357137c7f",
       "sections": 4,
       "roads": 38
     },
     {
       "id": "-3996_-8809",
       "file": "road_tiles/-3996_-8809.json",
-      "sha256": "2bfc2ee861ce04180451b2d96e49a3982e297989d0c822520083303d5d5aa706",
+      "sha256": "e4235c0552ffeadfac45981674e3a38f18db51de7bdb61c4b524d14f42aa19cb",
       "sections": 4,
       "roads": 28
     },
     {
       "id": "-3996_-8808",
       "file": "road_tiles/-3996_-8808.json",
-      "sha256": "4add5bfea094894a96a0c825f955e814d3c3239e4bac2347a7e9319684fd999b",
+      "sha256": "233ffb1143dbbaf0a47b2f3c6297d98e956739608e3ad15caf5116f6485cef07",
       "sections": 3,
       "roads": 33
     },
     {
       "id": "-3996_-8807",
       "file": "road_tiles/-3996_-8807.json",
-      "sha256": "a989bf10699ea042f55ed678f050217a8ed8a699295bedbd29c737d80c3870bc",
+      "sha256": "7bd1d366201e3894971d076459f383ae970fd179f3f81d5ff2cf5dd2af0b21f8",
       "sections": 6,
       "roads": 62
     },
     {
       "id": "-3996_-8806",
       "file": "road_tiles/-3996_-8806.json",
-      "sha256": "e8ed6b201c42059790aa2a07149b296776ee0ef724933cda17cbe72001d68e53",
+      "sha256": "73bd0498d824b23237bc8911d4e091b3a6cf6eae10771b11d20128b419ccc2cc",
       "sections": 6,
       "roads": 69
     },
     {
       "id": "-3996_-8805",
       "file": "road_tiles/-3996_-8805.json",
-      "sha256": "02fdc189d20bc82c4e29c5ce593f662fb6ca7dea9ad3864dc1b295ea0bca7d3b",
+      "sha256": "da055cbe69519606fccb1d47727256356c33e93a20a07fc2ad2e52dd9e14ad4a",
       "sections": 5,
       "roads": 49
     },
     {
       "id": "-3996_-8804",
       "file": "road_tiles/-3996_-8804.json",
-      "sha256": "ec46b1cfccb238199ecca73f45aa0ba668e7b53532d02cf69db5abe94b2a7c4f",
+      "sha256": "fdb86454c3882361d3c74f276ef1e97972534f1a1f09c883b284b62cd22cc3d1",
       "sections": 5,
       "roads": 33
     },
     {
       "id": "-3996_-8803",
       "file": "road_tiles/-3996_-8803.json",
-      "sha256": "8589928a07d9ca8831109ad2e713aeccdf0ccd053c4a1d51f701634fb6251916",
+      "sha256": "a5606d2795f0667009ccb5768335ef861e4f85fc27d36abc6a6b9c09d97aa7b3",
       "sections": 5,
       "roads": 57
     },
@@ -2655,21 +2657,21 @@
     {
       "id": "-3996_-8801",
       "file": "road_tiles/-3996_-8801.json",
-      "sha256": "b5404116e9b18824d65e78adb85cecbabeb0a37d95b199177d669ce53d27c6e4",
+      "sha256": "8dc3668c9073fd385303ffdf6bf128293bb97c07399f81324fb8cde62b9bedd6",
       "sections": 3,
       "roads": 39
     },
     {
       "id": "-3996_-8800",
       "file": "road_tiles/-3996_-8800.json",
-      "sha256": "388e43e05d79f8b290e870730c96a322f4cd30ee0a02386d4cf9830105c3fa56",
+      "sha256": "20b58fc79ff0b741288e5f7c1716a43af1af844ec6070d37542dfb3622c42eaf",
       "sections": 4,
       "roads": 36
     },
     {
       "id": "-3996_-8799",
       "file": "road_tiles/-3996_-8799.json",
-      "sha256": "349c388185544d54f7f8d161dd8454a6cf2aaff627e322fc2b40c25d658ec481",
+      "sha256": "dfd0cd2b8609e60c8a7e2467a84f1231099c3dca987a6da249ce66284219fccc",
       "sections": 4,
       "roads": 38
     },
@@ -2711,84 +2713,84 @@
     {
       "id": "-3995_-8814",
       "file": "road_tiles/-3995_-8814.json",
-      "sha256": "def0149d84607cf35e5358cdfe056a75d50896526924e02dc687736a5835a99b",
+      "sha256": "7e00c4502db262aed4c7b67b4c7db212a3c3bf78c4291cb94089b89bda4acdba",
       "sections": 4,
       "roads": 62
     },
     {
       "id": "-3995_-8813",
       "file": "road_tiles/-3995_-8813.json",
-      "sha256": "c16e134dd0d25f49f548b61201393077f61f702e561099787ca71bfe95c67b7a",
+      "sha256": "b1ac3d1d01c46d99210e2d532ab9c3c8b1012f7fef4bee2bccc19313a616faca",
       "sections": 4,
       "roads": 52
     },
     {
       "id": "-3995_-8812",
       "file": "road_tiles/-3995_-8812.json",
-      "sha256": "afa98374b1936d8a0afe525232e14f14207c395a3f83231a70e2574c16a98f05",
+      "sha256": "79ccdaa161cbb46ce8968c83c00ec70986596aeb6207a395e353684679aa4d8b",
       "sections": 4,
       "roads": 90
     },
     {
       "id": "-3995_-8811",
       "file": "road_tiles/-3995_-8811.json",
-      "sha256": "6e395576f7a1e91092efd9b63ba3eb71be8383e31fa3dc815ba3eb9ede6f2f41",
+      "sha256": "e3358705abfe0d1c4b48497564125f88e1ef1ec986434cd7ecd6b1ec61bc3eda",
       "sections": 4,
-      "roads": 53
+      "roads": 54
     },
     {
       "id": "-3995_-8810",
       "file": "road_tiles/-3995_-8810.json",
-      "sha256": "b05afe069a9eda72a857a231be20ce8808ba5c6258492e0bdc772dd0d3bca018",
+      "sha256": "b19e23a96839a8b3110e9c08759980ae2aa3fab448168ab020a962373fe6faa4",
       "sections": 5,
       "roads": 58
     },
     {
       "id": "-3995_-8809",
       "file": "road_tiles/-3995_-8809.json",
-      "sha256": "ff3444dc0f8fbf3400cec593dcca43eae4c85a4e13fea7cc9f8811a026ef34d0",
+      "sha256": "efc57add08c8435c33506779a9d4ffc9a10629d0d65991b6cf4362ad1f3a0cd6",
       "sections": 4,
-      "roads": 39
+      "roads": 40
     },
     {
       "id": "-3995_-8808",
       "file": "road_tiles/-3995_-8808.json",
-      "sha256": "cc879fa1ef210ea1229b286f899371588a597d3b6f9c6d4b966043b0ff84663d",
+      "sha256": "e8a684f281b28e284e2a4a93153477c40b23e093e71af65f0a64ad500cdb54ba",
       "sections": 3,
       "roads": 44
     },
     {
       "id": "-3995_-8807",
       "file": "road_tiles/-3995_-8807.json",
-      "sha256": "3cd9f9dc46a13e5d3217a6bc4c2645a84069af6162cfafb70de3c1082f2cc97a",
+      "sha256": "288822d674c335aac82f7040c452de0b3c0e2bdb11a2ea7f87085e1d780f95ce",
       "sections": 3,
       "roads": 64
     },
     {
       "id": "-3995_-8806",
       "file": "road_tiles/-3995_-8806.json",
-      "sha256": "4517e53c721f440e35d56ecddc599c74b184fee843f2bde382cb09eb9e92b4ba",
+      "sha256": "d5d0a0bbd2db7be4a00a77642776d0a3b7c581e6f18234bb5382077241c1589c",
       "sections": 4,
-      "roads": 56
+      "roads": 57
     },
     {
       "id": "-3995_-8805",
       "file": "road_tiles/-3995_-8805.json",
-      "sha256": "feac9597afc4a4ddd5b5cade13be8cc2d77d43cf81a728eb10e655e07603c2fd",
+      "sha256": "0ff561d2526836b673d46e284845804c05e1723f6fe464001bc9e8b7abdd2e76",
       "sections": 6,
       "roads": 84
     },
     {
       "id": "-3995_-8804",
       "file": "road_tiles/-3995_-8804.json",
-      "sha256": "a2a2a4264fa96d5025eace5128ac413e04e5541bba1cfa689c3c2a3cc15cb572",
+      "sha256": "a297b80116a57bba362a2b4a0fe47917c32849bf00b332daa259448e87475b88",
       "sections": 5,
       "roads": 52
     },
     {
       "id": "-3995_-8803",
       "file": "road_tiles/-3995_-8803.json",
-      "sha256": "aee2213d9e525ef54828f12a4d8bdcd5179faeca2061ca9eb5ba309864d26aaa",
+      "sha256": "f73263ee3b94b9e30466309636b5ecfe74dba216c0982d34fd38d4616e0bbcab",
       "sections": 4,
       "roads": 65
     },
@@ -2809,14 +2811,14 @@
     {
       "id": "-3995_-8800",
       "file": "road_tiles/-3995_-8800.json",
-      "sha256": "91a3f1216f022c3befc1e01450bf2e003a5489638323caafa23d36d649c194d9",
+      "sha256": "b32e77ee76fc82c9b8a031d3d485e4f42147ac436e47112ab62f390db01cfabf",
       "sections": 5,
       "roads": 47
     },
     {
       "id": "-3995_-8799",
       "file": "road_tiles/-3995_-8799.json",
-      "sha256": "68b189910de73abd6e07ea1a3af1796a37a74931243bc98edd84245fc1705935",
+      "sha256": "a2051ad6bd5686a428bee8c7ed7260bf426bcade667da6af38f0d2315c2df5bd",
       "sections": 7,
       "roads": 42
     },
@@ -2858,84 +2860,84 @@
     {
       "id": "-3994_-8814",
       "file": "road_tiles/-3994_-8814.json",
-      "sha256": "3b03373f82d682c202199f754860e69eaca8f43bf5214b7636bef7cb52f5c931",
+      "sha256": "88928dc02c2d6845786eae854a89db71bb47bcfc7d48235577ff1a3e981e8fcc",
       "sections": 3,
       "roads": 44
     },
     {
       "id": "-3994_-8813",
       "file": "road_tiles/-3994_-8813.json",
-      "sha256": "5097565be72a52b40a449098cb46c842288fb43e4f4a8abed1cd8a47c38488ae",
+      "sha256": "ce7336d954f579205cf009adb81bbda00da503ef867698f12b2380765ec9b6ff",
       "sections": 4,
       "roads": 46
     },
     {
       "id": "-3994_-8812",
       "file": "road_tiles/-3994_-8812.json",
-      "sha256": "14381a28315117ee007eac47e6c760398ef374138dbdec609e9642a566cc77dd",
+      "sha256": "85eb742b2d4c408424834b18d5ed7282f28b543460676d5c73620f74727a8df1",
       "sections": 4,
       "roads": 41
     },
     {
       "id": "-3994_-8811",
       "file": "road_tiles/-3994_-8811.json",
-      "sha256": "ede7ef4cfdefdf5e59e028ed1b4be374505994146b8a40ced805bccc0f465375",
+      "sha256": "8a22848f41dddb6210a730d2647069677396ef1713a04d45c7a04e3fe18b60a4",
       "sections": 3,
       "roads": 58
     },
     {
       "id": "-3994_-8810",
       "file": "road_tiles/-3994_-8810.json",
-      "sha256": "af73415bf469e43e08bef45d0b489c12c3f060178e7f04aac347c8e808f3d579",
+      "sha256": "353afcc9bbf8dc71848c1fdf4257634b12022b4aebdd4628e0e2234269aace49",
       "sections": 3,
       "roads": 53
     },
     {
       "id": "-3994_-8809",
       "file": "road_tiles/-3994_-8809.json",
-      "sha256": "16144a5266be16d3f6e8ffc8067bc685fdec3ff09592ca7f55633e47557f7560",
+      "sha256": "470d1bf1236b1bc136785a75ccae4e3d6a1d9f6545a9189dcea353252e909460",
       "sections": 3,
-      "roads": 31
+      "roads": 32
     },
     {
       "id": "-3994_-8808",
       "file": "road_tiles/-3994_-8808.json",
-      "sha256": "e85bae78e99a54c124b4cdd1615d4732f09d299fd658acaea6a65fbb60505010",
+      "sha256": "ec977ba2e63844d021f505346fde5d88089e9de45111b305d9ab76e72d8ddbbb",
       "sections": 3,
-      "roads": 53
+      "roads": 54
     },
     {
       "id": "-3994_-8807",
       "file": "road_tiles/-3994_-8807.json",
-      "sha256": "1e5225eef01d43a95eb7d9b39fcac211197732227454db8db2b3d602c9f496ee",
+      "sha256": "eb5fc664d5538509ece209f7f25bf1c6ff0f92fa40bbd37a03320165cd055a8f",
       "sections": 3,
       "roads": 38
     },
     {
       "id": "-3994_-8806",
       "file": "road_tiles/-3994_-8806.json",
-      "sha256": "68c1a8ced909289f19299f59d15322f035c4ab4e17e9c86019e0421fcf36220a",
+      "sha256": "fbdd33c6cd77d1a7e545053e156dc34df6acce5caf0ae5a36df3eacdcd1c374f",
       "sections": 4,
       "roads": 49
     },
     {
       "id": "-3994_-8805",
       "file": "road_tiles/-3994_-8805.json",
-      "sha256": "b960830e86ee1ceeff301c138035a27c74aea6c6edee49a8e9a2204fa4f76934",
+      "sha256": "2eaea81004c5a435386963731d2aa5af922c34f74ecf81ab25eccc0b11b48db8",
       "sections": 3,
       "roads": 37
     },
     {
       "id": "-3994_-8804",
       "file": "road_tiles/-3994_-8804.json",
-      "sha256": "eb4ba90a1a8849eb43a3a3f00c2f8072b00b0346c881f0c8a94b56bddb417a81",
+      "sha256": "ea6ed4d4e70aae788569dcb4c0ff1a8e3ea92274be6a850d886baf96ab662c99",
       "sections": 4,
       "roads": 55
     },
     {
       "id": "-3994_-8803",
       "file": "road_tiles/-3994_-8803.json",
-      "sha256": "a28b5013c092fa3b80654686c47ab3c601c16190e8f21e921ed4b94bcd999db3",
+      "sha256": "a0619210317c086b2670d62f2b85a7714252ddfa7aa31240a9850a4fc409336f",
       "sections": 5,
       "roads": 55
     },
@@ -2956,7 +2958,7 @@
     {
       "id": "-3994_-8800",
       "file": "road_tiles/-3994_-8800.json",
-      "sha256": "515c5ae338b7af94c737225127a4b46caaa0c219ce14c772c7e23780407ebd42",
+      "sha256": "65bd6894e22e8aba6e6064d868fe1a58079053628acfc24da1c7b1a9b98feed5",
       "sections": 6,
       "roads": 32
     },
@@ -3012,77 +3014,77 @@
     {
       "id": "-3993_-8813",
       "file": "road_tiles/-3993_-8813.json",
-      "sha256": "a4da79569e9021866803bd59ae5db78670826a2d16e9a7a724772ffd690b0e5b",
+      "sha256": "3ac24ccd1152ad0551047a3ea54311732da8d46ec9c04a7f25ab333c935866a1",
       "sections": 5,
       "roads": 55
     },
     {
       "id": "-3993_-8812",
       "file": "road_tiles/-3993_-8812.json",
-      "sha256": "e16806ab8074db4b3a391aadb104cfaef4ef42dd88116fd1c211830bb47ed95b",
+      "sha256": "f5b75aa2bed51cb53642907bd93546a1ad96df7bec7c04f47d27e72198ab79fc",
       "sections": 4,
       "roads": 32
     },
     {
       "id": "-3993_-8811",
       "file": "road_tiles/-3993_-8811.json",
-      "sha256": "3e99d1b81d174551a7ceda379ba510537352ad72a2b8866d72e2463da9f71a38",
+      "sha256": "86299f1816677c2a58ba5335a49087c97e0a21052ea89ad3f9b18a1eb476787a",
       "sections": 5,
       "roads": 59
     },
     {
       "id": "-3993_-8810",
       "file": "road_tiles/-3993_-8810.json",
-      "sha256": "414cc5b30e65abde624579946c7aca004b1a8567a54c757ab221345713d88d06",
+      "sha256": "4e862d778921b19c93615c0e428f8000248a63aad350adffe4222633967e6074",
       "sections": 5,
       "roads": 52
     },
     {
       "id": "-3993_-8809",
       "file": "road_tiles/-3993_-8809.json",
-      "sha256": "6bf0377525cabd9704e0653a5fb7dc33bff244c28d09756ed993c86276ea1298",
+      "sha256": "c3c81fe581b495328664828096a5ff15ab6e517dcb0954e614d7c2cc5cf5151e",
       "sections": 5,
       "roads": 64
     },
     {
       "id": "-3993_-8808",
       "file": "road_tiles/-3993_-8808.json",
-      "sha256": "bc152f9f89dcc9886944c86906520c4488f6ce3931bc14360c5c7afafe860ca3",
+      "sha256": "9e9de9b9740195dee7cdbe4f022c84e948d9a7c6e554f803cb20480d95d18d7e",
       "sections": 5,
       "roads": 66
     },
     {
       "id": "-3993_-8807",
       "file": "road_tiles/-3993_-8807.json",
-      "sha256": "0003d1ecff36349dbc611cf63be1e08984290f3e7ef78f008f60c3ce295a4d55",
+      "sha256": "16be60e2e6e9db2ee6648ac332855c25bbe9d0d80ef59dbbe99200555ca4d709",
       "sections": 5,
       "roads": 63
     },
     {
       "id": "-3993_-8806",
       "file": "road_tiles/-3993_-8806.json",
-      "sha256": "7b08f136e093c69c287343196745565b7bb671a0cd5edfc618487b1054191211",
+      "sha256": "bb79f02e31a54f066755834e81afcda31cca1358fd3fc65431cb6b58e541ae88",
       "sections": 5,
       "roads": 48
     },
     {
       "id": "-3993_-8805",
       "file": "road_tiles/-3993_-8805.json",
-      "sha256": "6f011bf482cc049ecd8ab24aa0578e93ff8a5f5b02cd8b6e6f7d5ea6050d7b48",
+      "sha256": "39bd1026102b6fda5cb886409d08adc8b1311606470f9971e8c7d1f18e96b6a5",
       "sections": 5,
       "roads": 67
     },
     {
       "id": "-3993_-8804",
       "file": "road_tiles/-3993_-8804.json",
-      "sha256": "ff26a5394c8aea7ea3e03034e45326d0449509adc7558692d1e2ebc1147db15f",
+      "sha256": "a288eb13ba88d048d9438963f4af8bab638772af98213e884d9c14eb8ea45911",
       "sections": 4,
       "roads": 58
     },
     {
       "id": "-3993_-8803",
       "file": "road_tiles/-3993_-8803.json",
-      "sha256": "cad328fd4ed4776f4d9a4781ac513d6ec5fdb62d596d5af9e3c04515474fa7d8",
+      "sha256": "510777b9567d275269909c85d7f5d61ffb7130a7d827babb5a9fca4dfa1fa73c",
       "sections": 6,
       "roads": 71
     },
@@ -3096,7 +3098,7 @@
     {
       "id": "-3993_-8801",
       "file": "road_tiles/-3993_-8801.json",
-      "sha256": "e09c603386ca2a90850d9092aa6c6d52d8fa3bf241c995db522179bda95c3ede",
+      "sha256": "d274d942f3f267b90826a77d9a14a322a0a90d7e5f9dc0a43b91521baed344c9",
       "sections": 6,
       "roads": 22
     },
@@ -3110,7 +3112,7 @@
     {
       "id": "-3993_-8799",
       "file": "road_tiles/-3993_-8799.json",
-      "sha256": "49c041997e61c2b9256561abbc0fcc43198d70333b8c09b7653f4479acdd0634",
+      "sha256": "a5ec30bb94f8654167ed0c8bdb0224ca288c36ad45faf3a317896e300b748f72",
       "sections": 8,
       "roads": 82
     },
@@ -3152,7 +3154,7 @@
     {
       "id": "-3992_-8814",
       "file": "road_tiles/-3992_-8814.json",
-      "sha256": "d0bb1a600ab8a4ac91f9f33d47c82072d04e9e1b8e383085ccd6b83378df973f",
+      "sha256": "49b661462859613f5d8b1dd8f43aca7f086ad92eb9452ba22ac58505e477c098",
       "sections": 6,
       "roads": 61
     },
@@ -3166,35 +3168,35 @@
     {
       "id": "-3992_-8812",
       "file": "road_tiles/-3992_-8812.json",
-      "sha256": "55ee278291746d1046e69d1e89e4d3b002ba7375e912a7737ded094d8d90ec84",
+      "sha256": "fa3b931c9e36014359f6f528d9550cae8dad79a71d90884b6bdd9e9ff1c7967c",
       "sections": 6,
       "roads": 80
     },
     {
       "id": "-3992_-8811",
       "file": "road_tiles/-3992_-8811.json",
-      "sha256": "a265939bf1ff069f6a8be68ea2fc3cc506720c980400ed0e7295f0409ca0b6d6",
+      "sha256": "c7646afbbbe60d9754bd04bbbe88c08e7fa49d79afc23a8ca64ae3d4787a7156",
       "sections": 5,
       "roads": 45
     },
     {
       "id": "-3992_-8810",
       "file": "road_tiles/-3992_-8810.json",
-      "sha256": "f8f770254b15bf400c6bdd16970dcf9bf3183c0420b142f82c409416bdec1581",
+      "sha256": "aa5868a269141c6069c015c68691a3d625ba15ea40e10e1859919c68cad870b7",
       "sections": 3,
       "roads": 26
     },
     {
       "id": "-3992_-8809",
       "file": "road_tiles/-3992_-8809.json",
-      "sha256": "6866010ad51a5c505551b3127cbf1516d2a5b4c6a1bfbd9c6a3fe296d22beea1",
+      "sha256": "4295acfd0d75524256668f9c6dcd60ed8269ab30e6e90cac68ccd725ca7a51da",
       "sections": 3,
-      "roads": 52
+      "roads": 53
     },
     {
       "id": "-3992_-8808",
       "file": "road_tiles/-3992_-8808.json",
-      "sha256": "2d3e2cf770e75c2a6b3ae4f0dd30eae7ce4baab8d715c2caee01c7e566103373",
+      "sha256": "17f4111c532a7b17aeef34635038b06e2b1ff0e4dec5e13fdef78cb857a77a58",
       "sections": 3,
       "roads": 65
     },
@@ -3208,7 +3210,7 @@
     {
       "id": "-3992_-8806",
       "file": "road_tiles/-3992_-8806.json",
-      "sha256": "f3370ac7595f378ba7503f92f8ebca9a5560f2a279455c59b59ce8883992422a",
+      "sha256": "adf84aab6fbb2dc1ab0c77a0f1b1b0d6f4fa6f6c1a5fa2263406d3dadb8f87e9",
       "sections": 8,
       "roads": 70
     },
@@ -3222,21 +3224,21 @@
     {
       "id": "-3992_-8804",
       "file": "road_tiles/-3992_-8804.json",
-      "sha256": "72c1fb586e14903f4cf1b4fa9c8ab66f5c7f0c0669750aed72ab985d853202ca",
+      "sha256": "b999f190099830f8b7b09072893a4386cd6e0c363c66e421679cf794a7c5de82",
       "sections": 5,
       "roads": 71
     },
     {
       "id": "-3992_-8803",
       "file": "road_tiles/-3992_-8803.json",
-      "sha256": "7a9e2851b911a2c5b684333fef0f7403e609fca168ef8ff0b1190f4ed3a3b620",
+      "sha256": "49458a12932e601a48f9ccdc3049fde5d0dead537c3ae7b3f33a89d33310c530",
       "sections": 5,
       "roads": 42
     },
     {
       "id": "-3992_-8802",
       "file": "road_tiles/-3992_-8802.json",
-      "sha256": "e51210fe774febcff3ce1b73ba82483e90cfd83be77c29ba7099609de5c6c7b9",
+      "sha256": "5811bc464ead21885d477b8f0511257facb28702313572100a612845b849ad01",
       "sections": 5,
       "roads": 28
     },
@@ -3250,7 +3252,7 @@
     {
       "id": "-3992_-8800",
       "file": "road_tiles/-3992_-8800.json",
-      "sha256": "fbca55910e34a7f048b0bc3ed75ea696a7ee16065fc0adefb2905452858c7736",
+      "sha256": "b07021e73735dbd5c07a49e0ef7bbffd8dec084466271b3cce656d8a217846d6",
       "sections": 7,
       "roads": 131
     },
@@ -3299,56 +3301,56 @@
     {
       "id": "-3991_-8814",
       "file": "road_tiles/-3991_-8814.json",
-      "sha256": "e81124551d6ac3e5b0e576f6ec3405a38a08969590b83ec2d2b34ba41d00d3bc",
+      "sha256": "db85a7ab81ccd722fad7adace04e51e1bdde3304d3ee4bf731c6912b3996502f",
       "sections": 5,
       "roads": 58
     },
     {
       "id": "-3991_-8813",
       "file": "road_tiles/-3991_-8813.json",
-      "sha256": "120d70a19fe3f7596048aa27837ea85d7c41ade448bba63f420ab370bc1bbc93",
+      "sha256": "5d7e71a441b4ee7d55e63c53cb4ab73ec580c28d8ccdea1cb5cf3850df5841ad",
       "sections": 4,
       "roads": 38
     },
     {
       "id": "-3991_-8812",
       "file": "road_tiles/-3991_-8812.json",
-      "sha256": "d6cc5b2d9aaaedcec282a6f5b0c06ba5047aa26bda3566c774205d5c836dbf08",
+      "sha256": "dae6a4124e2aeb4b0a5db5e43c8f9179687b3bc4c58f47b4ab1688e7510c3d14",
       "sections": 5,
       "roads": 34
     },
     {
       "id": "-3991_-8811",
       "file": "road_tiles/-3991_-8811.json",
-      "sha256": "1481604b2f5f37d4ce5f9a1600f3907c7f59afd4f7fa338108c6206332c19877",
+      "sha256": "01730b40e2ca2f6d8951babe298ada40dd90ccf03d92e28c8f8e8a371b432beb",
       "sections": 5,
       "roads": 37
     },
     {
       "id": "-3991_-8810",
       "file": "road_tiles/-3991_-8810.json",
-      "sha256": "c409f0255d3b3bf35c61e880f542b93a4ce6cac25b347d105a1875018e63df52",
+      "sha256": "5991172a2e73cc836c5891e8eec7d1e29be52fe0ff5eec703161c497cc96dde0",
       "sections": 3,
       "roads": 30
     },
     {
       "id": "-3991_-8809",
       "file": "road_tiles/-3991_-8809.json",
-      "sha256": "69930e3fec80dea0e1311511964886c3379f63b3f4d289e15b2df03a39cdc0af",
+      "sha256": "bc43162abd8fd086c9fcc91141aa9e56e506686ad2d1d65bed9efe5da90da12c",
       "sections": 4,
-      "roads": 63
+      "roads": 64
     },
     {
       "id": "-3991_-8808",
       "file": "road_tiles/-3991_-8808.json",
-      "sha256": "fea74b33e6cca421fd5c69af20246e2246d9148c9b937230752b88506e550711",
+      "sha256": "c27815405dad9c621c19aa45cdf9f8d3b9cae0a595d620732387831e8a743169",
       "sections": 5,
       "roads": 60
     },
     {
       "id": "-3991_-8807",
       "file": "road_tiles/-3991_-8807.json",
-      "sha256": "0d2a7d0a14c77fc67059dba1dbf22728d2a30fa574fcfb9ff3e14d610ee7d568",
+      "sha256": "a1df444a77fd9efb6b3333c6b1d49da1b8d0bc09e788c6beb17491873583fc60",
       "sections": 4,
       "roads": 50
     },
@@ -3362,35 +3364,35 @@
     {
       "id": "-3991_-8805",
       "file": "road_tiles/-3991_-8805.json",
-      "sha256": "50252fc2663523cf820662e03217c0ea850c5780ac455b96a2ec02ebc6ee9895",
+      "sha256": "816cbd8a5f9bb77bcaa2f2b3acd35b1c17af7ea32cefafacc2b83cf1dc53841a",
       "sections": 5,
       "roads": 35
     },
     {
       "id": "-3991_-8804",
       "file": "road_tiles/-3991_-8804.json",
-      "sha256": "a970c048d979466e60f3b177d3b9f8ac82fde5225e8f44ed93434705f563ed40",
+      "sha256": "e398d19d609941f5f9f1dd69340757c98277a328f52a64cd80cc6d686c4b0e79",
       "sections": 5,
       "roads": 49
     },
     {
       "id": "-3991_-8803",
       "file": "road_tiles/-3991_-8803.json",
-      "sha256": "b99fb419fbc7c9492d048c081892adf21a7c6dd736a71cd54c7d15a6b14a32e9",
+      "sha256": "e9ca61b79e25fa24b208a757a7b3c94530228cc2fc38dc6b09a61f95c828e0b0",
       "sections": 5,
       "roads": 62
     },
     {
       "id": "-3991_-8802",
       "file": "road_tiles/-3991_-8802.json",
-      "sha256": "12eb089a6940a85fbfcfcd64f3fc5ee487c2c741f19a507bcacf5c35558744fc",
+      "sha256": "b2ce8d5a21728d1462424f8dda6490d34b56c450263c699ef86455ecc759f746",
       "sections": 8,
       "roads": 78
     },
     {
       "id": "-3991_-8801",
       "file": "road_tiles/-3991_-8801.json",
-      "sha256": "c6664e9e18b1d7107073bf51924de472c737c29374322da01a9b707649967105",
+      "sha256": "8c0f0fcc5b2d9dedfd11822b2f240a35ba78b33dbbf3c5e61bbcdf7425b58462",
       "sections": 6,
       "roads": 55
     },
@@ -3404,7 +3406,7 @@
     {
       "id": "-3991_-8799",
       "file": "road_tiles/-3991_-8799.json",
-      "sha256": "c6297653072cae101f7bd24a137dc504078abb526bbb24887cbb8f145c07ac79",
+      "sha256": "0abe573698da0db9f83f842c9078745471d03966ab2c1b5e40b2d5a093461f10",
       "sections": 4,
       "roads": 82
     },
@@ -3432,77 +3434,77 @@
     {
       "id": "-3990_-8816",
       "file": "road_tiles/-3990_-8816.json",
-      "sha256": "06ad58b37a1a7ed57383794d8443649e6f085f2cf3cbe42c72b93a3d3fb7e6fb",
+      "sha256": "3600e76e6dc4c813a3a4ea1013d3736dbdcdd40f06de8decb69f14f73daab0a4",
       "sections": 3,
       "roads": 16
     },
     {
       "id": "-3990_-8815",
       "file": "road_tiles/-3990_-8815.json",
-      "sha256": "44e92d6426fe18691fd4917bfcf47d38221cddc782d0dc88dd3639ba5e41ac66",
+      "sha256": "5ec58c5bc16ed48728448f7904d8dfcc8e76d98254cae4d7c9fab48ddb15b94c",
       "sections": 3,
-      "roads": 41
+      "roads": 42
     },
     {
       "id": "-3990_-8814",
       "file": "road_tiles/-3990_-8814.json",
-      "sha256": "246536452448dc914a622c3cec2d608a7873ca95c88e9cb13efb883f0df684b9",
+      "sha256": "8ab2d56aa28e31302e223fe8b0597f8e24211256a366e05650170979fbac0b9f",
       "sections": 4,
       "roads": 38
     },
     {
       "id": "-3990_-8813",
       "file": "road_tiles/-3990_-8813.json",
-      "sha256": "552141d1c1681359ed0006bb46d45f5cfe8208740291a6eef16d204bf315fbd1",
+      "sha256": "3c8015841571c914510399ba304593a88b5efcc40da0783fcb403a89ec3e686d",
       "sections": 4,
       "roads": 21
     },
     {
       "id": "-3990_-8812",
       "file": "road_tiles/-3990_-8812.json",
-      "sha256": "47d9b058c5d36bb22eb3368472a5b4ed0b36255a325ccf8e6dfc26f239a5f6eb",
+      "sha256": "8b2972879bc1cffd475c45eb3aa52f9fdb252f5c7e8ea07734405dbd44d1db5f",
       "sections": 3,
       "roads": 40
     },
     {
       "id": "-3990_-8811",
       "file": "road_tiles/-3990_-8811.json",
-      "sha256": "f7fe132b6ff41b66d5963d1b60eb6f58f5413202995cc03a810e1779f4dfe9c9",
+      "sha256": "1a42d9ccb84f3560e23f4a50e21d28687c9649ae379d37735570c35c92f82cdb",
       "sections": 5,
       "roads": 55
     },
     {
       "id": "-3990_-8810",
       "file": "road_tiles/-3990_-8810.json",
-      "sha256": "f3b65625e3e6b83e66a0b7327c28fdd9338717772f593afed1bbfe9e264ac55d",
+      "sha256": "1286085cfec5474437b377cf37e85ee38cbfbe22ac9be4c8e2a3057cb5d123ab",
       "sections": 4,
       "roads": 55
     },
     {
       "id": "-3990_-8809",
       "file": "road_tiles/-3990_-8809.json",
-      "sha256": "17596c38e3f98c5ced61b7c031e3248d2ce318764dd84f879cb50e451b557115",
+      "sha256": "ae8843118ea9b3768e5805efdecc87c67775c987625de95a6d1190d4e3e53a25",
       "sections": 5,
       "roads": 65
     },
     {
       "id": "-3990_-8808",
       "file": "road_tiles/-3990_-8808.json",
-      "sha256": "fc37c322429eeee27eb7731f23026a3b37b770c7029b7c7dfdaea0c98de7b08d",
+      "sha256": "8fdb5a296d8dcb163d68b8b044b1b0d41319c88d276a196ee70628ca8ccd0fdb",
       "sections": 5,
       "roads": 72
     },
     {
       "id": "-3990_-8807",
       "file": "road_tiles/-3990_-8807.json",
-      "sha256": "f8cbe91e057814a3af293d0c72158dd0627287185ce6ea3b6268af48b57355fb",
+      "sha256": "e03af3c86176075d765303d8867f7534996219fec0098164c0c55470c81e7ce2",
       "sections": 4,
       "roads": 101
     },
     {
       "id": "-3990_-8806",
       "file": "road_tiles/-3990_-8806.json",
-      "sha256": "1118391da554bf9411c695bf11f568d40b67de27f18676403f9de5e665bde211",
+      "sha256": "46bcd79f8cda1cc32e0ac854ad2f8bd088074ff1a27a5e0b04186ee5e7a62f18",
       "sections": 5,
       "roads": 142
     },
@@ -3530,7 +3532,7 @@
     {
       "id": "-3990_-8802",
       "file": "road_tiles/-3990_-8802.json",
-      "sha256": "89218ae7313d6fd4355b31bb727d14978af7d7b4e2970cffbb1a568c2cb59d1f",
+      "sha256": "d7835f08cb750a8919fb4214df1161511f08b8294e15ec274ad0abc74778db08",
       "sections": 7,
       "roads": 97
     },
@@ -3544,14 +3546,14 @@
     {
       "id": "-3990_-8800",
       "file": "road_tiles/-3990_-8800.json",
-      "sha256": "1f688d6d33f9e796345741ad4d3fdd144317b39d6e9942a28bdd4055180e07cd",
+      "sha256": "ad5dcb101ae400c7a6b8a97e14c2641e963884b3138d28c457b84b039bf82a5a",
       "sections": 6,
       "roads": 80
     },
     {
       "id": "-3990_-8799",
       "file": "road_tiles/-3990_-8799.json",
-      "sha256": "89406ddf178035d9b97fe054318f32e42b8faf9eff1f25de520d5e24e5b0f132",
+      "sha256": "47598947ba5bcdb5d92182c3ff7396f6f0c9a4e78ec4787bb23406dcf79054cd",
       "sections": 8,
       "roads": 64
     },
@@ -3579,77 +3581,77 @@
     {
       "id": "-3989_-8816",
       "file": "road_tiles/-3989_-8816.json",
-      "sha256": "549207fa5eeb831fafd7c96ee8e229521cd57c74e8a79242da1d15b1bc5310f8",
+      "sha256": "053b5d8aa0c8975eba48e4c9d2ae585bf303a4f1afc6b3343f22cc52664d2d61",
       "sections": 3,
       "roads": 35
     },
     {
       "id": "-3989_-8815",
       "file": "road_tiles/-3989_-8815.json",
-      "sha256": "26a237dfbbaccf42c33fa1dc7c57af6a59f22d483dac8be1b9b9cba857e7880e",
+      "sha256": "47d40dd2d07b96f7d18f388717dc5114373574dcfe89aed708db3091fe3308ae",
       "sections": 3,
       "roads": 33
     },
     {
       "id": "-3989_-8814",
       "file": "road_tiles/-3989_-8814.json",
-      "sha256": "36b1b5ff46461f7261bcfde3c6b0e20893d48d2744b9d4a2767999f5b3bf03e5",
+      "sha256": "26880fd407c96b4db5a89a5ba5188e0c434a3a1d43ef836a2622849511110bcf",
       "sections": 4,
       "roads": 30
     },
     {
       "id": "-3989_-8813",
       "file": "road_tiles/-3989_-8813.json",
-      "sha256": "24a0e5067a98a4d5decbb3a41c5eefce2557b030c043385b8da24571e37af789",
+      "sha256": "fb1460509b0dfdec6794a9943a983ede8a897e7a4d1246bbf3e65b57d01000f4",
       "sections": 4,
       "roads": 53
     },
     {
       "id": "-3989_-8812",
       "file": "road_tiles/-3989_-8812.json",
-      "sha256": "2bcba9210075ce7eb6a0cab3765e93e3f5ab0a37d17968edca0b73a268600937",
+      "sha256": "434a5851541135c9cd5ce01201fd07222b355319c44dfa3b36f9f8409f7dc67d",
       "sections": 3,
       "roads": 72
     },
     {
       "id": "-3989_-8811",
       "file": "road_tiles/-3989_-8811.json",
-      "sha256": "a03680f369260dbc14ea3602a37c8a4a07bf42464566f7ad2e5888cfc438695a",
+      "sha256": "c623de6110dd8415779b855e3bd26dea5a3af96984653a1b63cac17ec1c388d7",
       "sections": 3,
-      "roads": 33
+      "roads": 32
     },
     {
       "id": "-3989_-8810",
       "file": "road_tiles/-3989_-8810.json",
-      "sha256": "a695bd56588ea74400357a3777a7cb6db287e4b989575e5ced09fe6bec32cef2",
+      "sha256": "9ad83d176c15a6ba991dc7e79b4c7d60be9acda8d766d14702d0447855a531cf",
       "sections": 4,
       "roads": 58
     },
     {
       "id": "-3989_-8809",
       "file": "road_tiles/-3989_-8809.json",
-      "sha256": "d5ed3095715e0c136e63de9983a32d711b9bd886cca91e83ed1ce03884630b00",
+      "sha256": "f8350609f3395b3c57b332507f8c8d3e26c4a9a048d314b50ae58e2eb658a62f",
       "sections": 4,
       "roads": 68
     },
     {
       "id": "-3989_-8808",
       "file": "road_tiles/-3989_-8808.json",
-      "sha256": "323cc5a842c679b553021d9a954b8bea41dddf072545dae4f19927033d726dbf",
+      "sha256": "93a428767f4f07aa60451346919f8ea62f76ada2d8ef8434789a8c7a59a33b18",
       "sections": 5,
       "roads": 96
     },
     {
       "id": "-3989_-8807",
       "file": "road_tiles/-3989_-8807.json",
-      "sha256": "ce2d435397056c34e8f0677f8bedb55a9791561784fe03bba565bf6018ccba88",
+      "sha256": "5704bcf5b5756f9ba145d0f57c578cb24b06c08240fa93ecb121fc73227e06f0",
       "sections": 4,
       "roads": 60
     },
     {
       "id": "-3989_-8806",
       "file": "road_tiles/-3989_-8806.json",
-      "sha256": "f5c34db27d555922145eb9f5ac0cc8a9a0cb05b541aa7a87a5d5eb40504cc8a8",
+      "sha256": "695929787e248c93c903614ba04b7c861232b9766a42b83fb73b0728333517d9",
       "sections": 6,
       "roads": 76
     },
@@ -3670,35 +3672,35 @@
     {
       "id": "-3989_-8803",
       "file": "road_tiles/-3989_-8803.json",
-      "sha256": "c76127822136df23586535a3bc9adeed829ac16a84b519839fd82ae786e4fb47",
+      "sha256": "322bb9dc062395d84e37e165298ca31641f2777621badcd67d15d0c34774d5a2",
       "sections": 6,
       "roads": 59
     },
     {
       "id": "-3989_-8802",
       "file": "road_tiles/-3989_-8802.json",
-      "sha256": "413852de0d14911567d75974a263e79cffa7afb85b4a2333192cd448175ef040",
+      "sha256": "aa18dc9ecd6ca5be5188a70147ea4acc78c2739676b3dbdd21f39c08f163b279",
       "sections": 5,
       "roads": 77
     },
     {
       "id": "-3989_-8801",
       "file": "road_tiles/-3989_-8801.json",
-      "sha256": "2da0b76af5fc1ba2f16cb428d7edbc560d18f86edb69dad70e9fa4577e5961c8",
+      "sha256": "1d727821c228212adad9d102692ace6920414a648a3dfd42897bbcd5404f6d23",
       "sections": 7,
       "roads": 73
     },
     {
       "id": "-3989_-8800",
       "file": "road_tiles/-3989_-8800.json",
-      "sha256": "dacc4d015f795cadd038c3785d8713491febbbd6f799cb4b780b895cf9ebd961",
+      "sha256": "bdfce0c1e15094ed15c649b28ac0299b36a2503f9358f64ccf95af82c10bca2b",
       "sections": 5,
       "roads": 50
     },
     {
       "id": "-3989_-8799",
       "file": "road_tiles/-3989_-8799.json",
-      "sha256": "b455a813aae2e54e1ab5b93749c84c0c7d8031b0ad2b2d8068e3f8e0bba68116",
+      "sha256": "309fd09ddc943a8558e26907cc4ba2a9f53b1e26466ac22bfcf54977de64efd8",
       "sections": 8,
       "roads": 78
     },
@@ -3726,14 +3728,14 @@
     {
       "id": "-3988_-8816",
       "file": "road_tiles/-3988_-8816.json",
-      "sha256": "d8e4539d35ba82ae40b20a6d10b785a5b627f3d6c45222f472195d934208eb6a",
+      "sha256": "ba728383e9f0d7b73c907085b2033c437e71bde18dccad68b52deb6d51888a33",
       "sections": 4,
       "roads": 37
     },
     {
       "id": "-3988_-8815",
       "file": "road_tiles/-3988_-8815.json",
-      "sha256": "8823ee4f6eda0e333e1bc438f458e7956768d37ef89b802e048a2b6cae919fa3",
+      "sha256": "ba72d047f26ac35a09a12d95e6ffca742607011bbe5a9263796f088c2e1425cf",
       "sections": 3,
       "roads": 20
     },
@@ -3747,77 +3749,77 @@
     {
       "id": "-3988_-8813",
       "file": "road_tiles/-3988_-8813.json",
-      "sha256": "5bf32dcd26fbb94a36d3f5e5d571a13bf223239892d9eda5ae0f97bdbf89e249",
+      "sha256": "6044e39e94c802646d9cde0eb5b4e2d86e80df1f1ceed18ebc41cb6dcc23ee41",
       "sections": 4,
       "roads": 81
     },
     {
       "id": "-3988_-8812",
       "file": "road_tiles/-3988_-8812.json",
-      "sha256": "dea8c13ba0e2c66eacaf8b1d3c771b274c238ba11037a800e871c708dea5db45",
+      "sha256": "86751e396a49ddaaa91aa2cb5a5c2c2a3278a560d807bfbf3113df08cf94b3d5",
       "sections": 4,
-      "roads": 62
+      "roads": 63
     },
     {
       "id": "-3988_-8811",
       "file": "road_tiles/-3988_-8811.json",
-      "sha256": "8a39c95c3b11acc22a174f6e74bca056284af15b4404bd7142168867afe404cc",
+      "sha256": "1e886465a2d62df7ebf078dec3b5b3d507409f4410f4d4c2a0b1ca3e615a94bc",
       "sections": 4,
-      "roads": 81
+      "roads": 82
     },
     {
       "id": "-3988_-8810",
       "file": "road_tiles/-3988_-8810.json",
-      "sha256": "2b4039835ae9aadd72ef99688c23eb845bf2e48c2fc6c8991515a325562478d0",
+      "sha256": "1368baa64f8200c0bf2b10a424177da68855993d396a87b23ff34a210e17394b",
       "sections": 4,
       "roads": 66
     },
     {
       "id": "-3988_-8809",
       "file": "road_tiles/-3988_-8809.json",
-      "sha256": "aed06be9c1f54e72c6ea89b71307c773377cc07351a952872be4b6f599a7d3b2",
+      "sha256": "d536d65b015928d91db52d92762373600d41adf3b6c88e199f039fc272e0638a",
       "sections": 5,
       "roads": 76
     },
     {
       "id": "-3988_-8808",
       "file": "road_tiles/-3988_-8808.json",
-      "sha256": "636986a91fbbd0fb88ca0a8b7b60ae3e171e9c32ea1d9f46f934f5c70116c743",
+      "sha256": "9a1374cac56598aa334b4a22a0bcd9f7801c35c907d6c2c4becc04099f28057d",
       "sections": 4,
-      "roads": 40
+      "roads": 41
     },
     {
       "id": "-3988_-8807",
       "file": "road_tiles/-3988_-8807.json",
-      "sha256": "34da19dcd43cb42f3c477fc20969236e015a6b8c0d92f0bf28d7bf03b939293a",
+      "sha256": "16c5a76412b422c2ed0f1ce2e00cef165e948159122f7767e02363a0503170ed",
       "sections": 7,
       "roads": 69
     },
     {
       "id": "-3988_-8806",
       "file": "road_tiles/-3988_-8806.json",
-      "sha256": "94249df9c53c8759d1954498bfeeff83c9179bf35f4b0412e5eeec6f1eda0134",
+      "sha256": "63b929346f5fff657bc8cc0114a7a3443703df75df0bbd95d770784bc7a05764",
       "sections": 10,
       "roads": 143
     },
     {
       "id": "-3988_-8805",
       "file": "road_tiles/-3988_-8805.json",
-      "sha256": "0fdd81152e190f83e821d847f126d81ac7e2fa934990fa3bbd69a21a9dd4f541",
+      "sha256": "47cbc557e928c83af8c29f18a0d210ccebc43d6d5baa18e3cece651193ff7a78",
       "sections": 8,
       "roads": 60
     },
     {
       "id": "-3988_-8804",
       "file": "road_tiles/-3988_-8804.json",
-      "sha256": "a4a782e9ce20dbf681a98c49cb550a27a1abbf51f772e8f082efb7c6cb8b024d",
+      "sha256": "46e2abbe3400d2385e3c126c24b89a99a3b21c5a95343b6a37c148c462235a31",
       "sections": 6,
       "roads": 66
     },
     {
       "id": "-3988_-8803",
       "file": "road_tiles/-3988_-8803.json",
-      "sha256": "4e588208d663fcae6a2b8e547cf5d24ab755ce8733cd630f5d1b1127858d5b59",
+      "sha256": "1c26113a5cb13081b7eb3a860c299247b8b0c8b147e56f2b70270acecd1387db",
       "sections": 7,
       "roads": 48
     },
@@ -3831,14 +3833,14 @@
     {
       "id": "-3988_-8801",
       "file": "road_tiles/-3988_-8801.json",
-      "sha256": "b2a1c530f87c2123df985fa4685d555bd5c13b80da5203c83b47f3ad9e65f233",
+      "sha256": "25abbae2c3658104cb0a1fd5d62dc36fbf2c2989fc1394d4bcce643b6bf4f311",
       "sections": 9,
       "roads": 101
     },
     {
       "id": "-3988_-8800",
       "file": "road_tiles/-3988_-8800.json",
-      "sha256": "fe809c00cddaf9cb488471ab2822c19e4e86e8891314a7d7b6a6372f013a9afc",
+      "sha256": "1ea80d2bc86e1bde3ed3104c2b6f08c2a5222519f04a25a6638555e210a99601",
       "sections": 9,
       "roads": 92
     },
@@ -3852,35 +3854,35 @@
     {
       "id": "-3987_-8819",
       "file": "road_tiles/-3987_-8819.json",
-      "sha256": "c372730b487233c531db8ecadcfa1a240ce2c9a8ada0e5ff75e8283fa4840e9e",
+      "sha256": "fca12bdc7a158b78d707053aff822db7b901a4022bcac79ff1a34b80d908c781",
       "sections": 4,
       "roads": 41
     },
     {
       "id": "-3987_-8818",
       "file": "road_tiles/-3987_-8818.json",
-      "sha256": "3570f841a39cd1f9365fa582e58a4042ee80c9a2551c26193cd465df3cfa2fab",
+      "sha256": "feab0c83fc1d9564ed6143460968ef6609a443acc5a2118387c513d558c09adc",
       "sections": 4,
       "roads": 68
     },
     {
       "id": "-3987_-8817",
       "file": "road_tiles/-3987_-8817.json",
-      "sha256": "5ef6d84f7b9bb1890eb995aab9b8e543f1d02e80404f5721919b76d95edbbcf4",
+      "sha256": "afb4dbc7d8b39c372c7769ac34948dc84c6f0f3f2f09d696b8c6c4fc2fea80da",
       "sections": 5,
       "roads": 106
     },
     {
       "id": "-3987_-8816",
       "file": "road_tiles/-3987_-8816.json",
-      "sha256": "d5f0a8ac9e5d0948cd17187fb322ec71a044e26e651422c32f43c9a19c9fd81f",
+      "sha256": "ae6762f2e2dd187275d662806d50e148e1df3d6404e3cc3b8bda09663f62b86e",
       "sections": 5,
       "roads": 33
     },
     {
       "id": "-3987_-8815",
       "file": "road_tiles/-3987_-8815.json",
-      "sha256": "383c729352863d2468b53119e005f8f8b08143e9564457af07253b9d8660ac5f",
+      "sha256": "b42ced9f91ae9a9e8816bbf42b799f102f466a1fc8c5eece92a9a6d53f69b2e4",
       "sections": 4,
       "roads": 30
     },
@@ -3894,70 +3896,70 @@
     {
       "id": "-3987_-8813",
       "file": "road_tiles/-3987_-8813.json",
-      "sha256": "f8e0674d09c53856ec618c0a84cbaa55ed2b878cbaafd211deadd1bec4198111",
+      "sha256": "66be8500cf80c4c2d9b8bcaf97087d896d5790e7c7ea5e54b0979af415524598",
       "sections": 4,
       "roads": 67
     },
     {
       "id": "-3987_-8812",
       "file": "road_tiles/-3987_-8812.json",
-      "sha256": "2968bdc3cd200803b521a939a6592dce7dd23c844ab0692e2f362f6125d643b0",
+      "sha256": "429349ade3a66cf3d9779d2f78875cababde778fadbf047732827baba22cad91",
       "sections": 4,
-      "roads": 28
+      "roads": 29
     },
     {
       "id": "-3987_-8811",
       "file": "road_tiles/-3987_-8811.json",
-      "sha256": "a318084ce1df2b8e85db2d5b262cea124ca8eeb6321ff41f28f99ad4cf6495ae",
+      "sha256": "2745135c0e8490fd10f385bf82a6abbc5a00fa33d290f5f29e5b2334d71c536b",
       "sections": 4,
       "roads": 40
     },
     {
       "id": "-3987_-8810",
       "file": "road_tiles/-3987_-8810.json",
-      "sha256": "0d9575364ac83bfef54b7f21f5955aa6ac1bb25400e913a32be32b5d43b3d792",
+      "sha256": "5230358c13a738327251a952f3eb323e732abcdd21dbedb4a8d00c6179aa2907",
       "sections": 3,
       "roads": 35
     },
     {
       "id": "-3987_-8809",
       "file": "road_tiles/-3987_-8809.json",
-      "sha256": "3c485f1d32366c1c1b4c3f93c1dbe74c2f1e15c3e8598453bd60ba396e71df7c",
+      "sha256": "55d09020bfb4ace5e9b41342ed9948a2fc02553dc1127a0fc56c39cbabc92fe2",
       "sections": 7,
       "roads": 60
     },
     {
       "id": "-3987_-8808",
       "file": "road_tiles/-3987_-8808.json",
-      "sha256": "f9a2bdf3c89d14286b4592354d69b22138f533e6121be4bc47f4d6d6260b9a76",
+      "sha256": "ceea28482d38538fb7becf71705d867e3441d0cffa2c5c57dbe7b35efe61848f",
       "sections": 6,
       "roads": 45
     },
     {
       "id": "-3987_-8807",
       "file": "road_tiles/-3987_-8807.json",
-      "sha256": "7bf442b6c0cfb6fab6443cefcd79b596cf1af3093a4bd9cbec632e9e748f7913",
+      "sha256": "89dac0b6d924a782c59bf263729f9adb432c37c70a361c4ec0dcd11f27378f18",
       "sections": 6,
       "roads": 52
     },
     {
       "id": "-3987_-8806",
       "file": "road_tiles/-3987_-8806.json",
-      "sha256": "a1d221baf05bb422ef8819f41c4ba03ded412c51a9917801c3f7aaf571fbfa48",
+      "sha256": "d68be7dcd5d441dd6f9d323b5ab2a34e5731e3adf6548c9ad1a31a622f0aae42",
       "sections": 5,
       "roads": 56
     },
     {
       "id": "-3987_-8805",
       "file": "road_tiles/-3987_-8805.json",
-      "sha256": "70646109917d8306c160e155a1494b884606f8774f44539874799a69e13b6823",
+      "sha256": "56a2cd5bee6500d4f9e415498469a83c31de919425e67b1d06c427aeca607abf",
       "sections": 8,
       "roads": 81
     },
     {
       "id": "-3987_-8804",
       "file": "road_tiles/-3987_-8804.json",
-      "sha256": "3d015729125841a8c784e40c8a5535539eb9666c9f2980d9932f4799530fe545",
+      "sha256": "8dee2eefaeaea1e795127470c51dfdeb12b082e44625926b677faa8723ad1c61",
       "sections": 7,
       "roads": 119
     },
@@ -3985,20 +3987,20 @@
     {
       "id": "-3987_-8800",
       "file": "road_tiles/-3987_-8800.json",
-      "sha256": "886330b7621424d67f004692186310a358d4ea0b1f1cb731bc29daffcdfff196",
+      "sha256": "21cbd27eb60367cd390b48a5e5a535fb8fc3b6896571dfbdc188ba380f76964e",
       "sections": 8,
       "roads": 49
     },
     {
       "id": "-3987_-8799",
       "file": "road_tiles/-3987_-8799.json",
-      "sha256": "2c2175f595415a3e25f82fc7999fd20c169f5fd9169a28e69f0c186dd71d7970",
+      "sha256": "d1091eb354924f191e786e9ad56d92aa9608eb3d3ba7fc12e1952ae25ef44241",
       "sections": 9,
       "roads": 101
     }
   ],
-  "vertices": 9537585,
-  "elapsed_seconds": 176.9539999999979,
+  "vertices": 9442902,
+  "elapsed_seconds": 391.18700000000536,
   "fidelity_complete": false,
   "limitations": [
     "No lane paint is invented from lane count alone; missing paint observations remain pending.",

@@ -15,13 +15,13 @@ Fontes auxiliares PBH, DNIT, Panoramax, Transcon, IBGE e DER foram examinadas. E
 O inventário Data/references/road_source_inventory.json delimita a pesquisa feita sob o acesso atual; não afirma esgotar toda informação existente na internet ou futuras atualizações.
 
 Validação
-- Geometria completa: 9,537,585 vértices, 3,179,195 triângulos, 1744 seções. Índices, alturas, orientação e hashes aprovados.
-- 17 testes de processamento das ruas aprovados; executável aprovado em RoadSmoke (nove categorias), PlayableSmoke e MinimapSmoke. WorldSmoke aprovado no Editor; servidor e dois clientes aprovados no pacote, neste PC.
-- Capturas reais de ruas, câmera normal e minimapa inspecionadas. Cena inicial parada: 59.99 FPS médios, p95 16.99 ms, 1012 MiB RAM. Medição no perfil leve descrito em Artifacts/road_runtime_validation.json; não representa travessia de toda a região ou qualidade máxima.
+- Geometria completa: 9,442,902 vértices, 3,147,634 triângulos, 1744 seções. Índices, alturas, orientação e hashes aprovados.
+- 25 testes de processamento das ruas aprovados; executável aprovado em RoadSmoke (nove categorias), PlayableSmoke e MinimapSmoke. WorldSmoke aprovado no Editor; servidor e dois clientes aprovados no pacote, neste PC.
+- Capturas reais de ruas, câmera normal e minimapa inspecionadas. Cena inicial parada: 59.99 FPS médios, p95 16.98 ms, 1008 MiB RAM. Medição no perfil leve descrito em Artifacts/road_runtime_validation.json; não representa travessia de toda a região ou qualidade máxima.
 - Os 504 arquivos de terreno/edificações e o ponto inicial exato foram preservados. Nenhum arquivo de outro projeto removido.
 
 Aproximações e dados que permitirão avançar depois
-- Restam 919.44 km sem classificação de superfície (42.6% das linhas), além de pavimentos genéricos sem composição confirmada.
+- Restam 858.73 km sem classificação de superfície (39.8% das linhas), além de pavimentos genéricos sem composição confirmada.
 - Faltam faixas em 10792 registros, velocidade numérica em 12222 e confirmação OSM de pintura em 13162. Contagens incluem caminhos; não equivalem somente a ruas para carros.
 - Larguras derivadas, sentidos sem indicação explícita, textura/desgaste, largura/altura de calçadas e posicionamento da pintura continuam estimados. Relevo de 30 m não é levantamento da seção vertical da pista.
 - Para melhorar além das fontes identificadas: levantamentos atuais georreferenciados de largura/faixas/pavimento/perfil vertical; fotos autorizadas das ruas sem cobertura; inventário preciso de velocidades/sentidos/sinalização; acesso autorizado a bases restritas, se o usuário optar por fornecê-lo.
@@ -29,3 +29,11 @@ Aproximações e dados que permitirão avançar depois
 
 Abrir o jogo: D:\Projetos\GTA_MUNDI\INICIAR_JOGO.cmd
 Evidências: Artifacts/road_runtime_validation.json, road_validation.json e road_fidelity_report.json; TEST_RESULTS.md; Data/references/road_source_inventory.json.
+
+
+Correção do pavimento em relação aos meios-fios — 21/11/2026
+O problema relatado era real: no início, a linha OSM estava a cerca de 5,9 m do jogador, e os dois meios-fios municipais ficavam do mesmo lado desse traçado. A medição antiga exigia uma borda de cada lado e, ao rejeitar esse caso, usava uma faixa padrão de 6 m no centro errado. Os meios-fios eram desenhados separadamente, explicando os riscos corretos e a pista deslocada. A validação anterior não verificava esse encaixe.
+A correção usa pares estáveis de meios-fios ou o espaço entre contornos municipais fechados de quadras, inclusive em junções, rejeitando invasões de edificações/canteiros. Foram corrigidos 3.416 trechos de 1.184 registros viários e regeneradas 188 áreas da camada de pavimento. Os 3.139 registros de serviço, incluindo as 377 vias explicitamente identificadas como parking_aisle, e os 93.300 trechos fora do lote permaneceram iguais nos dados. Larguras explícitas e perfis locais aceitos foram preservados. Não houve visita visual individual a todos os estacionamentos.
+Os limites corrigidos foram guardados para a futura circulação de veículos. Não constituem ainda um grafo de trajetos NPC validado; quando centerline_is_route=false, a linha original serve apenas para proximidade do painel. Pavimento genérico municipal não foi convertido em asfalto confirmado.
+Foram aprovados 25 testes de processamento e 12 amostras renderizadas no executável: nove categorias anteriores e os três pontos das capturas relatadas. Os três pontos também contêm pavimento na geometria compilada. Caminhada, carro, pedestres, minimapa, persistência e servidor com dois clientes neste PC passaram novamente. Captura normal real em Artifacts/ruas_gameplay.png; inspeção amostral, sem declarar toda a cidade visualmente validada. Terreno, edificações-base e ponto inicial exato foram preservados.
+A distribuição Windows já recebeu os dados corrigidos (192 arquivos); a conferência seguinte não encontrou diferenças. Nenhuma alteração nativa ou de materiais exigiu novo pacote. Cópias anteriores e auditorias em Artifacts/road_curb_alignment.json e road_curb_alignment_validation.json.

@@ -124,3 +124,19 @@ Captura normal final após a correção Static: Saved/CharacterVisualTests/20261
 - Câmera normal Windows executada até saída zero e inspecionada: Saved/CharacterVisualTests/20261121-002312-839/Gameplay/Saved/Screenshots/Windows/HighresScreenshot00000.png. Personagem no chão no ponto exato, rua/meio-fio, HUD e foto do minimapa. Artifacts/ruas_gameplay.png é cópia sem edição; casas e carro continuam aproximações dos itens não concluídos.
 - Benchmark Windows: Saved/VisualTests/20261121-002403-929/Saved/Diagnostics/runtime_benchmark.json, captura inspecionada. 1.320 amostras após 120 s: média59,9918 FPS, p95 16,9931 ms, máximo19,6343 ms, 1.012,10 MiB de RAM e 27 tiles carregados. Cena inicial parada DirectX11/RX550, 1280×720 com resolução interna75%, sombras/pós0. Não mede toda a região, VRAM, qualidade máxima ou sessões longas.
 - Finalização pelo critério do usuário: ruas marcadas X; fidelidade integral continua falsa e lacunas registradas. Oito caixas preservadas, somente personagem e ruas marcados. Nenhum jogo/servidor de teste deixado ativo; D: cerca de102,6 GiB livres, nenhum arquivo de outro projeto removido.
+
+
+## Regressão do alinhamento entre pista e meios-fios — 21/11/2026
+- 8 novos testes de corredor/meios-fios + 17 de ruas: todos aprovados. Logs Artifacts/road_curb_alignment_units.log e roads_sequence_units.log. Casos cobrem deslocamento lateral, inversão de direção, falta/ambiguidade de bordas, estreitamento, contorno de quadra e proteções de estacionamento/perfis.
+- Lote: 3.416 trechos/1.184 vias, 188 tiles regenerados. Geometria final: 9.442.902 vértices, 3.147.634 triângulos, 1.744 seções, 504 tiles auditados. Relatórios road_validation.json, road_curb_alignment.json e road_curb_alignment_validation.json.
+- Preservados por comparação: 3.139 registros service, 377 parking_aisle, 93.300 trechos fora do lote, 504 arquivos-base e início exato. Os três pontos do usuário contêm triângulos de pavimento; fotos não foram usadas como prova isolada.
+- packaged_road_render: Success, 107.21 s, Saved/RoadTests/20261121-121225-342/Report/index.json.
+- packaged_playable: Success, 23.92 s, Saved/PackagedTests/20261121-121425-200/Report/index.json.
+- packaged_minimap: Success, 32.32 s, Saved/MinimapTests/20261121-121459-397/Report/index.json.
+- world_persistence: Success, 3.75 s, Saved/WorldTests/20261121-121542-532/Report/index.json.
+- RoadSmoke inclui 12 capturas (nove categorias e spawn/photo_3/photo_4), inspecionadas em Artifacts/roads_validation_contact.png. Personagem suspenso nesse teste não comprova pose; câmera normal conferida separadamente.
+- Sessão Windows: servidor/ambos os clientes Success; D:\Projetos\GTA_MUNDI\Saved\NetworkTests\20261121-121652. Loopback neste PC, sem ensaio externo LAN/internet ou alteração de firewall/roteador.
+- Câmera normal: Saved/CharacterVisualTests/20261121-121731-056/Gameplay/Saved/Screenshots/Windows/HighresScreenshot00000.png, saída zero e captura inspecionada; cópia sem edição em Artifacts/ruas_gameplay.png.
+- Benchmark: Saved/VisualTests/20261121-121821-345/Saved/Diagnostics/runtime_benchmark.json, 1319 amostras, média 59.9944 FPS, p95 16.9817 ms, máximo 25.1864 ms, RAM 1007.52 MiB, 27 tiles. Cena parada DirectX11/RX550, 1280x720/resolução interna75%, sombras/pós0, aquecimento120 s; não mede toda a região ou qualidade máxima.
+- Distribuição recebeu 192 arquivos externos; verificação final: 504 tiles, início e rotas conferidos, zero cópias restantes. Logs Artifacts/road_curb_alignment_distribution.log e road_curb_alignment_distribution_final.log. Mudança somente de geração/dados; pacote nativo existente mantido.
+- D: 102.32 GiB livres. Nenhum arquivo alheio removido; checklist preservado (2 X, 6 pendentes).

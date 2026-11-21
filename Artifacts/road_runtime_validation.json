@@ -1,28 +1,28 @@
 {
-  "validated_utc": "2026-11-21T03:29:30.501059+00:00",
+  "validated_utc": "2026-11-21T20:15:10.296423+00:00",
   "checks": {
     "packaged_road_render": {
       "state": "Success",
-      "seconds": 81.6024398803711,
-      "report": "Saved/RoadTests/20261121-001940-984/Report/index.json",
+      "seconds": 107.20967864990234,
+      "report": "Saved/RoadTests/20261121-121225-342/Report/index.json",
       "platform": "Windows"
     },
     "packaged_playable": {
       "state": "Success",
-      "seconds": 24.265464782714844,
-      "report": "Saved/PackagedTests/20261121-002115-735/Report/index.json",
+      "seconds": 23.92040252685547,
+      "report": "Saved/PackagedTests/20261121-121425-200/Report/index.json",
       "platform": "Windows"
     },
     "packaged_minimap": {
       "state": "Success",
-      "seconds": 32.719783782958984,
-      "report": "Saved/MinimapTests/20261121-002150-060/Report/index.json",
+      "seconds": 32.31812286376953,
+      "report": "Saved/MinimapTests/20261121-121459-397/Report/index.json",
       "platform": "Windows"
     },
     "world_persistence": {
       "state": "Success",
-      "seconds": 4.5959320068359375,
-      "report": "Saved/WorldTests/20261121-002753-552/Report/index.json",
+      "seconds": 3.7497546672821045,
+      "report": "Saved/WorldTests/20261121-121542-532/Report/index.json",
       "platform": "WindowsEditor"
     }
   },
@@ -34,29 +34,69 @@
     },
     "build": "Windows distribution",
     "scope": "Actual encrypted Unreal UDP on loopback; no public Internet reachability claim",
-    "test_directory": "D:\\Projetos\\GTA_MUNDI\\Saved\\NetworkTests\\20261121-002234"
+    "test_directory": "D:\\Projetos\\GTA_MUNDI\\Saved\\NetworkTests\\20261121-121652"
   },
-  "capture": "Saved/CharacterVisualTests/20261121-002312-839/Gameplay/Saved/Screenshots/Windows/HighresScreenshot00000.png",
+  "capture": "Saved/CharacterVisualTests/20261121-121731-056/Gameplay/Saved/Screenshots/Windows/HighresScreenshot00000.png",
   "all_504_tiles_geometry_audited": true,
   "all_streets_visually_surveyed": false,
   "fidelity_complete": false,
   "automatic_source_work_completed": true,
   "source_inventory": "Data/references/road_source_inventory.json",
-  "unit_tests": 17,
+  "unit_tests": 25,
+  "curb_alignment_validation": {
+    "protected_service_roads": 3139,
+    "unchanged_parts": 93300,
+    "corrected_parts": 3416,
+    "samples": [
+      {
+        "kind": "paved",
+        "geo": [
+          -19.97414127074283,
+          -44.04402607316197,
+          975.8771569542587
+        ],
+        "tile": "-3995_-8809",
+        "regression": "spawn"
+      },
+      {
+        "kind": "paved",
+        "geo": [
+          -19.97458900719555,
+          -44.04391100483149,
+          982.8329484043643
+        ],
+        "tile": "-3995_-8809",
+        "regression": "photo_3"
+      },
+      {
+        "kind": "paved",
+        "geo": [
+          -19.974541007060374,
+          -44.04388000474561,
+          982.7392400959507
+        ],
+        "tile": "-3995_-8809",
+        "regression": "photo_4"
+      }
+    ],
+    "map_buildings_terrain_spawn_preserved": true,
+    "scope": "Rule geometry/attributes and every unaffected part preserved; all service/parking records byte-equivalent under normalized JSON. Three reported positions must contain compiled paving. Overlay has no collision.",
+    "protected_explicit_parking_aisles": 377
+  },
   "photo_references": 1467,
   "benchmark": {
     "scope": "Actual game process wall frame intervals, DirectX 11, after configurable wall-time warmup",
     "warmup_seconds": 120,
-    "sample_count": 1320,
-    "average_fps": 59.991838924653784,
-    "p95_frame_ms": 16.993101686239243,
-    "max_frame_ms": 19.634298980236053,
-    "process_physical_memory_mib": 1012.09765625,
+    "sample_count": 1319,
+    "average_fps": 59.99439400271983,
+    "p95_frame_ms": 16.98169857263565,
+    "max_frame_ms": 25.18640086054802,
+    "process_physical_memory_mib": 1007.51953125,
     "loaded_tiles": 27,
-    "report": "Saved/VisualTests/20261121-002403-929/Saved/Diagnostics/runtime_benchmark.json",
+    "report": "Saved/VisualTests/20261121-121821-345/Saved/Diagnostics/runtime_benchmark.json",
     "limitations": "Stationary initial scene, DirectX11, RX550, 1280x720, internal resolution75%, shadows/post-processing0. Not a traversal or maximum-quality benchmark."
   },
-  "note": "Roads item only. Nine rendered categories and normal gameplay visually reviewed; network on this PC (loopback), external LAN/internet not validated. Terrain/building bytes and exact spawn preserved.",
+  "note": "Roads item only. Nine rendered categories, reported alignment positions and normal gameplay visually reviewed; network on this PC (loopback), external LAN/internet not validated. Terrain/building bytes and exact spawn preserved.",
   "prior_failed_attempts": [
     "Artifacts/road_playable_smoke.log",
     "Artifacts/road_playable_retry.log"

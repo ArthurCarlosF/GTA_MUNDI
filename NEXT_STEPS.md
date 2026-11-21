@@ -4,6 +4,8 @@ Ruas e organização viária concluídas em 21/11/2026 pelo critério do usuári
 
 Próximo item do TXT: pontes, túneis, escadas e caminhos. Ainda não iniciado nesta conclusão das ruas. Usar fontes de altura/níveis e estruturas reais, construir conexões e validar passagem/colisões antes do X. Permanecem oito caixas, duas marcadas (personagem e ruas) e seis pendentes.
 
+Na futura circulação, consumir os contornos `curb_alignment.polygon` dos trechos corrigidos para manter carros dentro das bordas. O traçado OSM original pode estar deslocado; os caminhos marcados `centerline_is_route=false` são referências do HUD, não rotas prontas. Preservar os corredores de estacionamento conferidos nesta correção.
+
 Critério de conclusão de TODOS os itens: esgotar as fontes automaticamente consultáveis e aproveitáveis, implementar o que elas permitirem e validar no jogo. O X não exige fidelidade de 100%; registrar aproximações e dados dependentes do usuário. O inventário de ruas delimita as fontes identificadas sob o acesso atual, sem alegar esgotar toda informação na internet ou atualizações futuras.
 
 Minimapa aéreo concluído e validado no executável em 19/11/2026, acompanhando personagem e carro, com fotos reais e norte fixo. Precisa de internet para carregar a imagem; fontes/datas podem diferir do Google Maps. Captura em `Artifacts/minimapa.png`.

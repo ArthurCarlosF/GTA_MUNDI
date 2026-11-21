@@ -7,6 +7,10 @@ Para jogar neste PC, abra `INICIAR_JOGO.cmd`. A distribuição testada está em 
 
 Item de ruas concluído em 21/11/2026 pelo critério de fontes automáticas do plano: melhorias aplicadas nas 504 áreas e executável validado, com estimativas e lacunas registradas em `RELATORIO_RUAS.txt`. Isso não conclui os demais itens nem declara réplica integral da cidade. A sessão de servidor/dois clientes foi testada neste PC; LAN externa e internet ainda requerem configuração e ensaio.
 
+Correção de alinhamento: alguns traçados OSM estavam fora dos limites municipais, deixando o pavimento deslocado apesar dos meios-fios corretos. `Tools/align_road_curbs.py` prepara uma proposta e `--apply` preserva cópias antes de aplicá-la; depois é necessário gerar, auditar, instalar e validar. O procedimento preserva vias de serviço/estacionamento, perfis locais aceitos e largura explícita. Usa pares estáveis de bordas ou contornos municipais fechados para preencher a pista em cruzamentos; propostas que invadem prédios/canteiros são rejeitadas. Auditoria em `Artifacts/road_curb_alignment.json` e preservação/pontos das capturas em `Artifacts/road_curb_alignment_validation.json`. A correção já aplicada deve ser retomada com `prepare_roads.py --from-rules --resume`, sem aplicar novamente o mesmo lote.
+
+Os contornos corrigidos ficam em `road_rules.json`, no campo `curb_alignment.polygon` de cada trecho. Servem de limites para a futura circulação; não são um grafo de trajetos NPC validado. Quando `centerline_is_route=false`, a linha é apenas referência de proximidade do HUD e não pode ser usada como caminho de veículo. Manter o traçado OSM original como topologia de referência não significa autorizar carros a segui-lo através de uma quadra.
+
 ## Preparar e abrir
 Engine escolhida: `D:\UE_5.5`. MSVC 14.38 recuperado isoladamente em Dependencies/MSVC, com hashes verificados contra o catálogo Microsoft. Windows SDK 10.0.22621 disponível.
 
