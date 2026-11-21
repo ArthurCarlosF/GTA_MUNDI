@@ -1,0 +1,20 @@
+﻿MALHA VIÁRIA E ATRIBUTOS DAS RUAS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTES
+Vias OSM atualizadas por Overpass em 20/11/2026;13.225 registros brutos resultaram em 13.167 elegíveis, incluindo caminhos. Geometria/atributos ficam em road_rules.json. PBH e GeoContagem complementam pavimento, bordas, circulação e observações pontuais, sem substituir toda a base de prédios.
+
+TRATAMENTO
+Reprojetar linhas para EPSG:31983, normalizar unidades/nomes e dividir em trechos de até aproximadamente 24 m. Preservar surface, width, lanes, oneway, maxspeed, acessos, bridge, tunnel, layer, origem e condição estimada. Faixas ausentes continuam ausentes. Sem largura explícita, usar faixas x 3,2 m ou classe (residential 6 m, service 4 m), melhorando com bordas aceitas.
+Mão única explícita OSM prevalece. Duas circulações municipais opostas na mesma pista podem corroborar mão dupla estimada; ausência de reversa NÃO prova mão única. Limite legal não é velocidade média observada. Largura do logradouro não é largura da pista. Restrições condicionais são registradas, sem alegar um roteador que aplique todas.
+
+PARA EXPANDIR
+Repetir normalização/associação espacial com fontes locais, mantendo conflitos/desconhecidos. SurveyIndex.region em road_model.py ainda contém retângulo atual fixo: adaptar antes de novas áreas. EPSG:31983 é regional. Esta base não implementa por si a circulação de carros NPC. Não perder regras corrigidas antigas ao normalizar vias novas.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\road_model.py
+D:\Projetos\GTA_MUNDI\Tools\road_extensions.py
+D:\Projetos\GTA_MUNDI\Tools\finalize_road_directions.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_roads.py
+D:\Projetos\GTA_MUNDI\Data\references\roads_sources.json

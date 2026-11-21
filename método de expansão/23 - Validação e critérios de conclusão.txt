@@ -1,0 +1,25 @@
+﻿VALIDAÇÃO E CRITÉRIOS DE CONCLUSÃO
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+MÉTODO
+Testes de núcleo geográfico/processamento e execução real Unreal/Windows ao longo do trabalho. Registros principais conservam falhas/correções e rodadas anteriores. Código escrito não equivale a jogo validado. Última alteração de alinhamento: commit edfef 99.
+
+ÚLTIMA RODADA APÓS A CORREÇÃO
+25 testes Python ruas/corredores; auditoria 504 tiles (índices, alturas, orientação, hashes). Preservados 504 arquivos-base/início exato,3.139 vias service/377 parking_aisle e 93.300 trechos fora do lote. Três pontos relatados contêm pavimento compilado.
+RoadSmoke Windows:12 amostras,107,21 s. PlayableSmoke:23,92 s. MinimapSmoke:32,32 s. WorldSmoke Editor:3,75 s. Servidor/dois clientes Windows:Success neste PC. Capturas reais inspecionadas. RoadSmoke suspende personagem intencionalmente; câmera normal foi conferida separadamente.
+Benchmark parado no início: DirectX11/RX550,1280x 720/resolução interna 75%, sombras/pós 0,1.319 amostras após 120 s; média 59,9944 FPS, p 95 16,9817 ms, máximo 25,1864 ms, RAM1.007,52 MiB,27 tiles. Não mede região inteira, VRAM, qualidade máxima ou sessão longa.
+
+REGRA DO USUÁRIO
+X após pesquisar fontes identificadas automaticamente acessíveis/aproveitáveis, implementar melhorias e validar; registrar estimativas/dependências de dados do usuário. Não exige réplica 100%, mas não dispensa trabalho/testes possíveis. Oito caixas no plano, só personagem/ruas marcados. Documentação não conclui outras tarefas.
+
+PARA EXPANDIR
+Comparar hashes/IDs/estado antigos e testar região nova/emendas/categorias/pontos críticos. Repetir gameplay, minimapa, persistência, rede conforme mudança. Lacunas por campo/região. Captura amostral não é inspeção de toda rua.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\TEST_RESULTS.md
+D:\Projetos\GTA_MUNDI\PROGRESS.md
+D:\Projetos\GTA_MUNDI\Artifacts\road_runtime_validation.json
+D:\Projetos\GTA_MUNDI\Artifacts\road_validation.json
+D:\Projetos\GTA_MUNDI\Artifacts\road_baseline_preservation.json
+D:\Projetos\GTA_MUNDI\PLANO_EMBELEZAMENTO.txt

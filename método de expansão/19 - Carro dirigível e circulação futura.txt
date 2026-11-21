@@ -1,0 +1,22 @@
+﻿CARRO DIRIGÍVEL E CIRCULAÇÃO FUTURA
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+O QUE EXISTE
+Veículo simples de geometria própria, carroceria/rodas representativas. Não é modelo detalhado de automóvel real nem extração de Google/OSM. Dados cartográficos não criaram sua aparência.
+
+FÍSICA E INTERAÇÃO
+PlanetVehicle: corpo rígido Chaos com quatro suspensões por raycast, forças de suspensão/pneus, aceleração/frenagem/ré/esterçamento. Não usa skeletal mesh com ChaosWheeledVehicle. Controlador permite entrar/sair, verifica espaço no desembarque. Servidor valida proximidade/posse/entradas. Início do carro em via OSM próxima do jogador, sem afirmar vaga real medida.
+
+PARA EXPANDIR
+Reutilizar carro e testar apoio, inclinações, emendas/colisões. Pavimento visual segue terreno; pontes/túneis ainda precisam estruturas físicas próprias. Testes não certificam condução em toda a região/sessões longas.
+
+PENDÊNCIAS
+Não há trânsito autônomo de carros NPC, ônibus reais/itinerários ou obediência a toda sinalização. Exigem grafo, faixas/regras de acesso/conversão, modelos/comportamento. Usar limites curb_alignment.polygon no futuro, sem seguir centerline_is_route=false através de quadras. A documentação registra dependências, sem executar novos itens.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetVehicle.cpp
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Public\PlanetCore\VehicleForces.h
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetPlayerController.cpp
+D:\Projetos\GTA_MUNDI\PLANO_EMBELEZAMENTO.txt
+D:\Projetos\GTA_MUNDI\KNOWN_LIMITATIONS.md

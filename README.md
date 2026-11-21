@@ -65,3 +65,5 @@ Para refinar os dados após `prepare_world.py`, execute `Tools/refine_spawn.py`,
 Para preparar a camada municipal de Contagem, execute `python Tools/fetch_contagem_buildings.py` e depois `python Tools/prepare_contagem_buildings.py` com as dependências geográficas. O primeiro comando verifica os identificadores e guarda o recorte da região em cache. O segundo prepara malhas separadas com contornos e alturas do serviço público, preservando as edificações OSM sobrepostas. A integração exige `--install` e deve ocorrer com o jogo e o servidor fechados. Mantenha `CREDITS.md` na distribuição para atribuição da fonte.
 
 O modo online e o servidor neste PC são documentados em `NETWORK.md`. Para reconstruir o launcher e o serviço de contas independentes do Python do jogador, use `Tools/Network/build_launchers.ps1`. Leia `TEST_RESULTS.md` para distinguir verificações concluídas de testes pendentes.
+
+A documentação de reprodução das camadas está em `método de expansão/00 - LEIA PRIMEIRO.txt`. O arquivo `24 - Ordem de reaplicação para expandir.txt` descreve a sequência e as adaptações necessárias: o expansor atual ainda não reaplica sozinho todas as melhorias do mapa.

@@ -1,0 +1,24 @@
+﻿ENGINE RECURSOS E DISTRIBUIÇÃO WINDOWS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+AMBIENTE
+Unreal Engine 5.5.4 pelo Epic em D:/UE_5.5; projeto C++ GTA_MUNDI; MSVC14.38 e SDK Windows 10.0.22621. Dependências geográficas isoladas em Dependencies/python. Scripts direcionam TEMP/caches de trabalho ao D: e limitam concorrência de compilação. Windows ainda usa C: para arquivos próprios/memória virtual.
+
+RECURSOS E PREPARAÇÃO
+Manny/animações e texturas representativas do pavimento são Epic oficiais; Rocketbox tem licença MIT própria. create_map prepara Bootstrap/material-base; create_road_materials categorias viárias; setup_unreal compila/prepara; package executa BuildCookRun e gera Build/Windows.
+
+ATUALIZAÇÃO
+Geografia compilada é dado externo ao conteúdo cozido. verify_distribution.py confere tiles/hashes/regras/início/rotas e instala faltantes/desatualizados com --install-missing. Alteração só de dados (correção atual) não exigiu novo cook. Código nativo/assets/materiais requerem build/cook apropriados. INICIAR_JOGO.cmd abre o pacote disponível.
+
+PARA EXPANDIR
+Prever espaço para brutos/saída preparada/backup/instalação/pacote, sempre mais de 50 GiB livres em D:. Não apagar outros projetos. Atualizar servidor/clientes depois de validar. Gerar em Data/generated não atualiza cópias distribuídas automaticamente. Manter licenças/atribuições junto ao pacote.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\setup_unreal.ps1
+D:\Projetos\GTA_MUNDI\Tools\package.ps1
+D:\Projetos\GTA_MUNDI\Tools\verify_distribution.py
+D:\Projetos\GTA_MUNDI\Tools\disk_guard.py
+D:\Projetos\GTA_MUNDI\Tools\Environment\project_environment.ps1
+D:\Projetos\GTA_MUNDI\INICIAR_JOGO.cmd
+D:\Projetos\GTA_MUNDI\CREDITS.md

@@ -1,0 +1,88 @@
+﻿RETRATO DOS ARQUIVOS E EVIDÊNCIAS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+Estado do jogo consultado: commit edfef99f51e7cf67e4fd5f656a6743734aed2928
+Data:21/11/2026.
+
+Hashes abaixo identificam entradas e código consultados nesta documentação. Brutos completos/tiles continuam nas pastas originais, sem duplicação aqui. Hashes dos504 arquivos-base estão no relatório de preservação. Nenhum banco de usuários, senha ou chave privada foi incluído. Alterações futuras nesses arquivos mudarão seus hashes; o retrato permanece histórico.
+
+D:\Projetos\GTA_MUNDI\AGENTS.md
+SHA256: 69b1a935c02533c889df28481253c48c279230571ed57ff25d16aa41c70c506d
+
+D:\Projetos\GTA_MUNDI\ARCHITECTURE.md
+SHA256: ca49b4d9afe0a4f50db1ccd11bad508ee0c18783162d323eacfed824732c394c
+
+D:\Projetos\GTA_MUNDI\README.md
+SHA256: 0f3fd16566981879701bcad7864c5cb07d3963278d9f6ee7926043eeed9b3670
+
+D:\Projetos\GTA_MUNDI\PROGRESS.md
+SHA256: da9ea36dee5f05408268f6fcc9e56827a402a0f3f0d0faf1ab4dfea3b042adf6
+
+D:\Projetos\GTA_MUNDI\TEST_RESULTS.md
+SHA256: 447d3f9713b40e71136db3b6feb9a44df713d16e2dbfa04dc70d6182ffe97035
+
+D:\Projetos\GTA_MUNDI\KNOWN_LIMITATIONS.md
+SHA256: 7ea5c68c43b2dbd34839a7110480d32ee96d7aab28591bfeef56111c5d6c6dc7
+
+D:\Projetos\GTA_MUNDI\PLANO_EMBELEZAMENTO.txt
+SHA256: e4c22bc34025e077e4d9737ba4e7bc9ddb7e43ddf60a1202f2f20eaf0968abd7
+
+D:\Projetos\GTA_MUNDI\Config\start_location.json
+SHA256: cc5a5a449c16e48fd1333013bca96a8429d896a26f19b5416b63b6b96d1335c4
+
+D:\Projetos\GTA_MUNDI\Data\generated\world.json
+SHA256: 02d339fff3c61af251af8056688822a95d998ca12869ae3cf2ef0a64e9f898d2
+
+D:\Projetos\GTA_MUNDI\Data\generated\roads.json
+SHA256: 4faa63962f9d30c0923ec9900ace7b453e8059fca6c47a307b5bdaeffb6c31ed
+
+D:\Projetos\GTA_MUNDI\Data\references\roads_sources.json
+SHA256: 1043f8ca7b12eddb778a24577adea2e90845ab0ee687d0e9c9432d2133e71b2d
+
+D:\Projetos\GTA_MUNDI\Data\references\road_source_inventory.json
+SHA256: fa09f2e7f412627247d83e32a507377f09d4cdff38f1924c4171ba222171115f
+
+D:\Projetos\GTA_MUNDI\Data\references\road_photo_review_audit.json
+SHA256: 189fdb645cba7746b11f8f491bef6988b857024797975784323aa8b64c5af112
+
+D:\Projetos\GTA_MUNDI\Artifacts\road_runtime_validation.json
+SHA256: 608fd56b2749d4cdc9b84282f0b51dda16efeb49a5c0005db6b0f7bac6a9c4b3
+
+D:\Projetos\GTA_MUNDI\Artifacts\road_baseline_preservation.json
+SHA256: 3414c359840fe95ba93b69bca19ff6305e6d96792845b36511ee2d127eace184
+
+D:\Projetos\GTA_MUNDI\Artifacts\road_curb_alignment.json
+SHA256: a591588224ced76fa5d37d116027d5feba218561621ca0c6b70e10d27bf10aa3
+
+D:\Projetos\GTA_MUNDI\Artifacts\road_curb_alignment_validation.json
+SHA256: 15a85422608638269014b1c910dc7753a5a53466ec77ffade910f05d3f2c1dda
+
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+SHA256: 6fb38aeeed4810373e6d17caa2c9ecc48d192c425322b46b191354246a7d0cbf
+
+D:\Projetos\GTA_MUNDI\Tools\prepare_municipal_buildings.py
+SHA256: 90864c5b7f84719a7f69627bd7a3f484f0980b1e9e1667b7dfa29af7ad357c07
+
+D:\Projetos\GTA_MUNDI\Tools\prepare_contagem_buildings.py
+SHA256: 234076f813664d0a167ea3dbcff4496015ca1d36a2e6bcd24ea744e2bee189c5
+
+D:\Projetos\GTA_MUNDI\Tools\prepare_roads.py
+SHA256: c61186f082350628f280ce04296e68b487f11d2f9792c81f3387eb0f90c1b126
+
+D:\Projetos\GTA_MUNDI\Tools\road_photo_model.py
+SHA256: bde181a89071d6e9c18cacc9e48f2b48a405ed379f111e66e0ac2db7016968ad
+
+D:\Projetos\GTA_MUNDI\Tools\curb_alignment.py
+SHA256: 4a13973e5efb98c30ebb23612a371f305fd3d3b1ffdf62b235f5753d54edea26
+
+D:\Projetos\GTA_MUNDI\Tools\align_road_curbs.py
+SHA256: 8a6265d71d9af64d503b9c4316c05f532d5866e4abbaf61f9e7bd0a24838084e
+
+D:\Projetos\GTA_MUNDI\Tools\expand_world.ps1
+SHA256: 969278931a4e585274ace66f5291a740e68a81dbd99d79ebb7ce1546bc86fda3
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Artifacts\road_baseline_preservation.json
+D:\Projetos\GTA_MUNDI\Artifacts\road_runtime_validation.json
+D:\Projetos\GTA_MUNDI\TEST_RESULTS.md

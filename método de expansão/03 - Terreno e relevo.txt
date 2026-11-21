@@ -1,0 +1,20 @@
+﻿TERRENO E RELEVO
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTE
+Copernicus DEM GLO-30 público, release 2021, bucket copernicus-dem-30m. É modelo de SUPERFÍCIE de cerca de 30 m, incluindo efeitos de construções/vegetação; não é levantamento detalhado do solo ou perfil de rua.
+
+CRUZAMENTO E GERAÇÃO
+GeoTIFFs são reunidos em mosaico e amostrados por interpolação bilinear. Alturas ortométricas EGM2008 viram elipsoidais somando a ondulação do geóide NGA/PROJ (us_nga_egm 08_25.tif). Cada tile tem grade 33 x 33, cerca de 17 m de espaçamento local; isso não aumenta a precisão original do DEM.
+Vias OSM amostradas ajudam a ajustar suavemente o terreno perto das ruas. Triangulação e conversão ECEF/ENU produzem o piso. Na Unreal o terreno participa da colisão. O pavimento atual é recortado sobre essa malha, sem uma altura independente do piso.
+
+PARA EXPANDIR
+Obter DEMs de toda a nova área com margem para interpolação e cobertura do geóide. download_dem.py enumera quatro arquivos regionais S20/S21 e W044/W045: precisa ser generalizado ao sair dessa cobertura. Preservar bordas/alturas antigas e testar emendas, declives e apoio físico. Recompilar a base também recria edificações/seções e início; não é atualizar apenas o chão.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\download_dem.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+D:\Projetos\GTA_MUNDI\Data\dem_provenance.json
+D:\Projetos\GTA_MUNDI\Tools\prepare_roads.py
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\GeoWorldActor.cpp

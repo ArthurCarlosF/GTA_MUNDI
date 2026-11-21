@@ -1,0 +1,21 @@
+﻿MARCOS E SHOPPINGS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+O QUE FOI FEITO
+ViaShopping: contornos OSM way:1319997162 e relation:5706955:0/:1 receberam faixas horizontais de cores e faixa inferior escura representando vidro. Referência: Viashopping 1.jpg, Andrevruas, Wikimedia Commons,14/08/2026, CC BY-SA4.0:
+https://commons.wikimedia.org/wiki/File:Viashopping 1.jpg
+A foto orientou aparência, sem medidas absolutas/todas as fachadas; não foi textura. Nem todos os objetos observados foram modelados.
+Quatro chaminés Itaú: posições/alturas das feições OSM node:5008618546 a 5008618549. Página de patrimônio corroborou quantidade/faixa de altura. Volumes circulares afunilados e cores de tijolo; diâmetros/acabamento estimados.
+https://portal.contagem.mg.gov.br/portal/turismo/0/9/66979/chamines-da-itau
+Endereços oficiais de Itaú Power/ViaShopping foram consultados. Isso não é modelagem completa do Itaú Power. Réplicas completas permanecem pendentes, sem interiores ou todas as fachadas detalhadas.
+
+PARA EXPANDIR
+Marcos são complementos por ID, separados de regras genéricas. enrich_landmarks.py contém IDs/tiles fixos daqui, não é gerador universal de shopping. Novos marcos precisam de fotos autorizadas, datas, medidas conhecidas e estimativas registradas. Reaplicar somente aos objetos pertinentes, de forma idempotente.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\enrich_landmarks.py
+D:\Projetos\GTA_MUNDI\Tools\fetch_landmarks.py
+D:\Projetos\GTA_MUNDI\Data\references\survey.json
+D:\Projetos\GTA_MUNDI\CREDITS.md
+D:\Projetos\GTA_MUNDI\PLANO_EMBELEZAMENTO.txt

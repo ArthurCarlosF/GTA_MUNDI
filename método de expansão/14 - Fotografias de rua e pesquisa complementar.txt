@@ -1,0 +1,24 @@
+﻿FOTOGRAFIAS DE RUA E PESQUISA COMPLEMENTAR
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+PESQUISA REALIZADA
+KartaView: buscas em grade, depois descoberta/paginação completa das 22 sequências encontradas;7.713 metadados locais. Todas as 1.259 referências adicionais selecionadas por cobertura foram revisadas visualmente; dois descartes. Total útil 1.467, incluindo seleção anterior. Não houve revisão visual individual dos 7.713 quadros nem de todas as ruas. Fotos 2019–2021 não comprovam estado atual.
+
+COMO ENTROU NO MAPA
+Cada observação guarda foto/URL/data/GPS/ID da via/interpretação. Associação: mesma via OSM, até 35 m do meio do trecho à câmera e até 25 m da linha à câmera. OSM explícito e levantamento mais novo preservados. Fotos orientam interpretação, sem empacotamento como textura. Auditorias guardam seleção, revisão e paginação; atribuição Grab/KartaView CC BY-SA4.0.
+
+FONTES SEM NOVOS DADOS ÚTEIS
+Panoramax sem cobertura retornada no recorte; DNIT sem observações locais adicionais pertinentes; IBGE BC250 grosseiro para faixas/meios-fios. PBH auxiliar tinha campos de planejamento/velocidade observada inadequados. Transcon tinha descrições sem localização precisa; DER teve limites de acesso/escala registrados. Google Street View/Mapillary sem acesso utilizável/configurado na pesquisa. A tentativa inicial Street View não inspecionou imagens; não houve cópia de malhas/texturas Google.
+
+PARA EXPANDIR
+Refazer pesquisa/paginação na área nova. Ausência aqui não significa ausência lá. A revisão visual interpretativa não é totalmente automática. Falha temporária/acesso negado não prova inexistência de dados. Credenciais/serviços pagos exigem decisão própria.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\audit_open_street_photos.py
+D:\Projetos\GTA_MUNDI\Tools\fetch_road_photo_sequences.py
+D:\Projetos\GTA_MUNDI\Tools\select_road_sequence_references.py
+D:\Projetos\GTA_MUNDI\Tools\finalize_road_photo_reviews.py
+D:\Projetos\GTA_MUNDI\Data\references\road_photo_review_audit.json
+D:\Projetos\GTA_MUNDI\Data\references\road_sequence_audit.json
+D:\Projetos\GTA_MUNDI\Data\references\road_source_inventory.json

@@ -1,0 +1,23 @@
+﻿PAVIMENTOS E MATERIAIS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTES E PRIORIDADES
+OSM surface; PBH Trecho com Pavimentação ativo 20261001 (IND_PAV, TP_PAV, LADO_PAV, DATA); GeoContagem Pavimentação (CLASSE, ID, nome); fotos locais revisadas. No PBH, o uso atual exige os dois lados na associação. Contagem frequentemente informa apenas pavimentado, sem comprovar asfalto.
+
+CRUZAMENTO
+Associação usa proximidade, paralelismo e nome quando disponível, não apenas feição mais próxima. Dados explícitos/levantamentos mais novos são respeitados; divergências ficam registradas. Asfalto, concreto, pedras/bloquetes, terra, cascalho e outras classes recebem materiais próprios. unknown permanece neutro; paved genérico. Não classificar todo cinza como asfalto.
+
+GERAÇÃO
+Camada independente em Data/generated/road_tiles, roads.json e road_rules.json. Polígonos unidos por classe, recortados por tile e pelos triângulos do piso existente, elevados cerca de 2,5 cm. A camada visual não acrescenta colisão duplicada; suporte continua no terreno. Materiais criados no Editor com texturas representativas Epic Starter Content, sem foto individual de cada rua.
+
+ESTADO E EXPANSÃO
+504 tiles;9.442.902 vértices/3.147.634 triângulos após correção. Restam 858,73 km sem classificação (39,8% das linhas, incluindo caminhos). Fluxo: preparar -> auditar/reparar -> instalar -> conferir distribuição -> testar. --resume só pode reutilizar saídas com entradas inalteradas; invalidar tiles afetados. Novos materiais exigem cook do pacote.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\prepare_roads.py
+D:\Projetos\GTA_MUNDI\Tools\road_model.py
+D:\Projetos\GTA_MUNDI\Tools\road_photo_model.py
+D:\Projetos\GTA_MUNDI\Tools\create_road_materials.py
+D:\Projetos\GTA_MUNDI\Tools\validate_roads.py
+D:\Projetos\GTA_MUNDI\Artifacts\road_fidelity_report.json

@@ -1,0 +1,22 @@
+﻿PEDESTRES NPCS E ROTAS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTE E MODELO
+Manny/animações oficiais dos templates Epic UE5.5.4, sem cópia de moradores. Rotas amostradas de vias OSM próximas ao início; altura e apoio usam infraestrutura geográfica/piso.
+
+GERAÇÃO
+prepare_npc_routes.py considera footway/pedestrian/path/living_street e certas vias residenciais/service/terciárias; exclui access privado/negado e foot=no. Seleciona até 12 rotas a até 500 m do início. Em rua sem caminho pedonal, deslocamento lateral de calçada é estimado da largura, não medido. npc_routes.json guarda via/nome/pontos/sidewalk_estimated.
+
+COMPORTAMENTO
+PlanetPedestrian segue pontos, retorna ao fim, pausa e faz desvio local simples de obstáculos/carros próximos. Servidor simula e replica estado aos clientes. Não é multidão completa, travessia semaforizada ou comportamento dos moradores reais.
+
+PARA EXPANDIR
+A ferramenta atual concentra rotas no início: ampliar mapa NÃO povoa tudo automaticamente. Será necessário gerar conjuntos por região/carregamento conforme jogadores, preservando IDs/cobertura. Reavaliar rotas após novas bordas/prédios: amostragem antiga não garante calçada caminhável. Distinguir pedestres de tráfego de carros NPC, ainda não implementado.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\prepare_npc_routes.py
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetPedestrian.cpp
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetWorldState.cpp
+D:\Projetos\GTA_MUNDI\Data\generated\npc_routes.json
+D:\Projetos\GTA_MUNDI\Tools\Environment\install_template_assets.ps1

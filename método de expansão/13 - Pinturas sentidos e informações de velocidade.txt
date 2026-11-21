@@ -1,0 +1,23 @@
+﻿PINTURAS SENTIDOS E INFORMAÇÕES DE VELOCIDADE
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+PINTURA
+Número de faixas sozinho não gera pintura presumida. Observações KartaView datadas sustentam marcas brancas/amarelas apenas nos pequenos trechos associados. Dimensões, posição e fase dos traços são representativas; não se mediu cada linha no chão. Estilos mistos não viram um padrão todo tracejado. Pintura é recortada à pista; pontes não recebem esse modelo automaticamente.
+
+SENTIDOS E PAINEL
+Nome da via próxima, sentido com estimativas identificadas, faixas e maxspeed quando disponíveis. Regras OSM/corroboracão municipal seguem TXT09. Exibir regra não significa que carros NPC já a obedeçam.
+
+VELOCIDADES PONTUAIS
+57 pontos PBH e 52 referências históricas de placas em fotos. GPS da câmera não é posição medida da placa. Painéis temporários/por categoria foram separados (14 referências), sem atribuir um único limite geral. Observações próximas aparecem como informação local, sem alterar o limite de toda uma rua.
+
+PARA EXPANDIR
+Buscar inventários de sinalização/fotos autorizadas, guardar data/posição/escopo e separar limite legal de velocidade observada. Não prolongar foto por toda a via. Semáforos operacionais, modelos completos de placas e circulação pertencem a tarefas futuras. Faltam dados em muitas vias; manter lacunas explícitas.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\road_photo_model.py
+D:\Projetos\GTA_MUNDI\Tools\review_road_sign_candidates.py
+D:\Projetos\GTA_MUNDI\Tools\finalize_road_directions.py
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetHUD.cpp
+D:\Projetos\GTA_MUNDI\Data\references\road_photo_observations.json
+D:\Projetos\GTA_MUNDI\RELATORIO_RUAS.txt

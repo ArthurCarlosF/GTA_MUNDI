@@ -1,0 +1,20 @@
+﻿MEIOS-FIOS CALÇADAS E CANTEIROS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTES
+PBH Meio Fio Quadra 20261103, canteiros/faixas de rodovia 20261001; GeoContagem Malha Viária FeatureServer/11 e Canteiro Central FeatureServer/3; calçadas explicitamente mapeadas no OSM. Linhas declaradas sem meio-fio não são desenhadas como meios-fios.
+
+CRUZAMENTO E DESENHO
+Seções transversais procuram bordas paralelas/opostas para derivar largura e deslocamento central. Guardar fontes/IDs e condição estimada por trecho. Bordas sem meio-fio podem restringir largura sem criar meio-fio fictício. O conjunto tem 5.484 geometrias de meios-fios e 652 canteiros; perfis derivados não são levantamento completo da seção viária.
+Os riscos brancos observados são bandas planas representativas de meios-fios, largura 0,15 m, seguindo geometria municipal. Não são todos pintura. Calçadas seguem linhas OSM; largura/material padrão são estimados. Canteiros municipais são recortados da pista.
+
+PARA EXPANDIR
+Buscar bordas existentes e dicionários. Contorno cadastral de quadra pode incluir calçada: não tratá-lo automaticamente como bordo da pista sem verificar. Validar pistas separadas, ruas estreitas/cruzamentos. Altura física detalhada da calçada, rampas, acessibilidade e seção vertical completa permanecem pendentes. O TXT seguinte registra correção do desacordo com o OSM.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\road_extensions.py
+D:\Projetos\GTA_MUNDI\Tools\refine_road_edges.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_roads.py
+D:\Projetos\GTA_MUNDI\Data\references\roads_sources.json
+D:\Projetos\GTA_MUNDI\Artifacts\road_fidelity_report.json

@@ -143,3 +143,8 @@ Preservação verificada: 3.139 registros service, incluindo 377 parking_aisle; 
 25 testes Python passaram; RoadSmoke Windows passou com 12 pontos/categorias. PlayableSmoke, MinimapSmoke, WorldSmoke Editor e NetworkSmoke Windows (servidor + dois clientes no próprio PC) passaram. Câmera normal e capturas atuais inspecionadas; distribuição atualizada e reconferida sem diferenças. Detalhes e limitações em TEST_RESULTS.md, RELATORIO_RUAS.txt e Artifacts/road_runtime_validation.json. Oito caixas preservadas, somente personagem e ruas marcados.
 
 D: com 102.32 GiB livres após a validação; reserva de 50 GiB mantida.
+
+
+## Documentação para expansão futura — 21/11/2026
+
+Criados 27 TXT em método de expansão, por solicitação do usuário para reaplicar as camadas nas áreas novas depois de concluir a região atual. Índice 00; métodos geográficos/visuais e sistemas 01–22; validação 23; roteiro de reaplicação 24; catálogo de fontes 25; retrato de arquivos/hashes 26. Registrados dados reais versus aproximações, fontes/campos/cruzamentos, preparação/instalação e limitações. O roteiro destaca que expand_world.ps1 ainda não reaplica automaticamente complementos municipais, toda a camada viária/fotos/correção e distribuição; constantes regionais, início antigo e preservação de regras exigem adaptação. Nenhuma expansão ou alteração de gameplay foi executada. Checklist preservado com duas caixas marcadas e seis pendentes. Conferidos UTF-8, índice, numeração e referências locais.

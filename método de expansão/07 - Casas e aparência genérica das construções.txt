@@ -1,0 +1,21 @@
+﻿CASAS E APARÊNCIA GENÉRICA DAS CONSTRUÇÕES
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+COMO AS CASAS EXISTEM HOJE
+Não há um gerador separado que escolha casas aleatórias por rua. Volumes pequenos vêm principalmente de contornos OSM/PBH/GeoContagem. Cadastro de edificação não certifica que todo volume pequeno seja residência.
+
+DIMENSÕES E APARÊNCIA
+A planta vem do cadastro quando disponível. Altura é explícita, derivada de elevações ou estimada conforme a fonte. No gerador municipal, área menor que 250 m² recebe paleta de telhado diferente das maiores; variação por ID é estável. Isso é estilo visual, não classificação de uso/prova de telha real. Telhados são planos, paredes simplificadas. OSM tem seus próprios padrões de cor/altura.
+
+PENDÊNCIAS
+Modelo genérico detalhado de casa/prédio, fachadas por imóvel, aberturas, muros, interiores e réplica da casa do usuário permanecem futuros. O início informado não foi tratado como identificação da casa. Milhares de volumes não significam que esses itens do plano estejam concluídos.
+
+PARA EXPANDIR
+Reaplicar fontes geométricas e prioridades primeiro. Modelos detalhados futuros deverão constituir camada de aparência sobre contornos/alturas sem deslocar imóveis. Registrar entradas, critérios, exceções e testes das novas regras para também reaplicá-las nas áreas futuras.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_municipal_buildings.py
+D:\Projetos\GTA_MUNDI\PLANO_EMBELEZAMENTO.txt
+D:\Projetos\GTA_MUNDI\KNOWN_LIMITATIONS.md

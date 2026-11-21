@@ -1,0 +1,25 @@
+﻿PROTAGONISTA HUMANO CÂMERA E MOVIMENTO
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+RECURSO
+Microsoft Rocketbox, Male_Adult_07_facial, licença MIT. Repositório/revisão fixados; download de arquivos por blob com hashes:
+https://github.com/microsoft/Microsoft-Rocketbox
+Não se usou personagem/rosto/textura de GTA.
+
+PREPARAÇÃO
+fetch_protagonist.py obtém malha FBX, texturas de corpo/cabeça/cabelo e Idle/Walk/Run. import_protagonist.py roda no Editor, cria materiais de cor/normal/opacidade, importa esqueleto/formas faciais e prepara animação por velocidade. Root motion desativado; movimento fica com lógica do personagem. As formas faciais do recurso não equivalem a sistema facial completo implementado. Corpo de cerca de 1,82 m; assets em /Game/Protagonist.
+
+JOGO E LIMITES
+PlanetProtagonist/PlanetCharacter controlam aparência e locomoção em terceira pessoa, câmera, andar/correr/saltar. Física/gravidade usam Unreal e referencial planetário. A mudança de aparência não implementou toda a animação/física de um jogo comercial. Sem personalização completa de rosto/roupas ou atuação cinematográfica.
+
+PARA EXPANDIR
+Recurso global, normalmente reutilizado sem recriação por bairro. Testar sobre novos terrenos, origens e sessões online. Manter licença MIT na distribuição.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\fetch_protagonist.py
+D:\Projetos\GTA_MUNDI\Tools\import_protagonist.py
+D:\Projetos\GTA_MUNDI\Data\references\protagonist_sources.json
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetProtagonist.cpp
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetCharacter.cpp
+D:\Projetos\GTA_MUNDI\CREDITS.md

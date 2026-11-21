@@ -1,0 +1,22 @@
+﻿BASE GEOGRÁFICA E COORDENADAS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+O QUE FOI FEITO
+O mapa usa latitude/longitude WGS84, coordenadas cartesianas planetárias ECEF e referenciais locais ENU. Os valores globais são double e metros; a Unreal recebe centímetros. A ponte usa leste/sul/cima para respeitar a orientação da Engine. Não se posicionaram construções aleatoriamente numa cidade fictícia plana.
+
+COMO AS CAMADAS SE ENCAIXAM
+Cada tile tem uma âncora geodética e malhas locais. A grade usa tiles de 0,005 grau; IDs derivam do piso da latitude/longitude dividido pelo passo. O manifesto relaciona ID, âncora, arquivo e centro relativo. No modo sozinho a origem pode ser reposicionada; as conversões incluem o deslocamento de origem da Unreal. No multiplayer há um referencial regional compartilhado.
+
+ESTADO ATUAL
+Retângulo: oeste -44.095, sul -20.045, leste -43.99, norte -19.93; 504 tiles. Início solicitado: latitude -19.97414126328992, longitude -44.0440260662731. Altura elipsoidal registrada: 975.8521013163042 m, obtida da superfície compilada, não de levantamento da casa do usuário.
+
+PARA EXPANDIR
+Manter convenções, unidades, IDs e âncoras. Usar uma bbox ampliada como entrada comum a TODAS as fontes. Não confundir bbox longitude/latitude com latitude/longitude do início. Troca de zona UTM, polos e antimeridiano exigem adaptação; a base regional não comprova expansão planetária ilimitada.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\ARCHITECTURE.md
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Public\PlanetCore\Geodesy.h
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+D:\Projetos\GTA_MUNDI\Config\start_location.json
+D:\Projetos\GTA_MUNDI\Data\generated\world.json

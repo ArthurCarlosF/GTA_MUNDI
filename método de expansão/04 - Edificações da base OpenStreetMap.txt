@@ -1,0 +1,20 @@
+﻿EDIFICAÇÕES DA BASE OPENSTREETMAP
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+INFORMAÇÃO REAL
+Polígonos building e relações multipolygon fornecem posição, contorno e, quando presentes, nome, height e building:levels. Anéis internos são usados quando suportados. A construção pertence ao tile do ponto representativo para evitar duplicação. O manifesto base registra 3.442 edificações OSM; não é o total com os complementos municipais.
+
+MODELO
+O contorno é triangulado para telhado plano e extrudado em paredes. Altura explícita válida tem prioridade (limitada entre 2 e 300 m). Sem height: building:levels vezes 3 m, como estimativa. Sem ambos: padrão de 12 m para industrial/warehouse/retail e 7 m para os demais. As cores variam deterministicamente pelo ID, sem medição em fotos de cada imóvel. A base se apoia no terreno e paredes descem um pouco para evitar frestas.
+
+LIMITES
+Janelas, portões, varandas, fachadas fotográficas, telhados inclinados e interiores não foram reconstruídos individualmente. Não houve extração de prédios 3D do Google.
+
+PARA EXPANDIR
+Repetir leitura de contornos/relações completas; conferir inválidos, pátios e duplicações. Preservar IDs e vínculo com persistência. Aplicar complementos municipais DEPOIS da base. Não substituir contornos reais bons por caixas aleatórias.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+D:\Projetos\GTA_MUNDI\Data\osm_provenance.json
+D:\Projetos\GTA_MUNDI\Data\generated\world.json

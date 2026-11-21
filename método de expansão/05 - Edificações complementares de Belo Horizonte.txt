@@ -1,0 +1,23 @@
+﻿EDIFICAÇÕES COMPLEMENTARES DE BELO HORIZONTE
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTE E CAMPOS
+PBH/Prodabel, Edificação 20230502_edificacao. CSV WKT em SIRGAS2000/UTM23S, EPSG:31983. Recurso:
+https://ckan.pbh.gov.br/dataset/edificacao_1/resource/fb 07f 4e 1-6b 08-49e 4-bd 26-ff 83c 4d 7be 67
+Hash publicado verificado. Campos: GEOMETRIA, ID_EDIF, AREA, MEDIA_MDE e MEDIA_MDT.
+
+CRUZAMENTO
+Altura relativa = MEDIA_MDE menos MEDIA_MDT. Geometria reprojetada para WGS84 e filtrada pela região. Rejeitar alturas fora de 1,5–160 m e áreas abaixo de 6 m². Sobreposição de pelo menos 25% da menor área com edificação OSM descarta o complemento, preservando OSM.
+
+GERAÇÃO E RESULTADO
+Paredes/telhado plano sobre terreno compilado, cores representativas, sem fachada medida. Das 740.764 linhas lidas, 113.373 volumes foram acrescentados, conforme municipal_fidelity de world.json. A preparação gera camada de revisão em Data/raw/municipal/overlay; --install integra seções pbh_buildings.
+
+PARA EXPANDIR
+Conferir recurso vigente/dicionário/licença/CRS/cobertura. Preparar antes de instalar e repetir deduplicação. Uma média de elevação não prova uso residencial nem perfil do telhado. Fora de BH é necessária fonte municipal equivalente. Reaplicar esta camada se a base for reconstruída; prepare_world não a recupera sozinho.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\prepare_municipal_buildings.py
+D:\Projetos\GTA_MUNDI\Data\references\survey.json
+D:\Projetos\GTA_MUNDI\Data\generated\world.json
+D:\Projetos\GTA_MUNDI\CREDITS.md

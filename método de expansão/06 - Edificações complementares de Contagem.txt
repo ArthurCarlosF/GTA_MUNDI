@@ -1,0 +1,24 @@
+﻿EDIFICAÇÕES COMPLEMENTARES DE CONTAGEM
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTE
+GeoContagem, Edificação, FeatureServer/6:
+https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Parcelamento_Territorial_Publico/FeatureServer/6
+Catálogo municipal CC BY4.0. O coletor consulta em EPSG:4326, verifica IDs e guarda páginas com hashes. ALTURA é altura relativa; OBJECTID identifica a feição.
+
+CRUZAMENTO
+Validar geometria; altura numérica de 1,5–160 m, área geodésica mínima 6 m² e ponto representativo dentro do mapa. Descartar sobreposição com OSM de pelo menos 25% da menor área. Comparar depois com coberturas PBH preparadas e excluir sobreposições equivalentes. A ordem OSM -> PBH -> Contagem reproduz a prioridade atual.
+
+GERAÇÃO E RESULTADO
+A rotina municipal extruda paredes e telhado plano apoiados no terreno. Fachadas, cores e perfis de telhado estimados. Foram lidas 126.357 feições; o manifesto instalado registra 114.066 volumes adicionados. A pesquisa menciona 114.070 na preparação anterior ao descarte de quatro sobreposições PBH: não somar os números.
+
+PARA EXPANDIR
+Reconsultar páginas/IDs do recorte, validar ALTURA e cobertura. Preparar separado, checar hashes/duplicações e depois instalar. Não presumir data individual de levantamento ausente na fonte. Fora do serviço, buscar equivalente ou registrar estimativas.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\fetch_contagem_buildings.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_contagem_buildings.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_municipal_buildings.py
+D:\Projetos\GTA_MUNDI\Data\generated\world.json
+D:\Projetos\GTA_MUNDI\Data\references\survey.json

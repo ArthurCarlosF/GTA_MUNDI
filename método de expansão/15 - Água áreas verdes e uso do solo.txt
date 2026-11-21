@@ -1,0 +1,18 @@
+﻿ÁGUA ÁREAS VERDES E USO DO SOLO
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTE E GERAÇÃO
+OSM waterways, natural=water e classes landuse/leisure. O parser processa relações multipolygon suportadas e linhas/polígonos que intersectam tiles.
+Cursos d'água lineares recebem buffer representativo de aproximadamente 2 m por lado. Água poligonal segue contorno mapeado. forest, grass, meadow, park/garden e classes previstas recebem superfície verde sobre o terreno. Triângulos são recortados ao tile, com cor genérica. Não é vegetação individual, hidrologia ou leito medido.
+
+CRUZAMENTO E LIMITES
+Contorno OSM + altura do DEM/terreno. Não foram geradas árvores realistas automaticamente de fotos nem inventariados postes/mobiliário/espécies. A imagem aérea do minimapa não é textura dessas áreas 3D.
+
+PARA EXPANDIR
+Repetir extração e recorte com relações completas/bordas contínuas. Complementar com fonte local adequada quando disponível, distinguindo geometria real e aparência. Vegetação futura precisa registrar densidade, regras e exclusões de prédios/ruas para não bloquear circulação.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+D:\Projetos\GTA_MUNDI\Data\osm_provenance.json
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\GeoWorldActor.cpp

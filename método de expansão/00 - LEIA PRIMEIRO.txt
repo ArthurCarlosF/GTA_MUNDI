@@ -1,0 +1,50 @@
+﻿MÉTODO DE EXPANSÃO — LEIA PRIMEIRO
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FINALIDADE
+Documentar como cada camada atual foi criada para reaplicá-la nas novas áreas, depois de terminar a região atual. Nenhuma área foi ampliada nesta tarefa. Os métodos distinguem dado real, aproximação, transformação feita pelo algoritmo e desenvolvimento ainda pendente.
+
+POR ONDE COMEÇAR
+Ler primeiro o arquivo 24, sobre ordem de reaplicação. Depois consultar os métodos de cada camada. O expansor atual não reconstitui sozinho todas as melhorias; a documentação mostra adaptações necessárias para preservar prédios municipais, correções de ruas e o ponto inicial.
+
+ORGANIZAÇÃO
+01–03: geografia, coleta, terreno.
+04–08: edifícios, casas e marcos.
+09–14: vias, pavimentos, bordas, alinhamento, pintura e fotos.
+15–16: água, áreas verdes e minimapa.
+17–22: personagem, NPCs, carro, carregamento, rede e distribuição.
+23–26: validação, roteiro de expansão, catálogo de fontes e retrato verificável.
+
+ARQUIVOS
+01 - Base geográfica e coordenadas.txt
+02 - Coleta e rastreabilidade dos dados.txt
+03 - Terreno e relevo.txt
+04 - Edificações da base OpenStreetMap.txt
+05 - Edificações complementares de Belo Horizonte.txt
+06 - Edificações complementares de Contagem.txt
+07 - Casas e aparência genérica das construções.txt
+08 - Marcos e shoppings.txt
+09 - Malha viária e atributos das ruas.txt
+10 - Pavimentos e materiais.txt
+11 - Meios-fios calçadas e canteiros.txt
+12 - Correção do alinhamento do pavimento.txt
+13 - Pinturas sentidos e informações de velocidade.txt
+14 - Fotografias de rua e pesquisa complementar.txt
+15 - Água áreas verdes e uso do solo.txt
+16 - Minimapa com fotografias aéreas.txt
+17 - Protagonista humano câmera e movimento.txt
+18 - Pedestres NPCs e rotas.txt
+19 - Carro dirigível e circulação futura.txt
+20 - Carregamento colisões e persistência.txt
+21 - Contas servidor e jogo em rede.txt
+22 - Engine recursos e distribuição Windows.txt
+23 - Validação e critérios de conclusão.txt
+24 - Ordem de reaplicação para expandir.txt
+25 - Catálogo de fontes e endereços.txt
+26 - Retrato dos arquivos e evidências.txt
+
+USO E CONTINUIDADE
+Os caminhos completos no final dos TXT levam ao código e aos registros originais. O catálogo 25 lista as URLs guardadas nos manifestos. Não houve nova busca externa para escrever esta documentação; ela registra o que já foi pesquisado e aplicado.
+Em futuras melhorias, atualizar o método com fontes/datas/campos, regras de cruzamento e prioridade, entradas/saídas, dependências, exceções e testes. Registrar a versão do mundo. Etapas de interpretação visual não são totalmente automáticas. OSM e catálogos podem ter coberturas diferentes em outra região.
+PROGRESS.md e TEST_RESULTS.md conservam a história detalhada, inclusive falhas/correções; números antigos não substituem a última rodada. O checklist não foi ampliado ou marcado por documentar. Réplica exata, jogo completo e internet externa não foram declarados concluídos.

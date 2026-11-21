@@ -1,0 +1,20 @@
+﻿COLETA E RASTREABILIDADE DOS DADOS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTES E COLETA
+Base inicial: API pública OSM https://api.openstreetmap.org/api/0.6/map. O recorte foi dividido em consultas menores, guardadas em cache. Objetos foram reunidos por tipo/ID, usando a maior versão entre os extratos. O consolidado é Data/raw/industrial_barreiro.osm. osm_provenance.json guarda limites, contagens e hashes. A atualização posterior SOMENTE das vias veio do Overpass em 20/11/2026; não atualizou todos os prédios da base inicial.
+
+PADRÃO DAS OUTRAS FONTES
+Guardar dados brutos, URL, licença, recurso, sistema de coordenadas, campos interpretados e hashes. ArcGIS Contagem: recorte com paginação/IDs. PBH: catálogo CKAN, tabelas e dicionários quando disponíveis. Exportação recente não equivale a levantamento recente. MapServer/FeatureServer espelhados não são levantamentos independentes.
+
+PARA EXPANDIR
+Coletar o recorte planejado, respeitar limites e verificar páginas completas/duplicações. Acima da escala prevista para a API OSM, usar extrato regional adequado. O coletor atual limita raio a 12 km e quantidade de células: não serve para baixar um país pela API de edição. Preservar versões anteriores para comparação. Falha de conexão/acesso negado não prova inexistência de dados. O catálogo de fontes nesta pasta registra os endereços; os originais conservam hashes e detalhes.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\download_region.py
+D:\Projetos\GTA_MUNDI\Tools\download_dem.py
+D:\Projetos\GTA_MUNDI\Tools\fetch_road_sources.py
+D:\Projetos\GTA_MUNDI\Tools\fetch_road_extensions.py
+D:\Projetos\GTA_MUNDI\Tools\fetch_contagem_buildings.py
+D:\Projetos\GTA_MUNDI\Data\osm_provenance.json

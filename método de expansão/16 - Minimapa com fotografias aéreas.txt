@@ -1,0 +1,19 @@
+﻿MINIMAPA COM FOTOGRAFIAS AÉREAS
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+FONTES REAIS
+Contagem: ortofoto agosto 2023 ADS100, Hosted/Imagem_2023/MapServer. BH/Prodabel: Ortofoto 2015 via WMS. URLs/cobertura/catálogos/ressalvas em aerial_sources.json. Catálogo Contagem declara CC BY4.0; item da imagem sem licenseInfo preenchido. Catálogo BH sem licença explícita. Uso atual: visualização pelo serviço público com atribuição, sem presumir licença para exportação em massa.
+
+IMPLEMENTAÇÃO
+Painel inferior direito, norte fixo, seta de posição/direção, visão 500 m/escala 100 m. Coordenadas do personagem/carro convertidas para Web Mercator EPSG:3857. HTTPS obtém tiles equivalentes a XYZ zoom 17/256 pixels. Cache só em memória (até 64 texturas/quatro requisições simultâneas), sem fotos no pacote. Sem imagem, informar indisponibilidade. Não há aplicação das fotos ao 3D.
+
+PARA EXPANDIR
+Conferir cobertura/condições para área nova. SatelliteMinimap.cpp contém limites específicos dos dois provedores; não basta ampliar world.json. Fora de Contagem/BH será necessário outro serviço autorizado e configurar projeção/cobertura. Testar personagem, carro, outro bairro, rebasing e indisponibilidade. Fotos diferem de Google Maps em data/cor/fonte; fidelidade é às ortofotos disponíveis.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\SatelliteMinimap.cpp
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Public\PlanetCore\Minimap.h
+D:\Projetos\GTA_MUNDI\Data\references\aerial_sources.json
+D:\Projetos\GTA_MUNDI\Tools\minimap_check.ps1
+D:\Projetos\GTA_MUNDI\CREDITS.md

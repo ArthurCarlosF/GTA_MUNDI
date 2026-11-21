@@ -1,0 +1,27 @@
+﻿CORREÇÃO DO ALINHAMENTO DO PAVIMENTO
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+CAUSA
+Nos pontos do usuário, bordas municipais corretas e linha OSM deslocada. No início, ambas as bordas reais ficavam do mesmo lado dessa linha. A medição antiga exigia uma de cada lado e voltava à faixa padrão 6 m no centro errado. A validação anterior não verificava o encaixe.
+
+CORREÇÃO
+1. Ruas públicas elegíveis, sem largura explícita/perfil local aceito: procurar par estável de meios-fios em nove seções. Exigir paralelismo, largura plausível, pouca variação e ausência de ambiguidade. Polígono diretamente entre bordas.
+2. Cruzamentos: recuperar espaço fora dos contornos fechados municipais de quadras pavimentadas, exigindo contato com pelo menos duas bordas e evidência de pista deslocada/incompleta.
+3. Rejeitar invasões de canteiros ou mais de 1 m² de prédio existente. Excluir service/estacionamento, acessos privados/negados, pontes/túneis, rotatórias e perfis aceitos.
+4. Guardar proposta/cópia anterior; gerar tiles afetados, auditar, instalar/testar. Relatório guarda polígonos/fontes/estações, não apenas deslocamento visual.
+
+RESULTADO
+3.416 trechos/1.184 vias:385 por pares e 3.031 por contornos de quadras;188 tiles regenerados. Dados de 3.139 vias service, incluindo 377 parking_aisle, e 93.300 trechos fora do lote preservados. Três pontos relatados contêm pavimento compilado e foram vistos no executável. Não houve inspeção individual de todo estacionamento.
+
+PARA EXPANDIR
+--apply bloqueia reaplicação do lote. Normalizar área nova separadamente e adaptar mesclagem antes de usá-la junto de regras já alinhadas. --from-rules --resume reproduz perfis existentes, mas não descobre vias novas. Preservar curb_alignment.polygon/IDs/fontes e vínculo por intervalo da via. centerline_is_route=false significa referência do painel, não caminho NPC. Limites servirão ao futuro grafo, ainda não implementado.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\curb_alignment.py
+D:\Projetos\GTA_MUNDI\Tools\align_road_curbs.py
+D:\Projetos\GTA_MUNDI\Tools\verify_curb_alignment.py
+D:\Projetos\GTA_MUNDI\Tools\road_photo_model.py
+D:\Projetos\GTA_MUNDI\Tests\test_curb_alignment.py
+D:\Projetos\GTA_MUNDI\Artifacts\road_curb_alignment.json
+D:\Projetos\GTA_MUNDI\Artifacts\road_curb_alignment_validation.json

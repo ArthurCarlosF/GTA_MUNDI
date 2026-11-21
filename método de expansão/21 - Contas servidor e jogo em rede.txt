@@ -1,0 +1,23 @@
+﻿CONTAS SERVIDOR E JOGO EM REDE
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+IMPLEMENTAÇÃO
+Servidor neste PC, até oito jogadores, launcher de entrada e serviço de contas separados. SQLite, verificadores scrypt com salt e HTTPS. Convite público fixa certificado para o cliente. Login gera prova de uso único e chave independente Unreal AES-GCM; servidor consome prova. Senha/chave não são argumentos do jogo. Não copiar bancos, credenciais ou chaves privadas nesta documentação.
+
+AUTORIDADE E MAPA
+Personagens usam replicação Unreal. Servidor simula posse/física do carro/pedestres e compartilha alterações de construções. Todos precisam da mesma versão dos dados/recursos. Servidor carrega vizinhanças dos jogadores: ampliar somente cliente não basta.
+
+ALCANCE VALIDADO
+Servidor e dois clientes passaram em Windows, com contas/sessão criptografada neste PC, via loopback. Não comprova outro computador LAN/internet. Portas previstas: UDP7777 jogo e TCP18765 contas HTTPS, conforme configuração. Acesso externo exige endereço alcançável/encaminhamento/regras; CGNAT pode impedir conexão direta. Não houve mudança de firewall/roteador ao fazer estes TXT.
+
+PARA EXPANDIR
+Distribuir a mesma versão de tiles/regras/assets, preservar contas/estado privado no anfitrião e testar território novo em servidor/clientes. Medir memória/rede/carga; duas conexões locais não certificam escala geral. Procedimento operacional completo em NETWORK.md.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\NETWORK.md
+D:\Projetos\GTA_MUNDI\Tools\Network\account_service.py
+D:\Projetos\GTA_MUNDI\Tools\Network\client_launcher.py
+D:\Projetos\GTA_MUNDI\Tools\Network\network_smoke.py
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetLogin.cpp
+D:\Projetos\GTA_MUNDI\Artifacts\network_validation_packaged.json

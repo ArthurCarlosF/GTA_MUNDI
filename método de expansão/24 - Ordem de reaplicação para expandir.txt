@@ -1,0 +1,38 @@
+﻿ORDEM DE REAPLICAÇÃO PARA EXPANDIR
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+OBJETIVO
+Reaplicar todas as camadas nas áreas novas, preservando a área pronta. Este é um roteiro de reprodução/adaptação: nenhum mapa foi expandido nesta tarefa. A sequência ainda exige adaptações e revisão; não é botão pronto para gerar qualquer cidade fiel automaticamente.
+
+ORDEM E DEPENDÊNCIAS
+1. Planejar área nova, antiga e faixa de emenda. Fechar jogo/servidor para instalar. Preservar cópias verificadas de Data/generated completo, Config/start_location.json, regras corrigidas, brutos/manifestos e estado salvo. Prever espaço de cada etapa e reserva >50 GiB. A nova bbox não deve reduzir cobertura anterior.
+2. Adaptar constantes: SurveyIndex.region em road_model.py; EPSG:31983 se mudar zona; DEMs fixos de download_dem.py; serviços/limites de minimapa; IDs/tiles de marcos; alcance das rotas pedonais; catálogos municipais. Conferir limites de coleta (raio 12 km/quantidade de células), usando extrato regional quando necessário.
+3. Coletar OSM/DEM com margens, páginas completas/hashes/licenças. Obter fontes municipais/dicionários da área nova; fora da cobertura atual buscar equivalente ou registrar estimativas. Não inventar dados para preencher campos.
+4. Gerar terreno/base OSM em preparação separada. prepare_world.py RECRIA tiles/world.json e escreve um início padrão antigo: não executá-lo cegamente sobre a única cópia boa. Não existe mesclagem incremental integral de todas as camadas no expansor atual.
+5. Preparar/integrar PBH e depois Contagem, preservando OSM/deduplicação. Reaplicar marcos só aos IDs pertinentes. Conferir prédios/emendas. Manter o início solicitado: refine_spawn.py usa alvo antigo; não deixá-lo substituir o início. set_spawn_location.py permite atualização controlada de origem/altura, mas não é obrigatório a cada expansão.
+6. Obter vias atuais/cadastros, normalizar atributos, pavimentos, perfis/bordas/canteiros/sentidos. Repetir busca/paginação/revisão fotográfica nova. Aplicar apenas observações comprovadas/datadas e pintura local. Fontes novas e interpretação visual não ficam automáticas por estarem documentadas.
+7. Preservar perfis/curb_alignment antigos. Preparar propostas para partes novas e revisar emendas. align_road_curbs.py --apply bloqueia lote já alinhado: precisa adaptar processamento da área nova/mesclagem. Não renormalizar e perder correções. Manter vínculo ID OSM/intervalo/versão/polígono; comparar entradas antes de substituir trechos.
+8. Gerar ruas sobre terreno preparado; auditar/reparar e verificar cobertura/invasões/proteção de estacionamentos. --from-rules só usa regras existentes; não descobre vias novas. --resume exige entradas inalteradas e invalidação correta. Não reutilizar tiles de versão geográfica diferente.
+9. Estender NPCs por região (geração atual concentrada no início), cobertura do minimapa e marcos. Reutilizar personagem/carro/materiais globais. Não confundir expansão com implementação de pontes/tráfego/ônibus ainda pendentes.
+10. Comparar hashes/IDs/estado da área antiga e continuidade nas emendas. Mudança necessária na área antiga deve ter motivo/diferença registrada. Instalar somente lote aprovado, atualizar distribuição/servidor/clientes, build/cook se código/assets mudarem. Validar executável, persistência, minimapa e sessão multiplayer. Guardar evidências/versões das fontes.
+
+POR QUE NÃO BASTA O EXPANSOR ATUAL
+expand_world.ps 1 coleta OSM/DEM, compila base, chama refine_spawn, rotas, marcos/testes. NÃO reaplica sozinho PBH/Contagem, ruas/fotos/correção atuais, novo minimapa e distribuição. Download mantém bbox anterior, mas compilação pode sobrescrever camadas. O comando ExpandWorld no jogo apenas altera o raio dentro do já compilado.
+
+REUTILIZAÇÃO
+Globais: Engine, controles, protagonista, carro, materiais, protocolo de rede; testar sem recriar por bairro.
+Por área: OSM, DEM necessário, volumes municipais, ruas, bordas/canteiros, fotos/observações, marcos, cobertura aérea e rotas. Cada fonte exige proveniência/deduplicação/prioridade.
+Itens ainda pendentes não têm método implementado pronto. Ao concluí-los, acrescentar fontes, regras, dependências e testes a esta pasta. Disponibilidade de dados pode mudar em outra região.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Tools\expand_world.ps1
+D:\Projetos\GTA_MUNDI\Tools\download_region.py
+D:\Projetos\GTA_MUNDI\Tools\download_dem.py
+D:\Projetos\GTA_MUNDI\Tools\prepare_world.py
+D:\Projetos\GTA_MUNDI\Tools\refine_spawn.py
+D:\Projetos\GTA_MUNDI\Tools\set_spawn_location.py
+D:\Projetos\GTA_MUNDI\Tools\road_model.py
+D:\Projetos\GTA_MUNDI\Tools\align_road_curbs.py
+D:\Projetos\GTA_MUNDI\Tools\verify_distribution.py
+D:\Projetos\GTA_MUNDI\NEXT_STEPS.md

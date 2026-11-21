@@ -1,0 +1,22 @@
+﻿CARREGAMENTO COLISÕES E PERSISTÊNCIA
+Estado documentado em 21/11/2026
+Projeto: D:\Projetos\GTA_MUNDI
+
+CARREGAMENTO
+GeoWorldActor lê world.json e tiles próximos, cria malhas procedurais incrementalmente e descarrega distantes com margem. Sistema próprio: World Partition/PCG não estão ativos. Leitura/criação no game thread em etapas, não pipeline assíncrono completo. Streaming configurado no início:1.100 m; não confundir com limite total do mapa.
+
+CAMADAS E COLISÃO
+Terreno/prédios fornecem apoio/obstáculos. Com overlay válido, seção antiga de ruas é suprimida visualmente sem apagar tile-base. Vias novas não criam colisão duplicada. Componentes geográficos Static evitam bases móveis locais incompatíveis com movimento em rede. Edificações municipais são seções agrupadas e não têm necessariamente a mesma individualização das construções OSM em atores.
+
+PERSISTÊNCIA
+Remoção/recuperação de construções suportadas usa IDs e Saved/game_state.json, com gravação temporária/substituição. Servidor tem autoridade/replica alterações. Não salva posição e todo estado do carro/personagem. world_cache.py é protótipo Python NÃO conectado ao streaming Unreal.
+
+PARA EXPANDIR
+Preservar IDs/estado/origem/esquemas. Medir carregamento/descarregamento em emendas/áreas densas. ExpandWorld no jogo só altera raio dentro dos dados compilados; não baixa cidade nova. Expansão é offline, exige instalar dados atualizados e reiniciar.
+
+ARQUIVOS QUE FUNDAMENTAM ESTE REGISTRO
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\GeoWorldActor.cpp
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetWorldState.cpp
+D:\Projetos\GTA_MUNDI\Source\GTA_MUNDI\Private\PlanetGameMode.cpp
+D:\Projetos\GTA_MUNDI\Tools\world_cache.py
+D:\Projetos\GTA_MUNDI\ARCHITECTURE.md
