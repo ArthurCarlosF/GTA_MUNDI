@@ -56,7 +56,8 @@ public:
     if(It->GetWorld()!=World||!It->ComponentHasTag(TEXT("RoadSurface"))||!It->ComponentHasTag(FName(*Kind)))continue;
     auto Section=It->GetProcMeshSection(0);if(!Section||Section->ProcVertexBuffer.IsEmpty())continue;
     const auto Vertex=Section->ProcVertexBuffer[0];const FVector Normal=It->GetComponentTransform().TransformVectorNoScale(Vertex.Normal);
-    Test->TestTrue(TEXT("Road material renders its own pavement category"),It->GetMaterial(0)&&It->GetMaterial(0)->GetName()==TEXT("M_Road_")+Kind.Left(1).ToUpper()+Kind.Mid(1));
+    FString MaterialName=Kind==TEXT("sidewalk")?TEXT("Concrete"):Kind==TEXT("paint_white")?TEXT("Paint_White"):Kind==TEXT("paint_yellow")?TEXT("Paint_Yellow"):Kind.Left(1).ToUpper()+Kind.Mid(1);
+    Test->TestTrue(TEXT("Road material renders its own pavement category"),It->GetMaterial(0)&&It->GetMaterial(0)->GetName()==TEXT("M_Road_")+MaterialName);
     Test->TestTrue(TEXT("Road shading faces sky"),FVector::DotProduct(Normal,Up)>.5);
     Test->TestTrue(TEXT("Road overlay shares terrain collision"),It->GetCollisionEnabled()==ECollisionEnabled::NoCollision);++Matching;
    }

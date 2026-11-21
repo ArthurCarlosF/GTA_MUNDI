@@ -1,21 +1,31 @@
-RELATÓRIO DE RUAS — 19/11/2026
+RUAS E ORGANIZAÇÃO VIÁRIA — conclusão em 21/11/2026
 
-Abrangência: 504 áreas do mapa atual; 13,170 registros de vias/caminhos.
-Extensão analisada: 2158.6 km, incluindo caminhos de pedestres.
+Item concluído pelo critério de fontes automáticas definido pelo usuário. O X vale para esta tarefa de ruas; não declara a cidade uma réplica exata nem conclui pontes, sinalização completa, trânsito NPC, ônibus ou o jogo inteiro.
 
-Implementado: cruzamento OSM + pavimentação PBH/GeoContagem; materiais por categoria; larguras explícitas e estimadas identificadas; junções unificadas; recortes de canteiros; pavimento ajustado aos triângulos do terreno existente. Sentidos, faixas, limites e acessos disponíveis preservados em road_rules.json. Não implanta tráfego NPC ou sinalização dos itens seguintes.
+O que foi entregue
+- Camada atualizada nas 504 áreas do mapa, com 13,167 registros e 2158.22 km de linhas analisadas, incluindo caminhos.
+- Materiais por categoria de pavimento; larguras e deslocamentos locais derivados das bordas; meios-fios mapeados, canteiros e calçadas OSM. Nome da via, sentido, faixas e velocidade disponível aparecem no painel.
+- 5484 geometrias de meios-fios e 652 canteiros. 721.25 km de perfis derivados de meios-fios e 13.05 km adicionais derivados de outras bordas, todos estimados.
+- 1467 referências fotográficas locais aproveitadas; 2081 associações com trechos, 783 melhorias locais de superfície e 1274 trechos com pintura apoiada por referência. Pinturas branca/amarela têm dimensões e posicionamento representativos.
+- 57 pontos de fiscalização PBH e 52 referências históricas de placas, próximas ao GPS da câmera. Não definem o limite atual de uma rua inteira; painéis por categoria/obras foram separados.
 
-Fidelidade pendente:
-- 1181.4 km (54.7%) sem classificação de superfície. Há também vias apenas classificadas como pavimentadas, sem material específico confirmado.
-- 45 registros com largura explícita OSM; 794 com largura derivada de meios-fios (estimativa); 12331 com estimativa por classe/faixas.
-- 10795 sem número de faixas; 12225 sem limite numérico; 13166 sem indicação de existência/ausência de pintura.
-- 613 trechos curtos com divergências entre fontes, preservadas no relatório; prioridade do pavimento OSM explícito mantida, sem resolver divergências automaticamente como fato confirmado.
-- Calçadas e pintura detalhadas ainda não reproduzidas. O relevo de 30 m não é um levantamento do perfil vertical da pista. Materiais são representativos, sem reproduzir desgaste individual de cada rua.
+Pesquisa e aproveitamento
+OSM de 20/11/2026, cadastros PBH e GeoContagem, fotografias aéreas municipais e KartaView cruzados. A consulta de fotos incluiu 460 buscas sem erro e todas as páginas de 22 sequências descobertas: 7.713 registros locais. Todas as 1.259 referências adicionais selecionadas por cobertura espacial foram visualmente revisadas; duas descartadas. Não houve inspeção visual individual dos 7.713 quadros, nem levantamento de todas as ruas reais.
+Fontes auxiliares PBH, DNIT, Panoramax, Transcon, IBGE e DER foram examinadas. Escala inadequada, falta de localização confiável, cobertura vazia e limites de acesso foram registrados individualmente. Google/Mapillary não têm credenciais de serviço configuradas. Nenhuma falha temporária foi usada como prova de ausência de dados. Não foram copiadas imagens ou malhas privadas do Google.
+O inventário Data/references/road_source_inventory.json delimita a pesquisa feita sob o acesso atual; não afirma esgotar toda informação existente na internet ou futuras atualizações.
 
-Validação de dados: 504 áreas, 1.042.179 triângulos de pavimento, índices/alturas/orientação/hashes conferidos; 9 testes de ruas + 6 geográficos + 6 de processamento + 102 verificações C++ aprovados. RoadSmoke aprovado no Editor em cinco categorias renderizadas, com apoio de colisão a menos de 10 cm do pavimento.
+Validação
+- Geometria completa: 9,537,585 vértices, 3,179,195 triângulos, 1744 seções. Índices, alturas, orientação e hashes aprovados.
+- 17 testes de processamento das ruas aprovados; executável aprovado em RoadSmoke (nove categorias), PlayableSmoke e MinimapSmoke. WorldSmoke aprovado no Editor; servidor e dois clientes aprovados no pacote, neste PC.
+- Capturas reais de ruas, câmera normal e minimapa inspecionadas. Cena inicial parada: 59.99 FPS médios, p95 16.99 ms, 1012 MiB RAM. Medição no perfil leve descrito em Artifacts/road_runtime_validation.json; não representa travessia de toda a região ou qualidade máxima.
+- Os 504 arquivos de terreno/edificações e o ponto inicial exato foram preservados. Nenhum arquivo de outro projeto removido.
 
-A distribuição Windows foi gerada e as 504 áreas, novos tiles de ruas, ponto inicial, regras viárias e rotas NPC foram conferidos por hash. PlayableSmoke passou no executável sem alterar os testes (23,80 s), incluindo caminhada, salto, carro e pedestres. WorldSmoke passou (3,17 s), incluindo troca de área, remoção e persistência. RoadSmoke passou no Editor e no executável (44,01 s neste), em cinco categorias renderizadas. A câmera normal do executável foi capturada e inspecionada em Artifacts/ruas_gameplay.png. Não houve medição nova de FPS. Duas primeiras rodadas de movimento tiveram falhas diferentes durante carregamentos concorrentes e não contam como aprovação. A inspeção visual foi amostral; não percorreu todas as ruas reais.
+Aproximações e dados que permitirão avançar depois
+- Restam 919.44 km sem classificação de superfície (42.6% das linhas), além de pavimentos genéricos sem composição confirmada.
+- Faltam faixas em 10792 registros, velocidade numérica em 12222 e confirmação OSM de pintura em 13162. Contagens incluem caminhos; não equivalem somente a ruas para carros.
+- Larguras derivadas, sentidos sem indicação explícita, textura/desgaste, largura/altura de calçadas e posicionamento da pintura continuam estimados. Relevo de 30 m não é levantamento da seção vertical da pista.
+- Para melhorar além das fontes identificadas: levantamentos atuais georreferenciados de largura/faixas/pavimento/perfil vertical; fotos autorizadas das ruas sem cobertura; inventário preciso de velocidades/sentidos/sinalização; acesso autorizado a bases restritas, se o usuário optar por fornecê-lo.
+- LAN de outro dispositivo e internet externa continuam pendentes de configuração/ensaio; o teste local não comprova esse alcance.
 
-Após corrigir o terreno/construções para apoio estático, a sessão criptografada com servidor e dois clientes passou neste PC; caminhada/carro, troca de áreas, pisos e minimapa foram validados novamente. Esse teste não comprova acesso por LAN de outro dispositivo ou internet.
-
-Critério atualizado em 20/11/2026 para todos os itens: concluir ao esgotar as fontes automáticas aproveitáveis, implementar suas melhorias e validar no jogo, registrando o que depender de dados do usuário. Não exige fidelidade de 100%. O item de ruas continua desmarcado porque ainda não concluímos a pesquisa/aproveitamento dessas fontes; as lacunas de fidelidade, isoladamente, não impedem a marcação pelo novo critério. Nenhum outro item foi marcado.
+Abrir o jogo: D:\Projetos\GTA_MUNDI\INICIAR_JOGO.cmd
+Evidências: Artifacts/road_runtime_validation.json, road_validation.json e road_fidelity_report.json; TEST_RESULTS.md; Data/references/road_source_inventory.json.

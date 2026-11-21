@@ -5,6 +5,7 @@
     -43.99,
     -19.93
   ],
+  "accessed_utc": "2026-11-21T03:18:15.465664+00:00",
   "sources": [
     {
       "key": "cg_pavement",
@@ -116,6 +117,282 @@
       "sha256": "e5bd5ff1afc78d2f591e20140dac3cc8f2e2dbe272b6695480fb64e30f3911cf"
     },
     {
+      "key": "pbh_streets",
+      "file": "pbh_streets.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/5497df8c-bf61-47b2-9af3-666aa9a95cf5/resource/9f9e2382-1676-473f-bc0e-a276c09ebdba/download/20261001_trecho_logradouro.csv",
+      "catalog": "https://dados.pbh.gov.br/api/3/action/package_show?id=trecho-logradouro-2",
+      "license": "Creative Commons Attribution (municipal catalogue)",
+      "resource_name": "20261001_trecho_logradouro",
+      "md5": "7c1669f555f60a08ad0cdf879a0c8538",
+      "sha256": "ea7065848ea8fa23ab3f5c400b8139519a37da52d59ce38da749a7521f013753"
+    },
+    {
+      "key": "circulacao-viaria2",
+      "file": "circulacao-viaria2.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/018f2707-da2b-481f-9d48-50d4f36d95c9/resource/265c3e4a-d828-4937-91a6-6e9fcb722ad9/download/20261103_trecho_circulacao_viaria.csv",
+      "resource_name": "20261103_trecho_circulacao_viaria",
+      "md5": "a6f8956e9873e7edd7f2bf5100484b2c",
+      "sha256": "79e209e528a48b9d16f6f834ef1508b744268e333f597dc204789f4b190563c6",
+      "bytes": 43504159,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "circulacao-viaria2",
+      "file": "circulacao-viaria2.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/018f2707-da2b-481f-9d48-50d4f36d95c9/resource/fbef6659-c994-4b1c-8f61-779c63108b39/download/circulacao_viaria.pdf",
+      "resource_name": "Dicionario de Dados Circulacao Viaria",
+      "md5": "3a618fd9db0c03c12d85a2b7be103381",
+      "sha256": "fc0068c33ac6ee6dbccbe67a90a1df441bbedef360f1e05ecb5a83e7963ba5e6",
+      "bytes": 46983,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "trecho-com-pavimentacao-3",
+      "file": "trecho-com-pavimentacao-3.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/3e5114ff-194d-49f7-acfa-0c9ae4370169/resource/cc4037de-8520-4ac5-9f2a-3e4de644cc01/download/20261001_trecho_pavimentacao.csv",
+      "resource_name": "20261001_trecho_pavimentacao",
+      "md5": "701cf761acd09de8c490432ed600530a",
+      "sha256": "ea8dc0db56614653edc4b457ed826f03de501143cf7c27722af0ff5bc778a667",
+      "bytes": 8007259,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "trecho-com-pavimentacao-3",
+      "file": "trecho-com-pavimentacao-3.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/3e5114ff-194d-49f7-acfa-0c9ae4370169/resource/2565ca06-d82b-4642-83ed-f5f33d518861/download/ide-bhgeo-trecho-pavimentacao.pdf",
+      "resource_name": "Dicionário de Dados Trecho Pavimentacao ",
+      "md5": "efa682792aab71d5aeb9bcb27156f2bd",
+      "sha256": "a410cf5a7cee9b5d80fdcfe352ef175f562300c40859fbebfa8b9dcb6d168569",
+      "bytes": 543355,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "meio-fio-quadra",
+      "file": "meio-fio-quadra.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/a7ee6b04-9370-4b28-ac51-93a6c38f7b1e/resource/1c5f1da1-3415-4897-889d-8a8cc094ef40/download/20261103_meio_fio_quadra.csv",
+      "resource_name": "20261103_meio_fio_quadra",
+      "md5": "c802edfd5f4fd1d604bb7b6d8cff9755",
+      "sha256": "0afdb74c428d32bec490c734e562858689304b5e1261151c247ededde138dd65",
+      "bytes": 22778531,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "meio-fio-quadra",
+      "file": "meio-fio-quadra.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/a7ee6b04-9370-4b28-ac51-93a6c38f7b1e/resource/2f03f050-114a-4eff-b198-aa864bb2cb16/download/meio_fio_quadra.pdf",
+      "resource_name": "Dicionário de dados Meio Fio Quadra",
+      "md5": "7a25037139bfa0e33e861793d6a1f411",
+      "sha256": "898e654f6c0b0a5ceb774d650ccb6f3dd97aa377b89f70defd6b9792c14271b8",
+      "bytes": 46393,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "trecho-com-meio-fio",
+      "file": "trecho-com-meio-fio.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/1a89bdbb-5c5b-4d04-ae14-8058e067b581/resource/9e53af10-4425-4702-8a52-675a8a3e492f/download/20261103_trecho_meio_fio.csv",
+      "resource_name": "20261103_trecho_meio_fio",
+      "md5": "dd9d06fbe75f7285c48c0f35d56bbe74",
+      "sha256": "fb12d73fad7f545faff7d44283b1c0fac7d9ef016c6123cacbab35eef1896cd0",
+      "bytes": 5912641,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "trecho-com-meio-fio",
+      "file": "trecho-com-meio-fio.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/1a89bdbb-5c5b-4d04-ae14-8058e067b581/resource/c3d7accf-560b-4f72-9e9c-857ba7817387/download/trecho_meio_fio.pdf",
+      "resource_name": "Dicionário de dados Trecho Meio Fio",
+      "md5": "99a0974edb3f5e8343a8031ce30a0e90",
+      "sha256": "459febab4f91aa61e91142dcbac21b6ab34eb6499abad72d67c32a50877fe56f",
+      "bytes": 27413,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "faixa-de-rodagem-rodovia",
+      "file": "faixa-de-rodagem-rodovia.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/dce873ca-f59a-418a-ae6d-1acb11a979d1/resource/6298254b-601c-421c-9198-610215f36528/download/20261001_faixa_rodagem_rodovia.csv",
+      "resource_name": "20261001_faixa_rodagem_rodovia",
+      "md5": "6265670a7f8f771a005eb2b843e6939a",
+      "sha256": "77c22efbfb970dc8a754f4952ed07b6af66bb7c9655a025226e04251b640b7c1",
+      "bytes": 228266,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "faixa-de-rodagem-rodovia",
+      "file": "faixa-de-rodagem-rodovia.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/dce873ca-f59a-418a-ae6d-1acb11a979d1/resource/8c8b49a0-26f9-44dd-ad9a-127a83f13e6c/download/faixa_rodagem_rodovia.pdf",
+      "resource_name": "Dicionário de dados Faixa Rodagem Rodovia",
+      "md5": "0cb5408b1144eaa9c97deec2a694111f",
+      "sha256": "832276b9e92aba629af8afbfbd7e4f3c1397d1400668331263be06a4352f89c6",
+      "bytes": 46242,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "espaco-operacional",
+      "file": "espaco-operacional.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/52b33196-18b7-4327-bda4-42c7abc0bbb4/resource/eaafc62c-469a-46c4-9fe2-4ca3aaedd71d/download/20261103_espaco_operacional.csv",
+      "resource_name": "20261103_espaco_operacional",
+      "md5": "ee1e7aa1a1f0813fbf25179cf04c3114",
+      "sha256": "9ed5764940baedfb917f3dbc87ec9ba14a95cf9801b71ccccac0003aea898cda",
+      "bytes": 12615,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "espaco-operacional",
+      "file": "espaco-operacional.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/52b33196-18b7-4327-bda4-42c7abc0bbb4/resource/e5422b61-3a6c-45fc-9ff7-db4ecba5dc70/download/ide-bhgeo-espaco-operacional-1.pdf",
+      "resource_name": "Dicionário de Dados Espaço Operacional",
+      "md5": "041401d8b13a9e4ac6d7e81dd5a119c3",
+      "sha256": "a61f8331354c682d4f857efd33cecf24696bef18486de7b5476509bd4671e93b",
+      "bytes": 553355,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "velocidade-nos-corredores",
+      "file": "velocidade-nos-corredores.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/9c051f97-122a-427e-8997-4f0adcf5f93c/resource/a33650ce-2dc3-43b9-90bc-be74964763df/download/velocidade_nos_corredores.csv",
+      "resource_name": "Velocidade nos Corredores",
+      "md5": "56fe206e943305fe95d2d5e1853415bb",
+      "sha256": "ad1cd06d22391b385230b403debe345217b654e6d73de0a9ffe78b94ca4e49c0",
+      "bytes": 19450090,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "quadra-viaria",
+      "file": "quadra-viaria.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/eb49691d-8e84-48a6-af44-028c0edf42b9/resource/5c381b29-9ece-4a17-bf46-9c8895bcca90/download/20240603_quadra_viaria.csv",
+      "resource_name": "20240603_quadra_viaria",
+      "md5": "e178fcf4e3847743031f3165dfe7fb42",
+      "sha256": "b54070dc44889d1c225e0df9ab17563c4d731f0fd5cbf4c5ab574c5b28b0efb3",
+      "bytes": 22027292,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "quadra-viaria",
+      "file": "quadra-viaria.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/eb49691d-8e84-48a6-af44-028c0edf42b9/resource/34e3b937-4f69-4b1a-8bee-438bd4ded9ed/download/quadra_viaria-1.pdf",
+      "resource_name": "Dicionario Dados Quadra Viária",
+      "md5": "5a6c7865ec4b0e5bb8f8d406926eae33",
+      "sha256": "8b88d165af3eb5fe7b9b14ca5040754fdb044f7cbdfa55738d7a86c555346ce5",
+      "bytes": 46771,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "canteiro-central",
+      "file": "canteiro-central.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/eeeef99f-0240-46ed-8454-34a6367f5cfe/resource/62d01335-eba1-403a-bb3f-e0a141101910/download/20261001_canteiro_central.csv",
+      "resource_name": "20261001_canteiro_central",
+      "md5": "0c9779c0bcad2d6d705a0aebf2526f82",
+      "sha256": "45b7c3656c4b8ec669d7e78e71bd112d1cb38364abdf2d1207c6dcc4a8028f41",
+      "bytes": 2203021,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "canteiro-central",
+      "file": "canteiro-central.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/eeeef99f-0240-46ed-8454-34a6367f5cfe/resource/231971fb-febe-42a0-a2f8-8ddf8f4fdd3d/download/canteiro_central.pdf",
+      "resource_name": "Dicionário de dados Canteiro Central",
+      "md5": "6efed7df8691434be765d0b46d3cc573",
+      "sha256": "883f2a3ccd2bbe849eece43bbc4d027c49cdfbaee9d1ef5c1241aa3395538475",
+      "bytes": 46242,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "classificacao-de-calcadas-lei-11181",
+      "file": "classificacao-de-calcadas-lei-11181.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/c9eada7d-d74f-466c-b0d6-250cce05ef4b/resource/7f008307-3695-47c0-be29-9bd9a5df582f/download/20260101_classificacao_calcada_11181.csv",
+      "resource_name": "20260101_classificacao_calcada_11181",
+      "md5": "89aadbad0d95699fd0d3c02b8a5ddf17",
+      "sha256": "0eac935faf736dbf54a55ebd1d6d0c0dd4c9eeb117e92f919bc7d567438fae0d",
+      "bytes": 980699,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "classificacao-de-calcadas-lei-11181",
+      "file": "classificacao-de-calcadas-lei-11181.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/c9eada7d-d74f-466c-b0d6-250cce05ef4b/resource/bf52e6f7-b9e3-426d-b0f5-9a3f59f39e0c/download/classificacao_calcada_11181.pdf",
+      "resource_name": "Dicionário de Dados Classificação de Calçadas - Lei 11181",
+      "md5": "b80290dc2747a1001dfab15db30f1028",
+      "sha256": "ce6e6f26ee5cd405edb9d595bc7d132f7b718aaf5211317bcf590240f473567f",
+      "bytes": 26613,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "fiscalizacao-eletronica",
+      "file": "fiscalizacao-eletronica.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/7ce7b0b8-0a5b-4736-9b63-8bfd5da6cfe4/resource/e07751db-4ed5-4bb6-9a32-d488e15c4bbf/download/20261103_fiscalizacao_eletronica.csv",
+      "resource_name": "20261103_fiscalizacao_eletronica",
+      "md5": "ac7739114cd835f0e13a8a1178c441aa",
+      "sha256": "468f1d6c9286078364b126a8d5d8769aff81350aac9e3151ce91cac6211fe711",
+      "bytes": 74660,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "fiscalizacao-eletronica",
+      "file": "fiscalizacao-eletronica.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/7ce7b0b8-0a5b-4736-9b63-8bfd5da6cfe4/resource/ba80cf51-45e5-43ce-8c4b-8075417479ac/download/fiscalizacao_eletronica.pdf",
+      "resource_name": "Dicionário de Dados Fiscalização Eletrônica",
+      "md5": "9a2e4c7ac67aadeb9650011056501471",
+      "sha256": "2a337513092fef917ea28b03f3e6aee3e777f3e1f1f34c3f0eb4acd5b92ac371",
+      "bytes": 47466,
+      "license": "Creative Commons Attribution"
+    },
+    {
+      "key": "circulacao-viaria-no-do-trecho",
+      "file": "circulacao-viaria-no-do-trecho.csv",
+      "url": "https://ckan.pbh.gov.br/dataset/99b0538c-7412-4782-a0c6-2ab03bb088bd/resource/caeae1fd-2cb5-49f6-8c3d-7342f37d59f1/download/20261001_trecho_no_circulacao.csv",
+      "resource_name": "20261001_trecho_no_circulacao",
+      "md5": "f7652b6f279dad0b0b4418eb9ef50077",
+      "sha256": "0079d6cfaa2e7cfe9b78b018bcaad310dc3e703fdab41ee0503a248985869214",
+      "bytes": 5404128,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "circulacao-viaria-no-do-trecho",
+      "file": "circulacao-viaria-no-do-trecho.pdf",
+      "url": "https://ckan.pbh.gov.br/dataset/99b0538c-7412-4782-a0c6-2ab03bb088bd/resource/88ae93c0-2524-4c0b-b407-dbd17fece34e/download/trecho_no_circulacao.pdf",
+      "resource_name": "Dicionário de Dados Circulação Viária Nó Trecho",
+      "md5": "62a24d41fb87768efb595db1586b0105",
+      "sha256": "8f371cc6c4e8469b3e17ef393e14ea11a6125fb1270aa5ff27081485b1bc3361",
+      "bytes": 25731,
+      "license": "Creative Commons Atribuição"
+    },
+    {
+      "key": "osm_current",
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:120];way[\"highway\"](-20.045,-44.095,-19.93,-43.99);out body geom;",
+      "file": "osm_roads_current.json",
+      "sha256": "42ad442452a55434d64d7c98cb7cd03fc595b2f9e2f8259ff3b113231ca710ba",
+      "timestamp": "2026-11-20T12:42:43Z",
+      "count": 13225
+    },
+    {
+      "key": "dnit_speed",
+      "url": "https://servicos.dnit.gov.br/dadosabertos/dataset/afb1da02-221b-462b-a3e1-1b11dffb495b/resource/32ece134-15bf-40be-9582-d8889e71062e/download/cgpert___pncv___07_2026.xlsx",
+      "file": "dnit_speed.xlsx",
+      "bytes": 178079,
+      "sha256": "770bdba412a6f52a74cab5f3b78b13eb86e89bfe5260548aebc1dd36cfdee664"
+    },
+    {
+      "key": "dnit_pavement",
+      "url": "https://servicos.dnit.gov.br/dadosabertos/dataset/b41e3382-79f5-4b1d-b936-dc75aaa82dfa/resource/d1edf904-efd9-4ca0-9e59-1560ac6acb94/download/levantamentos_pavimentada_2026_10.csv",
+      "file": "dnit_pavement.csv",
+      "bytes": 16344410,
+      "sha256": "d421b5792ce4acc9714b9652fe4d4e9f83138851bf079aa667e4469c8ab28f03"
+    },
+    {
+      "key": "panoramax",
+      "url": "https://api.panoramax.xyz/api/search?bbox=-44.095%2C-20.045%2C-43.99%2C-19.93&limit=1",
+      "file": "panoramax.json",
+      "bytes": 26,
+      "sha256": "0dd64954908904afec56dbab0752c22e79a6cb5c34a7e7aab12c50976c7a1da7",
+      "response": {
+        "features": [],
+        "links": []
+      }
+    }
+  ],
+  "superseded_inputs": [
+    {
       "key": "pbh_pavement",
       "file": "pbh_pavement.csv",
       "url": "https://ckan.pbh.gov.br/dataset/803646ad-6555-4709-9c82-a4b3df663d45/resource/c007813b-470e-43df-b764-65360f1dc3d8/download/20260803_trecho_pavimentacao.csv",
@@ -124,29 +401,16 @@
       "resource_name": "20260803_trecho_pavimentacao",
       "md5": "9938a8f890b85a8ad09f5660d94156ff",
       "sha256": "97010cf888c3c40230bf9bf8dfdbc1703f66bae5345889aaca2c1951965b8111"
-    },
-    {
-      "key": "pbh_streets",
-      "file": "pbh_streets.csv",
-      "url": "https://ckan.pbh.gov.br/dataset/5497df8c-bf61-47b2-9af3-666aa9a95cf5/resource/9f9e2382-1676-473f-bc0e-a276c09ebdba/download/20261001_trecho_logradouro.csv",
-      "catalog": "https://dados.pbh.gov.br/api/3/action/package_show?id=trecho-logradouro-2",
-      "license": "Creative Commons Atribuição",
-      "resource_name": "20261001_trecho_logradouro",
-      "md5": "7c1669f555f60a08ad0cdf879a0c8538",
-      "sha256": "ea7065848ea8fa23ab3f5c400b8139519a37da52d59ce38da749a7521f013753"
     }
   ],
-  "accessed_utc": "2026-11-19T19:00:18.437052+00:00",
+  "source_inventory": "road_source_inventory.json",
+  "photographic_observations": "road_photo_observations.json",
+  "sequence_pagination_audit": "road_sequence_audit.json",
+  "photographic_review_audit": "road_photo_review_audit.json",
   "notes": [
-    "OSM topology and tags retained; explicit OSM pavement retained on conflicts with municipal records.",
-    "GeoContagem pavement class proves paved/unpaved status, not asphalt composition. Curb-derived widths and offsets remain estimates.",
-    "PBH pavement exported 2026-08-03; per-segment observation date retained, often older. Only Ambos-side records classify the complete road.",
-    "PBH LARG_INICIO/LARG_FINAL are not interpreted as carriageway width. PBH street LARGURA is right of way including sidewalks and is not used as carriageway width.",
-    "Specific pavement materials are representative Epic Starter Content textures, not scans of the real streets.",
-    "Unknown paint, lane counts, sidewalk geometry and speed limits are not fabricated. Full visual fidelity remains pending."
-  ],
-  "tag_semantics": [
-    "https://wiki.openstreetmap.org/wiki/Key:oneway",
-    "https://wiki.openstreetmap.org/wiki/Key:width"
+    "Explicit OSM pavement retained on conflict. All inferred widths/directions remain estimates.",
+    "Current PBH pavement uses active dataset trecho-com-pavimentacao-3, export20261001; row observation dates are retained.",
+    "Source review completion is distinct from full fidelity and from runtime validation. See checklist and runtime report.",
+    "Representative materials and photographed paint dimensions are simulation, not scans or certified measurements."
   ]
 }

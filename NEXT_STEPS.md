@@ -1,8 +1,10 @@
 # Próxima tarefa prioritária
 
-Embelezamento: usuário escolheu o primeiro item pendente, ruas e organização viária. A camada das 504 áreas cruza OSM com pavimentação PBH/GeoContagem, meios-fios e canteiros. Mantém o ponto exato, as edificações municipais, o protagonista e o minimapa. Relatórios e lacunas em `Artifacts/road_fidelity_report.json` e `Artifacts/road_validation.json`; referências em `Data/references/roads_sources.json`.
+Ruas e organização viária concluídas em 21/11/2026 pelo critério do usuário e marcadas [X]. Camada instalada e validada nas 504 áreas, com 1.467 referências fotográficas aproveitáveis, meios-fios, calçadas mapeadas e pintura local. Mantidos ponto exato, terreno/edificações, protagonista e minimapa. Evidências e lacunas em `RELATORIO_RUAS.txt`, `Artifacts/road_runtime_validation.json` e `Data/references/road_source_inventory.json`.
 
-Critério de conclusão atualizado pelo usuário em 20/11/2026, válido para TODOS os itens do TXT: esgotar as fontes automaticamente consultáveis e aproveitáveis, implementar o que elas permitirem e validar no jogo. O X não exige fidelidade de 100%; registrar as aproximações e os dados que dependerão do usuário. A próxima etapa de ruas é concluir o inventário/pesquisa das fontes e aproveitar as melhorias automáticas restantes; ainda não foi demonstrado seu esgotamento, portanto nenhuma nova caixa foi marcada. Permanecem as metas de fidelidade, inclusive para ônibus, sinalização e os demais itens.
+Próximo item do TXT: pontes, túneis, escadas e caminhos. Ainda não iniciado nesta conclusão das ruas. Usar fontes de altura/níveis e estruturas reais, construir conexões e validar passagem/colisões antes do X. Permanecem oito caixas, duas marcadas (personagem e ruas) e seis pendentes.
+
+Critério de conclusão de TODOS os itens: esgotar as fontes automaticamente consultáveis e aproveitáveis, implementar o que elas permitirem e validar no jogo. O X não exige fidelidade de 100%; registrar aproximações e dados dependentes do usuário. O inventário de ruas delimita as fontes identificadas sob o acesso atual, sem alegar esgotar toda informação na internet ou atualizações futuras.
 
 Minimapa aéreo concluído e validado no executável em 19/11/2026, acompanhando personagem e carro, com fotos reais e norte fixo. Precisa de internet para carregar a imagem; fontes/datas podem diferir do Google Maps. Captura em `Artifacts/minimapa.png`.
 

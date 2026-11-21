@@ -83,14 +83,15 @@ class SurveyIndex:
             self.add(transform(PROJECT.transform,shape(feature['geometry'])),{'provider':'GeoContagem pavement',
                 'source_id':props.get('OBJECTID_12_13'),'name':props.get('Nome_lograd'),'surface':'paved',
                 'raw_class':label,'has_curb':'COM MEIO FIO' in label,'survey_date':None})
-        with (raw/'pbh_pavement.csv').open(encoding='utf-8-sig',newline='') as f:
+        current=raw/'extensions/trecho-com-pavimentacao-3.csv'
+        with (current if current.exists() else raw/'pbh_pavement.csv').open(encoding='utf-8-sig',newline='') as f:
             for row in csv.DictReader(f,delimiter=';'):
                 if row.get('LADO_PAV') not in ('Ambos','AMBOS'):continue
                 pavement=row.get('TP_PAV','').strip().lower()
                 surface={'asfalto':'asphalt','cimento':'concrete','poliédrico':'cobble','poliedrico':'cobble',
-                    'bloquete':'pavers','intertravado':'pavers','terra':'dirt','cascalho':'gravel'}.get(pavement)
+                    'bloquete':'pavers','intertravado':'pavers','terra':'dirt','cascalho':'gravel','calçamento':'cobble'}.get(pavement)
                 if not surface:
-                    if row.get('IND_PAV','').upper() in ('N','NAO','NÃO','NÃO '):surface='unpaved'
+                    if row.get('IND_PAV','').strip().upper() in ('N','NAO','NÃO'):surface='unpaved'
                     elif row.get('IND_PAV','').upper() in ('S','SIM'):surface='paved'
                     else:continue
                 try:g=from_wkt(row['GEOMETRIA'])

@@ -19,7 +19,7 @@ if (Test-Path $Packaged) {
  Copy-Item -LiteralPath "$Root\Data\Copernicus_DEM_License.pdf" -Destination "$Packaged\Copernicus_DEM_License.pdf" -Force
  Copy-Item -LiteralPath "$Root\Data\licenses\Microsoft_Rocketbox_LICENSE.txt" -Destination "$Packaged\Microsoft_Rocketbox_LICENSE.txt" -Force
  New-Item -ItemType Directory -Path "$Packaged\Data\references" -Force | Out-Null
- foreach($Source in 'aerial_sources.json','protagonist_sources.json','roads_sources.json') {
+ foreach($Source in 'aerial_sources.json','protagonist_sources.json','roads_sources.json','road_photo_observations.json','road_source_inventory.json','road_photo_review_audit.json','road_sequence_audit.json','road_sequence_selection_1.json','road_sequence_selection_2.json','road_sequence_review_1.json','road_sequence_review_2.json') {
   Copy-Item -LiteralPath "$Root\Data\references\$Source" -Destination "$Packaged\Data\references\$Source" -Force
  }
 }

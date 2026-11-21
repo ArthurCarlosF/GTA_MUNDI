@@ -5,13 +5,13 @@ Registrar as fontes pesquisadas, datas/cobertura, dados aproveitados e motivos p
 
 [X] Deixar personagem igual gente
 
-[ ] Com o OpenStreetMap utilizar "Tipo de pavimento, faixas, mão única e velocidade" para diferenciar ruas e representar a organização viária real
+[X] Com o OpenStreetMap utilizar "Tipo de pavimento, faixas, mão única e velocidade" para diferenciar ruas e representar a organização viária real
     Dependências: dados geográficos e terreno de referência. Esta tarefa prepara a malha e suas regras; não exige o sistema de circulação dos NPCs para ser concluída.
     Fontes e cruzamentos: combinar o traçado e os atributos do OpenStreetMap com cadastros viários de Contagem e Belo Horizonte, fotografias aéreas georreferenciadas, referências de rua autorizadas e levantamentos de relevo. Conferir pavimento, largura, quantidade e largura das faixas, sentido de circulação, limites de velocidade, canteiros e calçadas. Resolver divergências considerando a data, a precisão e a origem de cada informação.
     Resultado esperado: vias reconhecíveis e coerentes com as reais em toda a área atual do jogo, com materiais, larguras, faixas e sentidos correspondentes aos dados conferidos.
     Validação: testar inicialmente um trecho representativo e depois aplicar o processamento à região inteira. Conferir automaticamente a malha e inspecionar visualmente ruas e casos especiais. Registrar lacunas e estimativas; não considerar uma informação estimada como reprodução confirmada da realidade. Concluir pelo critério geral acima, após geração e validação das vias na região inteira e registro das limitações que dependerem de dados do usuário. A implementação e a validação do comportamento dos NPCs pertencem ao item próprio de circulação.
 
-    Andamento em 19/11/2026: camada de pavimento gerada nas 504 áreas, cruzando OSM, PBH e GeoContagem; materiais por categoria, larguras explícitas/estimadas, junções e recortes de canteiros implementados. Atualização de critério em 20/11/2026: ainda falta concluir a busca e o aproveitamento das fontes automáticas; as lacunas de pavimento, largura, faixas, pintura, calçadas e velocidades serão registradas, sem exigir comprovação de 100% delas para marcar a caixa. Detalhes e evidências em RELATORIO_RUAS.txt e TEST_RESULTS.md.
+    Concluído em 21/11/2026 pelo critério geral: pesquisa das fontes identificadas e automaticamente aproveitáveis, melhorias aplicadas nas 504 áreas e validação real do executável. Referências, cobertura, estimativas e dependências restantes em RELATORIO_RUAS.txt, TEST_RESULTS.md e Data/references/road_source_inventory.json. O X não declara fidelidade integral; demais tarefas permanecem desmarcadas.
 
 [ ] Com o OpenStreetMap utilizar "Pontes, túneis, escadas e caminhos" para melhorar as conexões entre as partes da cidade
     Dependências: traçado das ruas e terreno de referência. Esta tarefa constrói e conecta a infraestrutura física; não programa o comportamento dos NPCs.

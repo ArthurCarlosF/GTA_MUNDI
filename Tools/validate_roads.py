@@ -50,7 +50,7 @@ def validate(repair_winding=False):
         for part in road['parts']:
             assert part['to_m']>part['from_m']
             if part['surface_source']=='missing':assert part['surface']=='unknown'
-            if part['survey'] and part['survey']['surface']=='paved' and attributes['surface']=='unknown':assert part['surface']=='paved'
+            if part['survey'] and part['survey']['surface']=='paved' and attributes['surface']=='unknown':assert part['surface']=='paved' or part.get('photo_observation')
     report={'checks':dict(counts),'road_records':len(rules['roads']),'fidelity_complete':manifest['fidelity_complete'],
             'limitations':manifest['limitations']}
     write(ROOT/'Artifacts/road_validation.json',report)

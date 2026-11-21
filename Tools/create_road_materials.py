@@ -20,6 +20,9 @@ LIB.make_directory('/Game/Roads/Materials')
 SETTINGS={
  'Asphalt':('T_Ground_Gravel',16.,(.065,.07,.075),.23,.96,0.),
  'Concrete':('T_Concrete_Poured',.65,(.42,.40,.37),.42,.88,0.),
+ 'Curb':('T_Concrete_Poured',1.,(.68,.67,.62),.22,.94,0.),
+ 'Paint_White':('T_Concrete_Poured',1.,(.94,.94,.88),0.,.8,0.),
+ 'Paint_Yellow':('T_Concrete_Poured',1.,(.95,.66,.035),0.,.8,0.),
  'Gravel':('T_Ground_Gravel',2.,(.52,.45,.35),.65,.98,0.),
  'Dirt':('T_Ground_Gravel',3.,(.30,.16,.075),.13,.99,0.),
  'Unpaved':('T_Ground_Gravel',2.5,(.33,.24,.15),.25,.99,0.),

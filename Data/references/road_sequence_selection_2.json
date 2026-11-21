@@ -1,0 +1,15 @@
+{
+  "local_frames": 7713,
+  "selected_new_references": 431,
+  "exclusions": {
+    "spatially_redundant_with_reference_within_30m": 3589,
+    "already_reviewed": 210,
+    "no_current_eligible_osm_way": 117,
+    "gps_not_safely_associated_to_current_way": 2264,
+    "reserved_in_prior_review_batch": 828,
+    "bridge_tunnel_separate_item": 274
+  },
+  "selection_spacing_m": 30.0,
+  "partial_metadata_snapshot": false,
+  "meaning": "Spatial coverage sampling of dated imagery, not a claim of exhaustive frame-by-frame visual inspection. Nearby frames do not supply independent metric road surveys. Selected references still require visual review; no material/paint automatically inferred from spacing alone."
+}

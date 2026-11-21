@@ -81,6 +81,17 @@ AGeoWorldActor::AGeoWorldActor(){PrimaryActorTick.bCanEverTick=true;}
 bool AGeoWorldActor::Initialize(APlanetWorldState* InMode){
  Mode=InMode;TSharedPtr<FJsonObject> Manifest;if(!ReadJson(FPaths::ProjectDir()/TEXT("Data/generated/world.json"),Manifest))return false;
  Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Materials/M_World.M_World"));
+ TSharedPtr<FJsonObject> Observations;
+ if(ReadJson(FPaths::ProjectDir()/TEXT("Data/generated/road_observations.json"),Observations)){
+  const TArray<TSharedPtr<FJsonValue>>* Entries=nullptr;
+  if(Observations->TryGetArrayField(TEXT("speed_observations"),Entries))for(const auto& Value:*Entries){auto J=Value->AsObject();
+   const double Speed=J->GetNumberField(TEXT("maxspeed_kmh"));if(Speed>0&&Speed<=150){
+    FSpeedObservation O;O.GeoSpeed=FVector(J->GetNumberField(TEXT("lat")),J->GetNumberField(TEXT("lon")),Speed);
+    FString Provider,Date;J->TryGetStringField(TEXT("provider"),Provider);J->TryGetStringField(TEXT("date"),Date);
+    O.Reference=Provider==TEXT("KartaView historical speed sign")?TEXT("Foto ")+Date.Left(4)+TEXT(" (pos. est.)"):TEXT("Fiscaliz. proxima");SpeedObservations.Add(MoveTemp(O));
+   }
+  }
+ }
  for(const auto& Item:Manifest->GetArrayField(TEXT("tiles"))){auto J=Item->AsObject();FTile T;T.Id=J->GetStringField(TEXT("id"));T.File=J->GetStringField(TEXT("file"));J->TryGetStringField(TEXT("road_file"),T.RoadFile);T.Anchor=JsonVector(J->GetArrayField(TEXT("anchor")));T.Center=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Tiles.Add(T);}
  Landmarks=Manifest->GetArrayField(TEXT("landmarks"));TSharedPtr<FJsonObject> State;
  if(GetNetMode()!=NM_Client&&ReadJson(FPaths::ProjectSavedDir()/TEXT("game_state.json"),State))for(const auto& V:State->GetArrayField(TEXT("removed_buildings"))){Removed.Add(V->AsString());Mode->RecordRemoval(V->AsString());}
@@ -102,6 +113,19 @@ void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
  TSharedPtr<FJsonObject> RoadData;
  const bool HasRoadOverlay=!T.RoadFile.IsEmpty()&&ReadJson(FPaths::ProjectDir()/TEXT("Data/generated")/T.RoadFile,RoadData);
  if(!T.RoadFile.IsEmpty()&&!HasRoadOverlay)UE_LOG(LogTemp,Warning,TEXT("Road overlay unavailable for %s; preserving baseline roads"),*T.Id);
+ if(HasRoadOverlay){
+  const TArray<TSharedPtr<FJsonValue>>* Entries=nullptr;
+  if(RoadData->TryGetArrayField(TEXT("road_info"),Entries)){
+   TArray<FRoadInfo> Infos;
+   for(const auto& Value:*Entries){auto J=Value->AsObject();FRoadInfo Info;
+    Info.Name=J->GetStringField(TEXT("name"));Info.Direction=J->GetStringField(TEXT("direction"));Info.EstimatedDirection=J->GetBoolField(TEXT("direction_estimated"));
+    J->TryGetNumberField(TEXT("width_m"),Info.Width);J->TryGetNumberField(TEXT("maxspeed_kmh"),Info.Speed);double Count=0;J->TryGetNumberField(TEXT("lanes"),Count);Info.Lanes=int32(Count);
+    for(const auto& Point:J->GetArrayField(TEXT("points"))){const auto& P=Point->AsArray();Info.Points.Emplace(P[0]->AsNumber()*100.,-P[1]->AsNumber()*100.);}
+    if(Info.Points.Num()>1)Infos.Add(MoveTemp(Info));
+   }
+   RoadInfo.Add(T.Id,MoveTemp(Infos));
+  }
+ }
  {
   // Static tile layers share a material. Build them together so Chaos cooks collision once per tile.
   FGeoMeshData TileMesh;
@@ -152,10 +176,34 @@ void AGeoWorldActor::Tick(float dt){
  if(Nearest)LoadTile(*Nearest);
  TArray<FString> Evict;
  for(auto& Pair:Loaded){if(DistanceToPlayers(Pair.Value->GetActorLocation())>(StreamRadius+900)*100)Evict.Add(Pair.Key);}
- for(const FString& Id:Evict){if(auto Group=Buildings.Find(Id))for(auto& B:*Group)if(B.IsValid())B->Destroy();Buildings.Remove(Id);Loaded[Id]->Destroy();Loaded.Remove(Id);}
+ for(const FString& Id:Evict){if(auto Group=Buildings.Find(Id))for(auto& B:*Group)if(B.IsValid())B->Destroy();Buildings.Remove(Id);RoadInfo.Remove(Id);Loaded[Id]->Destroy();Loaded.Remove(Id);}
  if(GetNetMode()==NM_Standalone&&P.Size2D()>200000){FIntVector Shift(FMath::RoundToInt(P.X),FMath::RoundToInt(P.Y),0);GetWorld()->SetNewWorldOrigin(GetWorld()->OriginLocation+Shift);}
 }
 bool AGeoWorldActor::EnsureLoadedAt(FVector Position){double Best=TNumericLimits<double>::Max();const FTile* Nearest=nullptr;for(const FTile& Tile:Tiles){double Distance=FVector::DistSquared2D(Position+FVector(GetWorld()->OriginLocation),Tile.Center);if(Distance<Best){Best=Distance;Nearest=&Tile;}}if(!Nearest||Best>75000.*75000.)return false;LoadTile(*Nearest,true);return Loaded.Contains(Nearest->Id);}
+bool AGeoWorldActor::RoadAt(FVector Position,FString& Name,FString& Details) const {
+ const FRoadInfo* Best=nullptr;double DistanceSquared=3500.*3500.;
+ for(const auto& Pair:RoadInfo){auto Tile=Loaded.Find(Pair.Key);if(!Tile||!(*Tile)||FVector::DistSquared2D((*Tile)->GetActorLocation(),Position)>60000.*60000.)continue;
+  const FVector Local=(*Tile)->GetActorTransform().InverseTransformPosition(Position);const FVector2D P(Local.X,Local.Y);
+  for(const auto& Info:Pair.Value)for(int32 I=1;I<Info.Points.Num();++I){const FVector2D A=Info.Points[I-1],Delta=Info.Points[I]-A;
+   const double Denominator=Delta.SizeSquared();if(Denominator<.001)continue;
+   const double Along=FMath::Clamp(FVector2D::DotProduct(P-A,Delta)/Denominator,0.,1.);
+   const double D=FVector2D::DistSquared(P,A+Delta*Along);if(D<DistanceSquared){DistanceSquared=D;Best=&Info;}
+  }
+ }
+ if(!Best)return false;
+ const FString Street=Best->Name.IsEmpty()?TEXT("Via sem nome"):Best->Name;
+ Name=(FMath::Sqrt(DistanceSquared)<=Best->Width*50.+100.?TEXT("Via: "):TEXT("Proxima via: "))+Street.Left(78);
+ const FString Direction=Best->Direction==TEXT("both")?TEXT("Mao dupla"):Best->Direction==TEXT("unknown")?TEXT("Sentido nao informado"):TEXT("Mao unica");
+ const FString Lanes=Best->Lanes>0?FString::Printf(TEXT("%d faixa%s"),Best->Lanes,Best->Lanes==1?TEXT(""):TEXT("s")):TEXT("Faixas nao informadas");
+ const FString Speed=Best->Speed>0?FString::Printf(TEXT("Limite %.0f km/h"),Best->Speed):TEXT("Limite nao informado");
+ Details=FString::Printf(TEXT("%s%s | %s | %s"),*Direction,Best->EstimatedDirection?TEXT(" (estimado)"):TEXT(""),*Lanes,*Speed);
+ double Closest=2000.*2000.;const FSpeedObservation* Nearby=nullptr;
+ for(const auto& Observation:SpeedObservations){const auto& Geo=Observation.GeoSpeed;const FVector Point=Mode->FromGeo({Geo.X,Geo.Y,Mode->StartGeo.alt});const double D=FVector::DistSquared2D(Point,Position);
+  if(D<Closest){Closest=D;Nearby=&Observation;}
+ }
+ if(Nearby)Details+=FString::Printf(TEXT(" | %s: %.0f km/h"),*Nearby->Reference,Nearby->GeoSpeed.Z);
+ return true;
+}
 void AGeoWorldActor::ExpandWorld(double Meters){WorldRadius=FMath::Clamp(Meters,250.,25000.);}
 bool AGeoWorldActor::TeleportToLandmark(const FString& Name,APawn* TargetPawn){
  for(const auto& V:Landmarks){auto J=V->AsObject();if(J->GetStringField(TEXT("name")).Contains(Name,ESearchCase::IgnoreCase)){

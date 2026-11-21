@@ -1,0 +1,223 @@
+{
+  "unique_api_results": 254,
+  "reviewed": 1469,
+  "excluded": [
+    {
+      "photo_id": "559967090",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559602706",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559603198",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559800830",
+      "reason": "OSM way ID absent from current road extract; unsafe automatic association"
+    },
+    {
+      "photo_id": "558178042",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559603242",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559603414",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277868945",
+      "reason": "OSM way ID absent from current road extract; unsafe automatic association"
+    },
+    {
+      "photo_id": "558273722",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277850705",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277851089",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277846753",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277848585",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277858673",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559781442",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "560049062",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277839585",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277845849",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277849861",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277862845",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278014165",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278026117",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278596677",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278787585",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277844341",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277848473",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278013225",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278030421",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278798057",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278806469",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277851109",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278011993",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278030201",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278796905",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278803957",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "558312254",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559806338",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559946402",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1277852497",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278105009",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278796589",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "1278803005",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "558308650",
+      "reason": "outside current bbox"
+    },
+    {
+      "photo_id": "559950130",
+      "reason": "outside current bbox"
+    }
+  ],
+  "all_in_bbox_with_current_osm_way_reviewed": true,
+  "no_more_pages": true,
+  "scope": "Grid references plus spatial coverage selection from fully paginated discovered sequences. Not frame-by-frame visual inspection of all 7713 metadata records. Selection/exclusions in road_sequence_selection_1/2.json; thumbnails are internal references, not game textures.",
+  "original_grid_reviewed": 210,
+  "adopted_references": 1467,
+  "sequence_batches": [
+    {
+      "batch": 1,
+      "selected": 828,
+      "visually_reviewed": 828,
+      "adopted": 827,
+      "excluded": [
+        {
+          "photo_id": "559792282",
+          "index": 505,
+          "reason": "Photo shows private entrance/pedestrian access; mapped public road is not safely visible."
+        }
+      ],
+      "ledger": "road_sequence_review_1.json",
+      "ledger_sha256": "d8088cb0e9c171fc939d702caeab487e5376b70a8f57d1da478687f4a4011215"
+    },
+    {
+      "batch": 2,
+      "selected": 431,
+      "visually_reviewed": 431,
+      "adopted": 430,
+      "excluded": [
+        {
+          "photo_id": "560044394",
+          "index": 282,
+          "reason": "Bus fully occludes mapped road; no usable surface or paint evidence."
+        }
+      ],
+      "ledger": "road_sequence_review_2.json",
+      "ledger_sha256": "6dcf68a4561cccae5b9785dd1c9e39da12dbaeb24296ccc49e54d76655f9b65e"
+    }
+  ],
+  "sequence_spatial_coverage_review_complete": true,
+  "reviewed_utc": "2026-11-21T03:11:14.311816+00:00",
+  "photo_speed_sign_points": 52,
+  "categorized_speed_panels": 14
+}

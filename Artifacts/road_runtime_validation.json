@@ -1,46 +1,31 @@
 {
-  "validated_utc": "2026-11-20T02:22:50.683750+00:00",
+  "validated_utc": "2026-11-21T03:29:30.501059+00:00",
   "checks": {
-    "packaged_playable": {
-      "test": "GTA_MUNDI.PlayableSmoke",
-      "state": "Success",
-      "seconds": 23.767892837524414,
-      "report": "Saved\\PackagedTests\\20261119-231815-824\\Report\\index.json"
-    },
-    "world_persistence": {
-      "test": "GTA_MUNDI.WorldSmoke",
-      "state": "Success",
-      "seconds": 5.421854019165039,
-      "report": "Saved\\WorldTests\\20261119-162836-158\\Report\\index.json"
-    },
-    "editor_road_render": {
-      "test": "GTA_MUNDI.RoadSmoke",
-      "state": "Success",
-      "seconds": 43.93266677856445,
-      "report": "Saved/RoadTests/20261119-160631-417/Report/index.json"
-    },
     "packaged_road_render": {
-      "test": "GTA_MUNDI.RoadSmoke",
       "state": "Success",
-      "seconds": 44.001068115234375,
-      "report": "Saved\\RoadTests\\20261119-231849-431\\Report\\index.json"
+      "seconds": 81.6024398803711,
+      "report": "Saved/RoadTests/20261121-001940-984/Report/index.json",
+      "platform": "Windows"
+    },
+    "packaged_playable": {
+      "state": "Success",
+      "seconds": 24.265464782714844,
+      "report": "Saved/PackagedTests/20261121-002115-735/Report/index.json",
+      "platform": "Windows"
     },
     "packaged_minimap": {
-      "test": "GTA_MUNDI.MinimapSmoke",
       "state": "Success",
-      "seconds": 31.678586959838867,
-      "report": "Saved\\MinimapTests\\20261119-231946-006\\Report\\index.json"
+      "seconds": 32.719783782958984,
+      "report": "Saved/MinimapTests/20261121-002150-060/Report/index.json",
+      "platform": "Windows"
+    },
+    "world_persistence": {
+      "state": "Success",
+      "seconds": 4.5959320068359375,
+      "report": "Saved/WorldTests/20261121-002753-552/Report/index.json",
+      "platform": "WindowsEditor"
     }
   },
-  "capture": "Saved\\CharacterVisualTests\\20261119-232240-529\\Gameplay\\Saved\\Screenshots\\Windows\\HighresScreenshot00000.png",
-  "all_504_tiles_geometry_audited": true,
-  "all_streets_visually_surveyed": false,
-  "fidelity_complete": false,
-  "prior_failed_attempts": [
-    "Artifacts/road_playable_smoke.log",
-    "Artifacts/road_playable_retry.log"
-  ],
-  "note": "Static ground correction validated in packaged loopback network, unchanged playable tests, streaming/persistence, five rendered pavement categories and minimap rebasing. No FPS measurement or external Internet reachability claim.",
   "network": {
     "server_and_clients": {
       "server": "Success",
@@ -49,8 +34,32 @@
     },
     "build": "Windows distribution",
     "scope": "Actual encrypted Unreal UDP on loopback; no public Internet reachability claim",
-    "test_directory": "D:\\Projetos\\GTA_MUNDI\\Saved\\NetworkTests\\20261119-231726"
+    "test_directory": "D:\\Projetos\\GTA_MUNDI\\Saved\\NetworkTests\\20261121-002234"
   },
-  "static_geographic_ground_fix_validated": true,
-  "unit_tests": 9
+  "capture": "Saved/CharacterVisualTests/20261121-002312-839/Gameplay/Saved/Screenshots/Windows/HighresScreenshot00000.png",
+  "all_504_tiles_geometry_audited": true,
+  "all_streets_visually_surveyed": false,
+  "fidelity_complete": false,
+  "automatic_source_work_completed": true,
+  "source_inventory": "Data/references/road_source_inventory.json",
+  "unit_tests": 17,
+  "photo_references": 1467,
+  "benchmark": {
+    "scope": "Actual game process wall frame intervals, DirectX 11, after configurable wall-time warmup",
+    "warmup_seconds": 120,
+    "sample_count": 1320,
+    "average_fps": 59.991838924653784,
+    "p95_frame_ms": 16.993101686239243,
+    "max_frame_ms": 19.634298980236053,
+    "process_physical_memory_mib": 1012.09765625,
+    "loaded_tiles": 27,
+    "report": "Saved/VisualTests/20261121-002403-929/Saved/Diagnostics/runtime_benchmark.json",
+    "limitations": "Stationary initial scene, DirectX11, RX550, 1280x720, internal resolution75%, shadows/post-processing0. Not a traversal or maximum-quality benchmark."
+  },
+  "note": "Roads item only. Nine rendered categories and normal gameplay visually reviewed; network on this PC (loopback), external LAN/internet not validated. Terrain/building bytes and exact spawn preserved.",
+  "prior_failed_attempts": [
+    "Artifacts/road_playable_smoke.log",
+    "Artifacts/road_playable_retry.log"
+  ],
+  "unsupported_test_invocation": "Earlier -Packaged -WorldOnly rejected by wrapper before running; corrected editor WorldOnly passed. No rejected invocation counted as a successful game test."
 }

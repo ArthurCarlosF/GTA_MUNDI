@@ -58,6 +58,7 @@ public:
     Test->TestTrue(TEXT("Terrain shading normals face planetary sky"),FVector::DotProduct(Normal,-Mode->GravityAt(Position).GetSafeNormal())>.5);++TerrainChecks;
    }
    Test->TestTrue(TEXT("Terrain normals inspected in live procedural meshes"),TerrainChecks>0);
+   FString RoadName,RoadDetails;Test->TestTrue(TEXT("Mapped street information available at the player"),Mode->GeoWorld&&Mode->GeoWorld->RoadAt(C->GetActorLocation(),RoadName,RoadDetails)&&!RoadName.IsEmpty()&&!RoadDetails.IsEmpty());
    for(TActorIterator<APlanetPedestrian> It(W);It;++It)Pedestrians.Add(*It,FPedestrianSample{It->GetActorLocation(),It->WaypointsReached()});
    Test->TestTrue(TEXT("Mapped-route pedestrians spawned"),Pedestrians.Num()>0);
    Test->TestTrue(TEXT("Character aligned against radial gravity"),FVector::DotProduct(C->GetActorUpVector(),-Mode->GravityAt(C->GetActorLocation()).GetSafeNormal())>.99);

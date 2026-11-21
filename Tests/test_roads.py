@@ -5,11 +5,66 @@ sys.path.insert(0,str(ROOT/'Tools'))
 sys.path.insert(0,str(ROOT/'Dependencies/python'))
 from road_model import attributes,number,normalize_name,SurveyIndex
 from prepare_roads import Ground
-from shapely.geometry import Polygon,LineString
+from road_extensions import ExtensionIndex
+from road_photo_model import PhotoIndex,update_surface,paint_lines,speed_observations
+from shapely.geometry import Polygon,LineString,Point
 from shapely.strtree import STRtree
 import numpy as np
 
 class RoadsTests(unittest.TestCase):
+    def test_generic_photo_paving_only_resolves_an_unknown_surface(self):
+        photo={'photo_id':'x','way_id':'1','date':'2019-01-01','lat':0,'lon':0,'surface':'paved','scope':'local'}
+        road={'attributes':{'surface':'unknown'}};part={'surface':'unknown','surface_source':'missing','survey':None}
+        self.assertTrue(update_surface(road,part,photo));self.assertEqual(part['surface'],'paved')
+        part={'surface':'concrete','surface_source':'PBH','survey':None}
+        self.assertFalse(update_surface(road,part,photo));self.assertEqual(part['surface'],'concrete')
+    def test_historical_speed_sign_is_a_point_not_a_way_rule(self):
+        photo={'photo_id':'x','way_id':'1','date':'2019-01-01','lat':-20,'lon':-44,'speed_sign_kmh':50}
+        official={'provider':'PBH enforcement location','maxspeed_kmh':60}
+        points=speed_observations([official],[photo])
+        self.assertEqual(len(points),2);self.assertTrue(points[1]['position_estimated']);self.assertEqual(points[1]['date'],'2019-01-01')
+        self.assertEqual(speed_observations(points,[photo]),points)
+        self.assertEqual(speed_observations([official],[{**photo,'speed_sign_kmh':500}]),[official])
+    def test_photo_observation_is_local_and_same_way_only(self):
+        p=PhotoIndex.__new__(PhotoIndex);p.by_way={'way:1':[(Point(10,0),{'photo_id':'x'})]}
+        self.assertIsNotNone(p.match('way:1',LineString([(0,0),(20,0)])))
+        self.assertIsNone(p.match('way:2',LineString([(0,0),(20,0)])))
+        self.assertIsNone(p.match('way:1',LineString([(100,0),(120,0)])))
+    def test_photo_does_not_override_newer_or_explicit_surface(self):
+        photo={'photo_id':'x','way_id':'1','date':'2020-01-01','lat':0,'lon':0,'surface':'asphalt','scope':'local'}
+        road={'attributes':{'surface':'unknown'}}
+        part={'surface':'concrete','surface_source':'PBH','survey':{'survey_date':'2023-01-01'}}
+        self.assertFalse(update_surface(road,part,photo));self.assertEqual(part['surface'],'concrete')
+        part['survey']['survey_date']='2010-01-01';self.assertTrue(update_surface(road,part,photo));self.assertEqual(part['prior_surface'],'concrete')
+        road['attributes']['surface']='concrete';part['surface']='concrete';self.assertFalse(update_surface(road,part,photo))
+    def test_lane_paint_requires_photo_evidence_and_usable_lane_count(self):
+        line=LineString([(0,0),(30,0)])
+        self.assertFalse(paint_lines(line,6,2,'forward',None))
+        self.assertFalse(paint_lines(line,6,None,'forward',{'white_dashed_visible':True}))
+        self.assertFalse(paint_lines(line,6,2,'forward',{'white_dashed_visible':True},True))
+        self.assertTrue(paint_lines(line,6,2,'forward',{'white_dashed_visible':True}))
+    def test_directed_roads_do_not_merge_opposite_carriageways(self):
+        s=ExtensionIndex.__new__(ExtensionIndex)
+        s.flow=[LineString([(0,0),(20,0)]),LineString([(20,4),(0,4)])]
+        s.flow_records=[{'name':'MAIN','source_id':'1'},{'name':'MAIN','source_id':'2'}];s.flow_tree=STRtree(s.flow)
+        self.assertIsNone(s.direction(LineString([(0,0),(20,0)]),'Main'))
+        s.flow[1]=LineString([(20,.2),(0,.2)]);s.flow_tree=STRtree(s.flow)
+        self.assertEqual(s.direction(LineString([(0,0),(20,0)]),'Main')['direction'],'both')
+        self.assertIsNone(s.direction(LineString([(10,-10),(10,10)]),'Main'))
+    def test_mixed_lane_styles_do_not_become_all_dashed(self):
+        line=LineString([(0,0),(30,0)])
+        self.assertFalse(paint_lines(line,9,3,'forward',{'white_dashed_visible':True,'mixed_white_lane_styles':True}))
+        single=paint_lines(line,6,2,'both',{'yellow_center_single_visible':True})
+        self.assertEqual(len(single),1);self.assertAlmostEqual(single[0][0].area,3.6)
+        self.assertFalse(paint_lines(line,6,2,'forward',{'yellow_center_single_visible':True}))
+    def test_curbs_derive_width_and_offset_with_provenance(self):
+        s=ExtensionIndex.__new__(ExtensionIndex)
+        s.curbs=[LineString([(-4,-5),(-4,45)]),LineString([(2,-5),(2,45)])]
+        s.curb_sources=[{'provider':'survey','source_id':'1','surface':'paved'},{'provider':'survey','source_id':'2','surface':'paved'}];s.curb_tree=STRtree(s.curbs)
+        result=s.width(LineString([(0,0),(0,40)]));self.assertEqual(result['width_m'],6);self.assertEqual(result['center_offset_m'],1)
+        self.assertTrue(result['estimated']);self.assertEqual(result['surface'],'paved');self.assertEqual(len(result['sources']),4)
+        s.curb_sources[1]['surface']=None
+        self.assertIsNone(s.width(LineString([(0,0),(0,40)]))['surface'])
     def test_attributes_keep_missing_data_explicit(self):
         a=attributes({'highway':'residential'})
         self.assertEqual(a['surface'],'unknown');self.assertIsNone(a['lanes']);self.assertIsNone(a['maxspeed_kmh'])
@@ -64,4 +119,4 @@ class RoadsTests(unittest.TestCase):
         s=g.section(polygon,'unknown');v=np.asarray(s['vertices'])
         for t in v[np.asarray(s['indices']).reshape(-1,3),:2]:
             a,b=t[1]-t[0],t[2]-t[0]
-            self.assertGreater(abs(a[0]*b[1]-a[1]*b[0]),1e-8)
+            self.assertLess(a[0]*b[1]-a[1]*b[0],-1e-8)
