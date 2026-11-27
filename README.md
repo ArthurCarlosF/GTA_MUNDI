@@ -67,3 +67,8 @@ Para preparar a camada municipal de Contagem, execute `python Tools/fetch_contag
 O modo online e o servidor neste PC são documentados em `NETWORK.md`. Para reconstruir o launcher e o serviço de contas independentes do Python do jogador, use `Tools/Network/build_launchers.ps1`. Leia `TEST_RESULTS.md` para distinguir verificações concluídas de testes pendentes.
 
 A documentação de reprodução das camadas está em `método de expansão/00 - LEIA PRIMEIRO.txt`. O arquivo `24 - Ordem de reaplicação para expandir.txt` descreve a sequência e as adaptações necessárias: o expansor atual ainda não reaplica sozinho todas as melhorias do mapa.
+
+
+## Checkpoint de desenvolvimento —27/11/2026
+
+Pontes, túneis, escadas e caminhos estão em desenvolvimento. A nova camada NÃO está aprovada para distribuição: há conflitos no ajuste conjunto das alturas e a última geração ficou parcial. O pacote Windows local anterior permanece preservado. O repositório contém código e documentação do trabalho em andamento; Engine, brutos, mapas gerados, executáveis e contas de jogadores não fazem parte do Git. Para retomar com segurança, ler o último checkpoint de PROGRESS.md e o método27 na pasta método de expansão. Não instalar o overlay parcial nem interpretar uma auditoria antiga como aprovação dos arquivos novos.

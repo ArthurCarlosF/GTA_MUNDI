@@ -343,3 +343,10 @@ D:\Projetos\GTA_MUNDI\Data\references\protagonist_sources.json
 D:\Projetos\GTA_MUNDI\Data\osm_provenance.json
 D:\Projetos\GTA_MUNDI\Data\dem_provenance.json
 D:\Projetos\GTA_MUNDI\CREDITS.md
+
+
+COMPLEMENTO DE CONEXÕES —27/11/2026, TRABALHO EM ANDAMENTO
+Acervo cartográfico público PBH2015 (MDT/MDS,curvas,DWG,chave):https://prefeitura.pbh.gov.br/bhgeo/acervo-cartografico
+Malha viária GeoContagem:https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer
+Marcos altimétricos:https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Planialtimetria_Publico/FeatureServer/1
+Manifestos locais/hashes e restrições de interpretação no método27. Fontes ainda não consideradas esgotadas.

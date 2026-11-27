@@ -1,0 +1,2108 @@
+{
+  "bbox": [
+    -44.095,
+    -20.045,
+    -43.99,
+    -19.93
+  ],
+  "sources": [
+    {
+      "key": "cg_stairs",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer/4",
+      "count": 361,
+      "sha256": "5184e2f887a68498767e1cd7e8a469fcfdef9235a668d63f9bd6539160d43ea1",
+      "license": "Municipal open data catalogue CC BY4.0",
+      "hasZ": false
+    },
+    {
+      "key": "cg_viaducts",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer/5",
+      "count": 35,
+      "sha256": "6b31ec6a28527fe1e6f582b46d7922f1e7a322e952382fb270fd9d43cd2d06c0",
+      "license": "Municipal open data catalogue CC BY4.0",
+      "hasZ": false
+    },
+    {
+      "key": "cg_tunnels",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer/6",
+      "count": 8,
+      "sha256": "416bc1297282d14b067db1e10c983769b05d791dba008ea1a959f2c90ace7e17",
+      "license": "Municipal open data catalogue CC BY4.0",
+      "hasZ": false
+    },
+    {
+      "key": "cg_bridges",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Malha_Viaria_Publico/FeatureServer/7",
+      "count": 19,
+      "sha256": "6a3147e150aeea3eda863c63f963990a14a8af9a5b9a36bb66894d0d240eb53b",
+      "license": "Municipal open data catalogue CC BY4.0",
+      "hasZ": false
+    },
+    {
+      "key": "cg_benchmarks",
+      "url": "https://geoprocessamento.contagem.mg.gov.br/arcgis/rest/services/SIGM_BD_Publico/Planialtimetria_Publico/FeatureServer/1",
+      "count": 5,
+      "sha256": "53163a75435fc1b9d558ae2323a55ec4238623067dc100ec96b24aca9ea9039e",
+      "license": "Municipal open data catalogue CC BY4.0",
+      "hasZ": false
+    },
+    {
+      "key": "pbh_structures",
+      "url": "https://ckan.pbh.gov.br/dataset/1b210651-d02a-47ed-a670-25bff488f20a/resource/8bf1ca32-bbcc-4dff-bf1a-2b3f962692a9/download/20261103_logradouro_obra_de_arte.csv",
+      "license": "Creative Commons Atribuição",
+      "resource": "20261103_logradouro_obra_de_arte",
+      "sha256": "71d3c25a5ec40661a631ed33b97d5a8a41b2661177798f7e720ca9550727c562",
+      "bytes": 235302
+    },
+    {
+      "key": "pbh_contours_5m",
+      "url": "https://ckan.pbh.gov.br/dataset/a8a50e2e-9af9-4cf4-bebf-5a5b16dc0e10/resource/61cca833-a146-41ea-b8eb-0c63f927c8cd/download/curva_de_nivel_5m.json",
+      "license": "Creative Commons Attribution",
+      "resource": "20221101_curva_de_nivel_5m",
+      "sha256": "388c7aa6b27ccd308572ddda5f3c89ec40a431d8052c836f700db27cfbb0f016",
+      "bytes": 234566146
+    }
+  ],
+  "checkpoint_utc": "2026-11-27T04:08:32.647068+00:00",
+  "development_in_progress": true,
+  "automatic_sources_exhausted": false,
+  "cartographic_archive": "https://prefeitura.pbh.gov.br/bhgeo/acervo-cartografico",
+  "lidar_manifests": [
+    {
+      "kind": "ground_mdt_2015",
+      "source_folder": "https://drive.google.com/embeddedfolderview?id=1lCNzaPZjPoSdYhwUyZ5ABKvs381ExpHn",
+      "selected_files": 67,
+      "files_downloaded": 67,
+      "errors": [],
+      "manifest_sha256": "6b8810cc598ca77ffcbd1a3f08f65f710163bb57a86878b42dacf042cc465936",
+      "files": [
+        {
+          "name": "MDT_4243.xyz",
+          "sha256": "eae4aeaa25ee27a572b7e2c0163a3a0e4752ac656619a46634bd4fcb9e118926",
+          "bytes": 628352,
+          "bounds_min": [
+            598450.546,
+            7789053.228,
+            935.847
+          ],
+          "bounds_max": [
+            598799.988,
+            7789999.991,
+            990.144
+          ]
+        },
+        {
+          "name": "MDT_4244.xyz",
+          "sha256": "8dc6a4145a392e25a50b99ad9e1acc9b9e98380cce0e8eb07e17ce61d992a3bd",
+          "bytes": 2356928,
+          "bounds_min": [
+            597998.343,
+            7790000.0,
+            948.622
+          ],
+          "bounds_max": [
+            598799.998,
+            7790999.998,
+            997.435
+          ]
+        },
+        {
+          "name": "MDT_4245.xyz",
+          "sha256": "51082c640d46bee26517608cb7b85a536cd4197ec3f54001343894fb3f3d02e9",
+          "bytes": 466592,
+          "bounds_min": [
+            598013.605,
+            7791000.008,
+            974.32
+          ],
+          "bounds_max": [
+            598799.898,
+            7791164.212,
+            997.7
+          ]
+        },
+        {
+          "name": "MDT_4341.xyz",
+          "sha256": "9f815e96425edfb3c5b872c7bcff3064e3a8149ef3abc650cad26263f4a07f4b",
+          "bytes": 490479,
+          "bounds_min": [
+            599820.903,
+            7787523.833,
+            1024.307
+          ],
+          "bounds_max": [
+            599999.998,
+            7787999.996,
+            1056.434
+          ]
+        },
+        {
+          "name": "MDT_4342.xyz",
+          "sha256": "d7e8658398852a2ad80dbb35fa227cf1fbcbffa037eef442fc85cac0c28137b8",
+          "bytes": 6160658,
+          "bounds_min": [
+            598800.044,
+            7788000.006,
+            944.964
+          ],
+          "bounds_max": [
+            599999.999,
+            7788999.997,
+            1044.766
+          ]
+        },
+        {
+          "name": "MDT_4343.xyz",
+          "sha256": "dca1471d01a1d23d8635f9cc34240f76fe022b5bf2aa709fc1c4ed1cf63746bd",
+          "bytes": 7656800,
+          "bounds_min": [
+            598800.002,
+            7789000.003,
+            933.825
+          ],
+          "bounds_max": [
+            599999.999,
+            7789999.999,
+            998.407
+          ]
+        },
+        {
+          "name": "MDT_4344.xyz",
+          "sha256": "0f195535bce750f84c62bbc4ab08efab4aa1ad6327d83d4152fac0647d6ebf2b",
+          "bytes": 7492929,
+          "bounds_min": [
+            598800.009,
+            7790000.004,
+            931.454
+          ],
+          "bounds_max": [
+            599999.983,
+            7790999.997,
+            1018.877
+          ]
+        },
+        {
+          "name": "MDT_4345.xyz",
+          "sha256": "3c02879147ea7c63e1ac7bed00b0e0f03b9bba432ab4dd2c14a73d5ecdf7b8ed",
+          "bytes": 1336258,
+          "bounds_min": [
+            598800.048,
+            7791000.005,
+            950.007
+          ],
+          "bounds_max": [
+            599953.369,
+            7791260.594,
+            1006.76
+          ]
+        },
+        {
+          "name": "MDT_4439.xyz",
+          "sha256": "fc2354c3f5f2a517a62ab17edb9453cfe595db97b2575581eed4396c3f9efcc0",
+          "bytes": 511500,
+          "bounds_min": [
+            600686.901,
+            7785745.805,
+            1000.139
+          ],
+          "bounds_max": [
+            601199.976,
+            7785999.993,
+            1053.932
+          ]
+        },
+        {
+          "name": "MDT_4440.xyz",
+          "sha256": "e08d7676165a9295de34b3523add3eb5f83b5cd5aeaaa4685784041c0c4a7d57",
+          "bytes": 10276603,
+          "bounds_min": [
+            600311.035,
+            7786000.01,
+            955.724
+          ],
+          "bounds_max": [
+            601199.999,
+            7786999.998,
+            1052.218
+          ]
+        },
+        {
+          "name": "MDT_4441.xyz",
+          "sha256": "e88329da9a1c5b5b3010f6b2b9d2bb0a93fcd7147b4c92f9bab8058d52dfd9d8",
+          "bytes": 16018975,
+          "bounds_min": [
+            600000.0,
+            7787000.008,
+            943.601
+          ],
+          "bounds_max": [
+            601199.997,
+            7787999.997,
+            1041.479
+          ]
+        },
+        {
+          "name": "MDT_4442.xyz",
+          "sha256": "8c72d90d09bdcb33b8abc0430e2ddf62e269264c53ce487b0b53299602b16057",
+          "bytes": 22946572,
+          "bounds_min": [
+            600000.004,
+            7788000.0,
+            931.561
+          ],
+          "bounds_max": [
+            601199.999,
+            7788999.993,
+            1032.567
+          ]
+        },
+        {
+          "name": "MDT_4443.xyz",
+          "sha256": "58e9d34ad75dbed88fefdfc157ed868d9f19a3dee1e0737797a8f57078e3c515",
+          "bytes": 23227040,
+          "bounds_min": [
+            600000.002,
+            7789000.004,
+            923.063
+          ],
+          "bounds_max": [
+            601199.996,
+            7789999.998,
+            997.782
+          ]
+        },
+        {
+          "name": "MDT_4444.xyz",
+          "sha256": "6e83b3b3585d1b6bd79a83d5231257c5974d94780df887c805ea59c10355d1a9",
+          "bytes": 8258016,
+          "bounds_min": [
+            600000.002,
+            7790000.0,
+            926.483
+          ],
+          "bounds_max": [
+            601199.991,
+            7790857.496,
+            984.614
+          ]
+        },
+        {
+          "name": "MDT_4538.xyz",
+          "sha256": "ad7da3cea198fdc3c991f6e794eff3c7db9b70d60c9b17c191a41c76a87d131f",
+          "bytes": 2733753,
+          "bounds_min": [
+            601781.762,
+            7784468.597,
+            1055.094
+          ],
+          "bounds_max": [
+            602399.999,
+            7784999.991,
+            1216.084
+          ]
+        },
+        {
+          "name": "MDT_4539.xyz",
+          "sha256": "8880a82eac6183103a9fa0b9b2b0a2dfb8fc480216f355e46e7cf8430fb97d6a",
+          "bytes": 9581929,
+          "bounds_min": [
+            601200.023,
+            7785000.002,
+            982.385
+          ],
+          "bounds_max": [
+            602399.996,
+            7785999.998,
+            1150.751
+          ]
+        },
+        {
+          "name": "MDT_4540.xyz",
+          "sha256": "b2baf5a4f90b6da87c10df4a287a81898840a0be12268296d1004f53a9dbcba2",
+          "bytes": 9988164,
+          "bounds_min": [
+            601200.01,
+            7786000.002,
+            962.782
+          ],
+          "bounds_max": [
+            602399.999,
+            7786999.997,
+            1054.546
+          ]
+        },
+        {
+          "name": "MDT_4541.xyz",
+          "sha256": "a551d247877aca1d45425553a4371c95f790245320df13213578b0dfb873c66f",
+          "bytes": 13247042,
+          "bounds_min": [
+            601200.001,
+            7787000.002,
+            947.245
+          ],
+          "bounds_max": [
+            602399.999,
+            7787999.995,
+            1036.462
+          ]
+        },
+        {
+          "name": "MDT_4542.xyz",
+          "sha256": "fdf1bc12157d01a65dd7d224bbb726f87e2303658e0043af771a7490c452221d",
+          "bytes": 11858102,
+          "bounds_min": [
+            601200.005,
+            7788000.0,
+            932.98
+          ],
+          "bounds_max": [
+            602399.995,
+            7788999.994,
+            1025.926
+          ]
+        },
+        {
+          "name": "MDT_4543.xyz",
+          "sha256": "7efd93b4fe71405dd6be5f8d20d73aba081d864d3e0da7915787eba49b8e15c2",
+          "bytes": 8974783,
+          "bounds_min": [
+            601200.004,
+            7789000.0,
+            931.641
+          ],
+          "bounds_max": [
+            602399.999,
+            7789999.993,
+            1053.527
+          ]
+        },
+        {
+          "name": "MDT_4544.xyz",
+          "sha256": "dabce8bbed8db42b851559ea8aea0e80b37a328a841a8f34bd70860e7835c791",
+          "bytes": 8801534,
+          "bounds_min": [
+            601200.018,
+            7790000.006,
+            918.233
+          ],
+          "bounds_max": [
+            602399.995,
+            7790999.998,
+            1008.342
+          ]
+        },
+        {
+          "name": "MDT_4545.xyz",
+          "sha256": "bba4dcd195cd724cd0480a4bb169430fa1b119226a18c1caa335846999418b7c",
+          "bytes": 1221728,
+          "bounds_min": [
+            601690.251,
+            7791000.003,
+            915.052
+          ],
+          "bounds_max": [
+            602399.972,
+            7791362.093,
+            930.928
+          ]
+        },
+        {
+          "name": "MDT_4548.xyz",
+          "sha256": "f549b265051287550a06fdf0460affaf209edac52ec45e06559b9414a42c0f9d",
+          "bytes": 3760576,
+          "bounds_min": [
+            601714.609,
+            7794231.407,
+            886.529
+          ],
+          "bounds_max": [
+            602399.992,
+            7794999.998,
+            934.8
+          ]
+        },
+        {
+          "name": "MDT_4549.xyz",
+          "sha256": "a1cf7aa71f1b8c9a3b1afd286297e300dee888bf19866dac7e4b38d9c9668a3a",
+          "bytes": 7550464,
+          "bounds_min": [
+            601569.789,
+            7795000.002,
+            892.943
+          ],
+          "bounds_max": [
+            602399.999,
+            7795999.993,
+            961.998
+          ]
+        },
+        {
+          "name": "MDT_4550.xyz",
+          "sha256": "2ac7697ad9afa048684488be0a83c1a43d359c1bac93d212a5bb44c5d377a5e8",
+          "bytes": 3055424,
+          "bounds_min": [
+            601972.987,
+            7796000.01,
+            915.854
+          ],
+          "bounds_max": [
+            602399.994,
+            7796999.994,
+            975.668
+          ]
+        },
+        {
+          "name": "MDT_4637.xyz",
+          "sha256": "9c516f42d67a4ab17c801843d693b62ee160426f93e0437eada84436aa176431",
+          "bytes": 4636533,
+          "bounds_min": [
+            602962.035,
+            7783000.008,
+            1231.095
+          ],
+          "bounds_max": [
+            603599.994,
+            7783999.999,
+            1441.82
+          ]
+        },
+        {
+          "name": "MDT_4638.xyz",
+          "sha256": "3c02df6287a890443eb42cdb27c94cf14967de7630a097b27967e0e00d594024",
+          "bytes": 14917089,
+          "bounds_min": [
+            602400.002,
+            7784000.007,
+            1151.086
+          ],
+          "bounds_max": [
+            603599.995,
+            7784999.999,
+            1283.008
+          ]
+        },
+        {
+          "name": "MDT_4639.xyz",
+          "sha256": "ee244a1774b0d2f3439508f908b5861514f4a0fbec87f8e941f462efa13434ea",
+          "bytes": 17215440,
+          "bounds_min": [
+            602400.001,
+            7785000.001,
+            1012.254
+          ],
+          "bounds_max": [
+            603599.999,
+            7785999.991,
+            1232.296
+          ]
+        },
+        {
+          "name": "MDT_4640.xyz",
+          "sha256": "d277e1e1ab43633962db7557d361f5ef2c6b9ac9eb0a4015d573a5d03ecb4cdd",
+          "bytes": 16637025,
+          "bounds_min": [
+            602400.002,
+            7786000.0,
+            964.794
+          ],
+          "bounds_max": [
+            603599.998,
+            7786999.999,
+            1134.483
+          ]
+        },
+        {
+          "name": "MDT_4641.xyz",
+          "sha256": "051d1266a28181d869d8b71e0312f300842d885c592be57e19b6f551ad2af8f8",
+          "bytes": 11041231,
+          "bounds_min": [
+            602400.0,
+            7787000.001,
+            952.318
+          ],
+          "bounds_max": [
+            603599.993,
+            7787999.999,
+            1034.693
+          ]
+        },
+        {
+          "name": "MDT_4642.xyz",
+          "sha256": "684227f97ad215d4890c006fda9a887fa8db96336671b0f309b1ddd74c4c600c",
+          "bytes": 8470848,
+          "bounds_min": [
+            602400.0,
+            7788000.007,
+            957.105
+          ],
+          "bounds_max": [
+            603599.986,
+            7788999.997,
+            1055.609
+          ]
+        },
+        {
+          "name": "MDT_4643.xyz",
+          "sha256": "07da562de70b898c0c9da88b646923c19161fe07f5c03a6d5f09c44409a4a5bd",
+          "bytes": 9694267,
+          "bounds_min": [
+            602400.003,
+            7789000.0,
+            935.767
+          ],
+          "bounds_max": [
+            603599.997,
+            7789999.996,
+            1026.237
+          ]
+        },
+        {
+          "name": "MDT_4644.xyz",
+          "sha256": "b0253e3881207ca32219441f7a7551b750b96704580a3aa662af0f68220b9c94",
+          "bytes": 8019116,
+          "bounds_min": [
+            602400.009,
+            7790000.007,
+            917.741
+          ],
+          "bounds_max": [
+            603599.999,
+            7790999.998,
+            1046.81
+          ]
+        },
+        {
+          "name": "MDT_4645.xyz",
+          "sha256": "a522d8dd460a67e2593dbffc5752065642c9c1f5abdfdf17f03b058b8de47483",
+          "bytes": 5924896,
+          "bounds_min": [
+            602400.003,
+            7791000.017,
+            903.221
+          ],
+          "bounds_max": [
+            603599.997,
+            7791999.992,
+            938.096
+          ]
+        },
+        {
+          "name": "MDT_4646.xyz",
+          "sha256": "1a9d31cd4b9df83439662daf3ae720c5aab3b4ffcb549727626f2bf5a549daf1",
+          "bytes": 3522112,
+          "bounds_min": [
+            603069.064,
+            7792000.01,
+            896.397
+          ],
+          "bounds_max": [
+            603600.458,
+            7792999.999,
+            934.694
+          ]
+        },
+        {
+          "name": "MDT_4647.xyz",
+          "sha256": "b2bf169e23a2bc3c1c6a27ca457eaa5b1f4aa88738b6ada130600f4b8ec1795e",
+          "bytes": 3495296,
+          "bounds_min": [
+            602979.085,
+            7793000.005,
+            878.085
+          ],
+          "bounds_max": [
+            603599.999,
+            7793999.995,
+            915.071
+          ]
+        },
+        {
+          "name": "MDT_4648.xyz",
+          "sha256": "cc7e4db5a56eb58a6e0fe42116c282aeff6ea1ea4bec0bffa7c6308c58180e0b",
+          "bytes": 10018528,
+          "bounds_min": [
+            602399.788,
+            7794000.002,
+            882.195
+          ],
+          "bounds_max": [
+            603600.85,
+            7795000.06,
+            987.177
+          ]
+        },
+        {
+          "name": "MDT_4649.xyz",
+          "sha256": "4f15d1d48d325b14037f1f6e99435635e0a682d304313d083499d0aa34dffca5",
+          "bytes": 12450976,
+          "bounds_min": [
+            602400.0,
+            7795000.001,
+            890.214
+          ],
+          "bounds_max": [
+            603599.996,
+            7795999.995,
+            983.787
+          ]
+        },
+        {
+          "name": "MDT_4650.xyz",
+          "sha256": "4fa799dcaa13fddd7aa8ffac4d9849abda1e458828a35d52945f4be15016392d",
+          "bytes": 14302656,
+          "bounds_min": [
+            602400.015,
+            7796000.002,
+            875.829
+          ],
+          "bounds_max": [
+            603599.996,
+            7796999.995,
+            982.297
+          ]
+        },
+        {
+          "name": "MDT_4737.xyz",
+          "sha256": "7b575c3288cbfe3fb4b689ecfafd1441673ff2b332333a325fcbeb6c68382b20",
+          "bytes": 18803400,
+          "bounds_min": [
+            603600.0,
+            7783000.004,
+            1235.635
+          ],
+          "bounds_max": [
+            604799.996,
+            7783999.999,
+            1489.33
+          ]
+        },
+        {
+          "name": "MDT_4738.xyz",
+          "sha256": "fdf509d14a351eb3d4bce1f19822623f6c652959227a4fe41f76e206ddcd2c9d",
+          "bytes": 18741492,
+          "bounds_min": [
+            603600.001,
+            7784000.0,
+            1114.739
+          ],
+          "bounds_max": [
+            604799.996,
+            7784999.992,
+            1433.745
+          ]
+        },
+        {
+          "name": "MDT_4739.xyz",
+          "sha256": "d94d8932c4805591fd6bb2abbfac4418fefc96389ce1d0f07686e47d65e1e853",
+          "bytes": 11671902,
+          "bounds_min": [
+            603600.002,
+            7785000.006,
+            1061.031
+          ],
+          "bounds_max": [
+            604799.996,
+            7785999.993,
+            1195.46
+          ]
+        },
+        {
+          "name": "MDT_4740.xyz",
+          "sha256": "aede80701187f42cb1152d02b15c104bb58cdc2df53316d0e38396694637b6fd",
+          "bytes": 14449875,
+          "bounds_min": [
+            603600.0,
+            7786000.001,
+            1006.114
+          ],
+          "bounds_max": [
+            604799.999,
+            7786999.993,
+            1161.808
+          ]
+        },
+        {
+          "name": "MDT_4741.xyz",
+          "sha256": "5b9afbe7e9a114cf6f14d7bf8b19f50f1004c17569f8dab5fe339026c1e27b74",
+          "bytes": 9134254,
+          "bounds_min": [
+            603600.001,
+            7787000.005,
+            964.957
+          ],
+          "bounds_max": [
+            604799.999,
+            7787999.997,
+            1091.246
+          ]
+        },
+        {
+          "name": "MDT_4742.xyz",
+          "sha256": "801af500eca874be218510fe98f3d8c9a6b689d939f7a52855a2f54187506856",
+          "bytes": 10090214,
+          "bounds_min": [
+            603600.003,
+            7788000.001,
+            947.137
+          ],
+          "bounds_max": [
+            604799.997,
+            7788999.998,
+            1030.217
+          ]
+        },
+        {
+          "name": "MDT_4743.xyz",
+          "sha256": "2ec8c1191f1396d416d27ebdb7a3e6966824cfc73d0492d4d0856210c4c55071",
+          "bytes": 8043344,
+          "bounds_min": [
+            603600.003,
+            7789000.0,
+            934.039
+          ],
+          "bounds_max": [
+            604799.999,
+            7789999.999,
+            1027.457
+          ]
+        },
+        {
+          "name": "MDT_4744.xyz",
+          "sha256": "a1dff857db24a0b40d759b930770605838a374c3028b9966d549c0cf7049e18c",
+          "bytes": 12284825,
+          "bounds_min": [
+            603600.0,
+            7790000.001,
+            925.776
+          ],
+          "bounds_max": [
+            604799.999,
+            7790999.999,
+            1046.096
+          ]
+        },
+        {
+          "name": "MDT_4745.xyz",
+          "sha256": "dfcba1d75cde0cd183ca60925b126470f1e8b8c7b89252b8ad636dfd2269d08e",
+          "bytes": 15784832,
+          "bounds_min": [
+            603600.004,
+            7791000.0,
+            888.73
+          ],
+          "bounds_max": [
+            604799.987,
+            7791999.999,
+            1022.903
+          ]
+        },
+        {
+          "name": "MDT_4746.xyz",
+          "sha256": "a7fae09de0508bea909de014aa5d216999f461e7e852c4fb0abafc6e5d576a92",
+          "bytes": 12309440,
+          "bounds_min": [
+            603600.005,
+            7792000.001,
+            869.943
+          ],
+          "bounds_max": [
+            604799.997,
+            7792999.998,
+            963.812
+          ]
+        },
+        {
+          "name": "MDT_4747.xyz",
+          "sha256": "da0ccf4b2e5e5bd94d26691080b82a54f9c50ac6a28bd06d13a2ea2932e0071c",
+          "bytes": 23642816,
+          "bounds_min": [
+            603600.004,
+            7793000.002,
+            875.328
+          ],
+          "bounds_max": [
+            604799.995,
+            7793999.997,
+            955.867
+          ]
+        },
+        {
+          "name": "MDT_4748.xyz",
+          "sha256": "62648a96be3e6aee7812418cc2269990019de0d338608b7cf6698d93ec02769c",
+          "bytes": 10021056,
+          "bounds_min": [
+            603600.006,
+            7794000.001,
+            875.86
+          ],
+          "bounds_max": [
+            604799.999,
+            7794999.997,
+            951.109
+          ]
+        },
+        {
+          "name": "MDT_4749.xyz",
+          "sha256": "ad9b01ee7253c5a5a3f88f482b78585953e8d920c755e160caba232e7022a240",
+          "bytes": 20224896,
+          "bounds_min": [
+            603600.015,
+            7794999.809,
+            871.474
+          ],
+          "bounds_max": [
+            604799.999,
+            7795999.996,
+            955.408
+          ]
+        },
+        {
+          "name": "MDT_4750.xyz",
+          "sha256": "d77dcd30d21e29f51d4839693dcf57ffdbee2bf05c6521cc2476b2336c4801e6",
+          "bytes": 20448288,
+          "bounds_min": [
+            603600.005,
+            7796000.011,
+            872.213
+          ],
+          "bounds_max": [
+            604799.998,
+            7796999.993,
+            943.481
+          ]
+        },
+        {
+          "name": "MDT_4837.xyz",
+          "sha256": "e721e9f2a38c466007adfc033185764bb2d6a9174ea622c2fe24f14f5d7e1a44",
+          "bytes": 1276473,
+          "bounds_min": [
+            604800.0,
+            7783013.682,
+            1416.268
+          ],
+          "bounds_max": [
+            605010.619,
+            7783999.959,
+            1507.014
+          ]
+        },
+        {
+          "name": "MDT_4838.xyz",
+          "sha256": "be685ab575e5bbadac6b033b569dca6112d6a516c9b33f8752256b4e4395dc0f",
+          "bytes": 7162419,
+          "bounds_min": [
+            604800.002,
+            7784000.001,
+            1149.916
+          ],
+          "bounds_max": [
+            605664.109,
+            7784999.998,
+            1432.829
+          ]
+        },
+        {
+          "name": "MDT_4839.xyz",
+          "sha256": "dbd7c4b79a93b24641a3cf15a071cb970af3fd504857a62e4b865695c506ae28",
+          "bytes": 18952395,
+          "bounds_min": [
+            604800.0,
+            7785000.0,
+            1094.86
+          ],
+          "bounds_max": [
+            605999.996,
+            7785999.997,
+            1366.143
+          ]
+        },
+        {
+          "name": "MDT_4840.xyz",
+          "sha256": "2cf962602cc2b41cd7ed33efc485d08545cacde168a874defba0a1c60bf229ba",
+          "bytes": 10278048,
+          "bounds_min": [
+            604800.001,
+            7786000.003,
+            1027.749
+          ],
+          "bounds_max": [
+            605999.998,
+            7786999.999,
+            1325.776
+          ]
+        },
+        {
+          "name": "MDT_4841.xyz",
+          "sha256": "06812a62c4abbb0a9acda4a8e89589338278dd868d1b2e36306c777d09599389",
+          "bytes": 15858682,
+          "bounds_min": [
+            604800.0,
+            7787000.007,
+            998.862
+          ],
+          "bounds_max": [
+            605999.999,
+            7787999.999,
+            1162.941
+          ]
+        },
+        {
+          "name": "MDT_4842.xyz",
+          "sha256": "8d2ed0fbc3a8b38da383cb5cbc269021baf20e6752fe7528c637fafa3664df5d",
+          "bytes": 12377011,
+          "bounds_min": [
+            604800.005,
+            7788000.001,
+            959.443
+          ],
+          "bounds_max": [
+            605999.999,
+            7788999.995,
+            1104.567
+          ]
+        },
+        {
+          "name": "MDT_4843.xyz",
+          "sha256": "ef33cb2cbc50bd59bf9f1afc33e0e65b073a8c3e9bae455b5ebad29e96697818",
+          "bytes": 9271246,
+          "bounds_min": [
+            604800.001,
+            7789000.005,
+            930.957
+          ],
+          "bounds_max": [
+            605999.999,
+            7789999.992,
+            1048.59
+          ]
+        },
+        {
+          "name": "MDT_4844.xyz",
+          "sha256": "e0a46f12c981d7df50a4bd8bdc536862188065082d3381b957030b8bab8b3086",
+          "bytes": 10341995,
+          "bounds_min": [
+            604800.007,
+            7790000.002,
+            906.366
+          ],
+          "bounds_max": [
+            605999.999,
+            7790999.998,
+            1035.916
+          ]
+        },
+        {
+          "name": "MDT_4845.xyz",
+          "sha256": "5111e88a0eb76679f0648243d3b147d294b0645c560fa6a692ef4eba3543a76b",
+          "bytes": 11879293,
+          "bounds_min": [
+            604800.012,
+            7791000.002,
+            879.884
+          ],
+          "bounds_max": [
+            605999.996,
+            7791999.998,
+            1027.946
+          ]
+        },
+        {
+          "name": "MDT_4846.xyz",
+          "sha256": "1bb6eb402583be0685b85364a95851de608311d1ba4ba5caec14a2d5c53c75c0",
+          "bytes": 9820032,
+          "bounds_min": [
+            604800.007,
+            7792000.0,
+            866.197
+          ],
+          "bounds_max": [
+            605999.998,
+            7792999.999,
+            930.864
+          ]
+        },
+        {
+          "name": "MDT_4847.xyz",
+          "sha256": "a9ad120f1d992271f6238a1261d23a6d33376ab5b6b19f7cf56729ac8b9e400b",
+          "bytes": 27041280,
+          "bounds_min": [
+            604800.003,
+            7793000.005,
+            858.178
+          ],
+          "bounds_max": [
+            605999.986,
+            7793999.999,
+            954.834
+          ]
+        },
+        {
+          "name": "MDT_4848.xyz",
+          "sha256": "839bdd2ab8b2bd93cb87b0e9d0412f26657113cea13fe776ff9f6b704cca02a9",
+          "bytes": 19341216,
+          "bounds_min": [
+            604800.017,
+            7794000.0,
+            855.034
+          ],
+          "bounds_max": [
+            605999.999,
+            7794999.999,
+            960.712
+          ]
+        },
+        {
+          "name": "MDT_4849.xyz",
+          "sha256": "07628088700974e3c77cdcce8ff30a5b7daa063a51c31d207a8253286ed65120",
+          "bytes": 23850144,
+          "bounds_min": [
+            604800.003,
+            7795000.002,
+            860.018
+          ],
+          "bounds_max": [
+            605999.998,
+            7795999.998,
+            935.524
+          ]
+        },
+        {
+          "name": "MDT_4850.xyz",
+          "sha256": "8aa74fa015563bbc7c2a1058d8dff7c6282b6ad17f397447510e65a8b0f81861",
+          "bytes": 15260800,
+          "bounds_min": [
+            604800.003,
+            7796000.0,
+            854.343
+          ],
+          "bounds_max": [
+            605999.998,
+            7796999.994,
+            922.922
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "surface_mds_2015",
+      "source_folder": "https://drive.google.com/embeddedfolderview?id=1wplbwVsKpDOn9KFlzgFfTtO_gF43M8SQ",
+      "selected_files": 67,
+      "files_downloaded": 67,
+      "errors": [],
+      "manifest_sha256": "f666eaf3f9452077b16f1384da7dbffbfcbf512b2a7a7fd8b00f9bad2558488a",
+      "files": [
+        {
+          "name": "MDS_4243.xyz",
+          "sha256": "bc0fbd89610373519259dcaba7c25dadb0178de557abbb96b4c9419c9b198e71",
+          "bytes": 14658549,
+          "bounds_min": [
+            598449.376,
+            7789052.213,
+            935.816
+          ],
+          "bounds_max": [
+            598799.999,
+            7789999.999,
+            1000.766
+          ]
+        },
+        {
+          "name": "MDS_4244.xyz",
+          "sha256": "c5f415aeec2d9106586cf17bf0380a754dd81090473827806eda13ef22960ba3",
+          "bytes": 48567981,
+          "bounds_min": [
+            597998.185,
+            7790000.0,
+            948.622
+          ],
+          "bounds_max": [
+            598799.999,
+            7790999.999,
+            1009.723
+          ]
+        },
+        {
+          "name": "MDS_4245.xyz",
+          "sha256": "ce18f41ed770b68fc3b9a3177c04a3b51a1df1865bcee7a9284433ff845ea4f3",
+          "bytes": 9907521,
+          "bounds_min": [
+            598012.735,
+            7791000.001,
+            974.32
+          ],
+          "bounds_max": [
+            598799.965,
+            7791164.614,
+            1010.864
+          ]
+        },
+        {
+          "name": "MDS_4341.xyz",
+          "sha256": "38d77856f54ad1a8cc9db2ffcf07c590e8882b213ec86e763e2b6a4fd96576ee",
+          "bytes": 6319505,
+          "bounds_min": [
+            599820.903,
+            7787522.708,
+            1024.095
+          ],
+          "bounds_max": [
+            599999.999,
+            7787999.998,
+            1067.47
+          ]
+        },
+        {
+          "name": "MDS_4342.xyz",
+          "sha256": "337d9f795c5d45c8975ebe4a275cb4fdec3d9671f1cf2acb2bcbf773f28fc072",
+          "bytes": 106479539,
+          "bounds_min": [
+            598800.001,
+            7788000.0,
+            944.964
+          ],
+          "bounds_max": [
+            599999.999,
+            7788999.999,
+            1051.133
+          ]
+        },
+        {
+          "name": "MDS_4343.xyz",
+          "sha256": "80ed479a07749844c88a2501eb114ecf530762b21a64a40b8487c8176f0fa566",
+          "bytes": 161450699,
+          "bounds_min": [
+            598800.0,
+            7789000.0,
+            933.825
+          ],
+          "bounds_max": [
+            599999.999,
+            7789999.999,
+            1017.411
+          ]
+        },
+        {
+          "name": "MDS_4344.xyz",
+          "sha256": "fdf89dd298f4d1155cef79aa73b79a8df2d640aab565db896d1d0169cc6371bc",
+          "bytes": 165510769,
+          "bounds_min": [
+            598800.0,
+            7790000.0,
+            931.436
+          ],
+          "bounds_max": [
+            599999.999,
+            7790999.999,
+            1034.035
+          ]
+        },
+        {
+          "name": "MDS_4345.xyz",
+          "sha256": "3582f258c87b71aead2a198cbe490846a7973a19f655054b3a13c056aaba435f",
+          "bytes": 28630443,
+          "bounds_min": [
+            598800.01,
+            7791000.0,
+            950.007
+          ],
+          "bounds_max": [
+            599953.369,
+            7791260.72,
+            1020.626
+          ]
+        },
+        {
+          "name": "MDS_4439.xyz",
+          "sha256": "817dd0d78b4f1a0ece8b6421c67186411c0a9d1c8c56b34496c8bade7f7f6d95",
+          "bytes": 10000131,
+          "bounds_min": [
+            600686.832,
+            7785745.805,
+            1000.036
+          ],
+          "bounds_max": [
+            601199.999,
+            7785999.999,
+            1065.452
+          ]
+        },
+        {
+          "name": "MDS_4440.xyz",
+          "sha256": "10e31a8a3eb0446444ce2fe9475c857855b25464c04452f7dc860ee6cc81d72f",
+          "bytes": 92051587,
+          "bounds_min": [
+            600310.413,
+            7786000.0,
+            955.606
+          ],
+          "bounds_max": [
+            601199.999,
+            7786999.999,
+            1062.718
+          ]
+        },
+        {
+          "name": "MDS_4441.xyz",
+          "sha256": "1ab0219b5a0640d65d94a695d58004a5cfbdb6f7ccb5f9143538da4188518e10",
+          "bytes": 150627174,
+          "bounds_min": [
+            600000.0,
+            7787000.0,
+            943.601
+          ],
+          "bounds_max": [
+            601199.999,
+            7787999.999,
+            1051.356
+          ]
+        },
+        {
+          "name": "MDS_4442.xyz",
+          "sha256": "7687c13c2d1c18b66a3d52f484660efc1aed0f70465a9b0a01521231b7579d66",
+          "bytes": 163623472,
+          "bounds_min": [
+            600000.0,
+            7788000.0,
+            931.561
+          ],
+          "bounds_max": [
+            601199.999,
+            7788999.999,
+            1041.871
+          ]
+        },
+        {
+          "name": "MDS_4443.xyz",
+          "sha256": "bc4e8c1d0c4e3918e909718d7a242e62eec6b3a0c5a232098e49a7091af7db08",
+          "bytes": 166571320,
+          "bounds_min": [
+            600000.0,
+            7789000.0,
+            923.05
+          ],
+          "bounds_max": [
+            601199.999,
+            7789999.999,
+            1008.451
+          ]
+        },
+        {
+          "name": "MDS_4444.xyz",
+          "sha256": "4979e7a677b878eba44ed811bbf97ece5f48e1b199eb32fd6d28d0a35bc50caf",
+          "bytes": 58400881,
+          "bounds_min": [
+            600000.0,
+            7790000.0,
+            926.442
+          ],
+          "bounds_max": [
+            601199.999,
+            7790857.496,
+            997.578
+          ]
+        },
+        {
+          "name": "MDS_4538.xyz",
+          "sha256": "6700ce328268c9efe85087b50b3a89a82831b09ee5b0bb47c93947ccd477c0b5",
+          "bytes": 47937637,
+          "bounds_min": [
+            601780.13,
+            7784463.654,
+            1054.973
+          ],
+          "bounds_max": [
+            602399.999,
+            7784999.999,
+            1218.15
+          ]
+        },
+        {
+          "name": "MDS_4539.xyz",
+          "sha256": "039a41daff00cff553bd034724be439d8591e849ad02ba3deb21b314018210f7",
+          "bytes": 201316394,
+          "bounds_min": [
+            601200.0,
+            7785000.0,
+            982.23
+          ],
+          "bounds_max": [
+            602399.999,
+            7785999.999,
+            1150.751
+          ]
+        },
+        {
+          "name": "MDS_4540.xyz",
+          "sha256": "a8b398c3ae74b79f358a0dc2b3086c5c7667db7d60016e1c151f6cc31558ad28",
+          "bytes": 171855467,
+          "bounds_min": [
+            601200.001,
+            7786000.0,
+            962.75
+          ],
+          "bounds_max": [
+            602399.999,
+            7786999.999,
+            1065.25
+          ]
+        },
+        {
+          "name": "MDS_4541.xyz",
+          "sha256": "b152c8c615bebdd5f029fd7316469a99e437acb866c6fe32765635f365861e3e",
+          "bytes": 165793587,
+          "bounds_min": [
+            601200.0,
+            7787000.0,
+            947.245
+          ],
+          "bounds_max": [
+            602399.999,
+            7787999.999,
+            1052.013
+          ]
+        },
+        {
+          "name": "MDS_4542.xyz",
+          "sha256": "e4e0886591ef6f76db77d160ddbb0af7c8b54a3178f39dfc6d955120ce178e13",
+          "bytes": 167480651,
+          "bounds_min": [
+            601200.0,
+            7788000.0,
+            932.974
+          ],
+          "bounds_max": [
+            602399.999,
+            7788999.999,
+            1042.231
+          ]
+        },
+        {
+          "name": "MDS_4543.xyz",
+          "sha256": "74c92936d18073db661b446de4930a00fa0b2e76ee92f977cf563de0503c675f",
+          "bytes": 165711825,
+          "bounds_min": [
+            601200.0,
+            7789000.0,
+            931.641
+          ],
+          "bounds_max": [
+            602399.999,
+            7789999.999,
+            1066.67
+          ]
+        },
+        {
+          "name": "MDS_4544.xyz",
+          "sha256": "9e6c9127113c75de08d33931407b78540bd7f23a3f38e574e2392c4462ae670f",
+          "bytes": 142881634,
+          "bounds_min": [
+            601200.0,
+            7790000.0,
+            918.233
+          ],
+          "bounds_max": [
+            602399.999,
+            7790999.998,
+            1021.744
+          ]
+        },
+        {
+          "name": "MDS_4545.xyz",
+          "sha256": "a963ccd6594d68d85de3bdcb40fe2a1adf0beb2ac76d2d05dc07ce20d0e327b2",
+          "bytes": 18201800,
+          "bounds_min": [
+            601689.824,
+            7791000.0,
+            914.935
+          ],
+          "bounds_max": [
+            602399.999,
+            7791362.185,
+            951.495
+          ]
+        },
+        {
+          "name": "MDS_4548.xyz",
+          "sha256": "c448e3266f82f63c4703b2aca8365e7e4335501e249999eb96c91f292d358b79",
+          "bytes": 51126950,
+          "bounds_min": [
+            601713.343,
+            7794229.897,
+            886.508
+          ],
+          "bounds_max": [
+            602399.999,
+            7794999.999,
+            947.374
+          ]
+        },
+        {
+          "name": "MDS_4549.xyz",
+          "sha256": "199b9c2e063830724c425472b44a7e636affff52684587c3b79bdb375f775029",
+          "bytes": 76188241,
+          "bounds_min": [
+            601569.789,
+            7795000.0,
+            892.943
+          ],
+          "bounds_max": [
+            602399.999,
+            7795999.998,
+            974.686
+          ]
+        },
+        {
+          "name": "MDS_4550.xyz",
+          "sha256": "d02153646ac5233d828418daf0d5dda08f73b635096d41f87ad5146c14124841",
+          "bytes": 44990673,
+          "bounds_min": [
+            601972.987,
+            7796000.0,
+            915.843
+          ],
+          "bounds_max": [
+            602399.999,
+            7796999.999,
+            996.965
+          ]
+        },
+        {
+          "name": "MDS_4637.xyz",
+          "sha256": "e30fcc133e0cc8afea0cec52d4d1c7df667cc00890029e41d75164a699472641",
+          "bytes": 34012111,
+          "bounds_min": [
+            602959.722,
+            7783000.0,
+            1231.095
+          ],
+          "bounds_max": [
+            603599.999,
+            7783999.999,
+            1442.093
+          ]
+        },
+        {
+          "name": "MDS_4638.xyz",
+          "sha256": "90b1bd62a290c4460c266d923e0a5a7c8cadc7e85a44500ca7508f566a2327e1",
+          "bytes": 141035658,
+          "bounds_min": [
+            602400.0,
+            7784000.0,
+            1150.922
+          ],
+          "bounds_max": [
+            603599.999,
+            7784999.999,
+            1284.902
+          ]
+        },
+        {
+          "name": "MDS_4639.xyz",
+          "sha256": "db5043d985aa0029fab0966c4252be572783c8318fd32bca0619c242d5d373f7",
+          "bytes": 285921236,
+          "bounds_min": [
+            602400.0,
+            7785000.0,
+            1012.254
+          ],
+          "bounds_max": [
+            603599.999,
+            7785999.999,
+            1247.331
+          ]
+        },
+        {
+          "name": "MDS_4640.xyz",
+          "sha256": "9fa683cdbe58d82ba3550a92ea0c39772139d651234d16c9ebe9afb705de7ad2",
+          "bytes": 263829451,
+          "bounds_min": [
+            602400.0,
+            7786000.0,
+            964.794
+          ],
+          "bounds_max": [
+            603599.999,
+            7786999.999,
+            1154.041
+          ]
+        },
+        {
+          "name": "MDS_4641.xyz",
+          "sha256": "f78c443792e5fb96a51b5985ffce1604da4632ead9d06adf67af03219282bb14",
+          "bytes": 216165315,
+          "bounds_min": [
+            602400.0,
+            7787000.0,
+            952.318
+          ],
+          "bounds_max": [
+            603599.999,
+            7787999.999,
+            1046.313
+          ]
+        },
+        {
+          "name": "MDS_4642.xyz",
+          "sha256": "6b551de225fd9bed084606b16274b8b3b861f8f49ac76cf25115f1709ae301b4",
+          "bytes": 209346708,
+          "bounds_min": [
+            602400.0,
+            7788000.0,
+            957.078
+          ],
+          "bounds_max": [
+            603599.999,
+            7788999.999,
+            1070.391
+          ]
+        },
+        {
+          "name": "MDS_4643.xyz",
+          "sha256": "bcf872f82db5640ecbca0b8e8a24d450b44413787525e3b48ffa3de850294bb7",
+          "bytes": 181854570,
+          "bounds_min": [
+            602400.0,
+            7789000.0,
+            935.315
+          ],
+          "bounds_max": [
+            603599.999,
+            7789999.999,
+            1050.852
+          ]
+        },
+        {
+          "name": "MDS_4644.xyz",
+          "sha256": "29fc801acfa59c9e6e117d93b8dfed9d819c39f84079044bb89ed75d87e0ab0e",
+          "bytes": 168598691,
+          "bounds_min": [
+            602400.0,
+            7790000.0,
+            917.741
+          ],
+          "bounds_max": [
+            603599.999,
+            7790999.999,
+            1064.65
+          ]
+        },
+        {
+          "name": "MDS_4645.xyz",
+          "sha256": "70b0666234cd736862ace4c1226b60ed1f091cc13576699794c5d3f3edbefc3c",
+          "bytes": 109710029,
+          "bounds_min": [
+            602400.0,
+            7791000.0,
+            903.221
+          ],
+          "bounds_max": [
+            603599.999,
+            7791999.999,
+            987.543
+          ]
+        },
+        {
+          "name": "MDS_4646.xyz",
+          "sha256": "1555e4ef5f81f7873f40cbd12a3b52ea0b223199159bf70fef9794c19c6394ae",
+          "bytes": 56536247,
+          "bounds_min": [
+            603068.364,
+            7792000.0,
+            896.395
+          ],
+          "bounds_max": [
+            603600.458,
+            7792999.999,
+            982.609
+          ]
+        },
+        {
+          "name": "MDS_4647.xyz",
+          "sha256": "e79c4801e14004b92533d6054dc0ab3aeefb7ed34fe015c51adac60a98ed026b",
+          "bytes": 23363966,
+          "bounds_min": [
+            602979.085,
+            7793000.0,
+            878.051
+          ],
+          "bounds_max": [
+            603599.999,
+            7793999.996,
+            939.214
+          ]
+        },
+        {
+          "name": "MDS_4648.xyz",
+          "sha256": "5b3b0e7e0ff8b93d8a430b3f90200607142ef4a46520b660d662320125faec03",
+          "bytes": 150533572,
+          "bounds_min": [
+            602399.788,
+            7794000.0,
+            882.185
+          ],
+          "bounds_max": [
+            603600.85,
+            7795000.06,
+            1016.549
+          ]
+        },
+        {
+          "name": "MDS_4649.xyz",
+          "sha256": "50b6ed9d68efb71b160248344a8c3d30302b7e9179100c210abdee059f54acb5",
+          "bytes": 159395608,
+          "bounds_min": [
+            602400.0,
+            7795000.0,
+            890.209
+          ],
+          "bounds_max": [
+            603599.999,
+            7795999.999,
+            996.534
+          ]
+        },
+        {
+          "name": "MDS_4650.xyz",
+          "sha256": "43c07da1c98986fe4dfb226a6d81c2c10375594307b0e5a1436adb1826d5fdc1",
+          "bytes": 171189316,
+          "bounds_min": [
+            602400.0,
+            7796000.0,
+            875.829
+          ],
+          "bounds_max": [
+            603599.999,
+            7796999.999,
+            994.384
+          ]
+        },
+        {
+          "name": "MDS_4737.xyz",
+          "sha256": "f96939160264af38bc031260e4a8fa8dce9564bc0a3ca02c7deef60e19f82aa7",
+          "bytes": 170531521,
+          "bounds_min": [
+            603600.0,
+            7783000.0,
+            1235.635
+          ],
+          "bounds_max": [
+            604799.999,
+            7783999.999,
+            1489.66
+          ]
+        },
+        {
+          "name": "MDS_4738.xyz",
+          "sha256": "79f79d57fe0bf2718d3ee0da94c50a5963c3bad210e32ee115d8646cf1b3e34b",
+          "bytes": 227113936,
+          "bounds_min": [
+            603600.0,
+            7784000.0,
+            1114.739
+          ],
+          "bounds_max": [
+            604799.999,
+            7784999.999,
+            1435.377
+          ]
+        },
+        {
+          "name": "MDS_4739.xyz",
+          "sha256": "29e6e084436601dc41d26427e4c2c3d2ed1b962f3f90d66547b75a0f042b2d54",
+          "bytes": 209416923,
+          "bounds_min": [
+            603600.001,
+            7785000.0,
+            1061.014
+          ],
+          "bounds_max": [
+            604799.999,
+            7785999.999,
+            1213.712
+          ]
+        },
+        {
+          "name": "MDS_4740.xyz",
+          "sha256": "c813d337eddc79e01734d4fd83ef574845ad0cb2993662848502fe9a834b9bf7",
+          "bytes": 358427937,
+          "bounds_min": [
+            603600.0,
+            7786000.0,
+            1005.493
+          ],
+          "bounds_max": [
+            604799.999,
+            7786999.999,
+            1169.635
+          ]
+        },
+        {
+          "name": "MDS_4741.xyz",
+          "sha256": "ed7d3f86fda2b45753d88f5bb5bd2fbee3c03fe4e78e24c1feed0defdf851ff1",
+          "bytes": 242773551,
+          "bounds_min": [
+            603600.0,
+            7787000.0,
+            964.944
+          ],
+          "bounds_max": [
+            604799.999,
+            7787999.999,
+            1100.955
+          ]
+        },
+        {
+          "name": "MDS_4742.xyz",
+          "sha256": "6819775d55c25378f36152175143ef48f3f59649def3484441451ddb9138c789",
+          "bytes": 183292966,
+          "bounds_min": [
+            603600.001,
+            7788000.0,
+            947.137
+          ],
+          "bounds_max": [
+            604800.0,
+            7788999.999,
+            1037.679
+          ]
+        },
+        {
+          "name": "MDS_4743.xyz",
+          "sha256": "f1602633cdea5ca24ce6119f34405739631d42be88f87ef4314ffa984a6c8ab8",
+          "bytes": 202368272,
+          "bounds_min": [
+            603600.0,
+            7789000.0,
+            933.97
+          ],
+          "bounds_max": [
+            604799.999,
+            7789999.999,
+            1046.814
+          ]
+        },
+        {
+          "name": "MDS_4744.xyz",
+          "sha256": "d908b3996963a81dd86b266e7c80e4cc9bf97112efa654d1bc933682ff8d48c3",
+          "bytes": 225758424,
+          "bounds_min": [
+            603600.0,
+            7790000.0,
+            925.776
+          ],
+          "bounds_max": [
+            604799.999,
+            7790999.999,
+            1073.334
+          ]
+        },
+        {
+          "name": "MDS_4745.xyz",
+          "sha256": "20d9297da72b8a60a483e49dc813c9a9b6ff3c94da4e3fa741d35770dd791bdb",
+          "bytes": 230687502,
+          "bounds_min": [
+            603600.0,
+            7791000.0,
+            888.633
+          ],
+          "bounds_max": [
+            604799.999,
+            7791999.999,
+            1050.407
+          ]
+        },
+        {
+          "name": "MDS_4746.xyz",
+          "sha256": "c95e279f969b9be84722497a5fbbb01e98fec5c0533a09d3ca4e1b5f652f69dd",
+          "bytes": 211438896,
+          "bounds_min": [
+            603600.0,
+            7792000.0,
+            869.941
+          ],
+          "bounds_max": [
+            604799.999,
+            7792999.999,
+            992.46
+          ]
+        },
+        {
+          "name": "MDS_4747.xyz",
+          "sha256": "044c446efbf9a32972ba8221bb57c884ece7be19d06dc1a77ecd46f868786a20",
+          "bytes": 179687823,
+          "bounds_min": [
+            603600.0,
+            7793000.0,
+            875.328
+          ],
+          "bounds_max": [
+            604799.999,
+            7793999.999,
+            967.082
+          ]
+        },
+        {
+          "name": "MDS_4748.xyz",
+          "sha256": "44d2dab401b6819e2e982b66253081577efa1a72feed12f1d2fd60415c0b4451",
+          "bytes": 166768356,
+          "bounds_min": [
+            603600.0,
+            7794000.0,
+            875.593
+          ],
+          "bounds_max": [
+            604799.999,
+            7794999.999,
+            981.007
+          ]
+        },
+        {
+          "name": "MDS_4749.xyz",
+          "sha256": "9f1e4d24dceb97ade8bd6ec83a95e7975e038ae5a39721ae91d4edfbdb929135",
+          "bytes": 166391452,
+          "bounds_min": [
+            603600.001,
+            7794999.809,
+            871.392
+          ],
+          "bounds_max": [
+            604799.999,
+            7795999.999,
+            981.518
+          ]
+        },
+        {
+          "name": "MDS_4750.xyz",
+          "sha256": "8ed40b2212383b21301fbc8a0f4460aa86287c4af4f6472d63e35098d6e5bc59",
+          "bytes": 163976718,
+          "bounds_min": [
+            603600.0,
+            7796000.0,
+            872.141
+          ],
+          "bounds_max": [
+            604799.999,
+            7796999.999,
+            978.184
+          ]
+        },
+        {
+          "name": "MDS_4837.xyz",
+          "sha256": "06e107992fe43f8ca4d1f66acd5b7eb0ba14c9e5fb29825efe63848674fa0d6a",
+          "bytes": 8298571,
+          "bounds_min": [
+            604800.0,
+            7783013.682,
+            1416.142
+          ],
+          "bounds_max": [
+            605010.845,
+            7783999.994,
+            1507.86
+          ]
+        },
+        {
+          "name": "MDS_4838.xyz",
+          "sha256": "0f33a67a502726c9d4d2573809dd747b484fdfddfdcd18a2328392ce602a7baa",
+          "bytes": 83059887,
+          "bounds_min": [
+            604800.0,
+            7784000.001,
+            1149.916
+          ],
+          "bounds_max": [
+            605667.386,
+            7784999.999,
+            1433.923
+          ]
+        },
+        {
+          "name": "MDS_4839.xyz",
+          "sha256": "9e2dd01897a658d8ec2b84caa9ce22ae611a2cbdc715f3fbb7c83155e2bb8ce1",
+          "bytes": 235227801,
+          "bounds_min": [
+            604800.0,
+            7785000.0,
+            1094.86
+          ],
+          "bounds_max": [
+            605999.999,
+            7785999.999,
+            1366.58
+          ]
+        },
+        {
+          "name": "MDS_4840.xyz",
+          "sha256": "c0864a077d8c6544568b5a8b68c3013f3040d0ed8447202ab6b4a8b3ac3bdff7",
+          "bytes": 271650203,
+          "bounds_min": [
+            604800.0,
+            7786000.0,
+            1027.749
+          ],
+          "bounds_max": [
+            605999.999,
+            7786999.999,
+            1327.557
+          ]
+        },
+        {
+          "name": "MDS_4841.xyz",
+          "sha256": "ee3b1ec538a8f83c52551fb20ecd0ef64c8698152ae440d82d99c5c9dbc8a932",
+          "bytes": 330337582,
+          "bounds_min": [
+            604800.0,
+            7787000.0,
+            998.862
+          ],
+          "bounds_max": [
+            605999.999,
+            7787999.999,
+            1165.235
+          ]
+        },
+        {
+          "name": "MDS_4842.xyz",
+          "sha256": "b4f7d9cb2c71cfadd571db3e578ec4f8e0a3089c18ce37e5ba4e1b941f372419",
+          "bytes": 220535481,
+          "bounds_min": [
+            604800.0,
+            7788000.0,
+            959.384
+          ],
+          "bounds_max": [
+            605999.999,
+            7788999.999,
+            1149.958
+          ]
+        },
+        {
+          "name": "MDS_4843.xyz",
+          "sha256": "9fe1560e956eab4a727dfb4470a4aa572409da07ac04c58442925c97115c0acd",
+          "bytes": 172044865,
+          "bounds_min": [
+            604800.0,
+            7789000.0,
+            930.957
+          ],
+          "bounds_max": [
+            605999.999,
+            7789999.999,
+            1067.919
+          ]
+        },
+        {
+          "name": "MDS_4844.xyz",
+          "sha256": "a70ab01a48256331698effb98f5d74c63c18b277e00221b476e4306d21877e3e",
+          "bytes": 173802932,
+          "bounds_min": [
+            604800.0,
+            7790000.0,
+            906.366
+          ],
+          "bounds_max": [
+            605999.999,
+            7790999.999,
+            1048.946
+          ]
+        },
+        {
+          "name": "MDS_4845.xyz",
+          "sha256": "9763eea0614e734618c2794020186f65b4f62f338b6d2d68230bdad4e85227a8",
+          "bytes": 190109368,
+          "bounds_min": [
+            604800.0,
+            7791000.0,
+            879.884
+          ],
+          "bounds_max": [
+            605999.999,
+            7791999.999,
+            1051.629
+          ]
+        },
+        {
+          "name": "MDS_4846.xyz",
+          "sha256": "dd04fe26437473a38d0a93a4b748e3b124a571d0ade52ca84ce89febad8e937d",
+          "bytes": 177860582,
+          "bounds_min": [
+            604800.0,
+            7792000.0,
+            866.197
+          ],
+          "bounds_max": [
+            605999.999,
+            7792999.999,
+            956.07
+          ]
+        },
+        {
+          "name": "MDS_4847.xyz",
+          "sha256": "c0452d10ebabea3ae08e8990eba649556350028f24a71ef6ace0049343a026a7",
+          "bytes": 200653952,
+          "bounds_min": [
+            604800.0,
+            7793000.0,
+            858.121
+          ],
+          "bounds_max": [
+            605999.999,
+            7793999.999,
+            965.707
+          ]
+        },
+        {
+          "name": "MDS_4848.xyz",
+          "sha256": "f70b621ae27a6ad0c7d164c008af714f16cff11eb7c8a31eab19c412cd2aacd1",
+          "bytes": 219114314,
+          "bounds_min": [
+            604800.0,
+            7794000.0,
+            855.034
+          ],
+          "bounds_max": [
+            605999.999,
+            7794999.999,
+            985.017
+          ]
+        },
+        {
+          "name": "MDS_4849.xyz",
+          "sha256": "a6e810264b3742fcf197963eace14a1c4058871a17438f599b2679e165c06409",
+          "bytes": 223787436,
+          "bounds_min": [
+            604800.0,
+            7795000.0,
+            859.969
+          ],
+          "bounds_max": [
+            605999.999,
+            7795999.999,
+            1006.489
+          ]
+        },
+        {
+          "name": "MDS_4850.xyz",
+          "sha256": "dd0529430186604f063e36533279f81b58f511372c12abb8c914b785ec72e140",
+          "bytes": 212640563,
+          "bounds_min": [
+            604800.0,
+            7796000.0,
+            854.154
+          ],
+          "bounds_max": [
+            605999.999,
+            7796999.999,
+            952.631
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "2015 dated laser data, estimated vertical datum conversion and deck/roof interpretation",
+    "Contours and mixed municipal footprints are not measured bridge floors",
+    "New layer not approved for packaging; regional height design infeasible at checkpoint",
+    "Private runtime accounts and large raw/generated files are excluded from Git"
+  ]
+}

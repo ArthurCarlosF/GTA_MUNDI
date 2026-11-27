@@ -1,3 +1,9 @@
+# Retomada após pausa de27/11/2026
+
+Prioridade: concluir pontes/túneis/escadas/caminhos. Trabalho EM ANDAMENTO; não marcar X. Ler o último checkpoint em PROGRESS.md e método de expansão/27 - Pontes túneis escadas caminhos e altimetria.txt antes de executar comandos. O estágio de conexões está parcial e NÃO deve ser instalado; pacote Windows segue na versão anterior validada. Resolver a inviabilidade da solução conjunta de alturas, regenerar integralmente, auditar e executar os novos testes nativos integrais/bidirecionais e de carro antes de empacotar. Usuário pediu pausar, publicar checkpoint no GitHub e desligar; aguardar seu pedido de continuar.
+
+O texto abaixo é histórico da conclusão das ruas, anterior ao início da camada de conexões.
+
 # Próxima tarefa prioritária
 
 Ruas e organização viária concluídas em 21/11/2026 pelo critério do usuário e marcadas [X]. Camada instalada e validada nas 504 áreas, com 1.467 referências fotográficas aproveitáveis, meios-fios, calçadas mapeadas e pintura local. Mantidos ponto exato, terreno/edificações, protagonista e minimapa. Evidências e lacunas em `RELATORIO_RUAS.txt`, `Artifacts/road_runtime_validation.json` e `Data/references/road_source_inventory.json`.

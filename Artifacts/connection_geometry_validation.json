@@ -1,0 +1,120 @@
+{
+  "checks": {
+    "sections": 3290,
+    "triangles": 2003765,
+    "vertices": 6036897,
+    "tiles": 124
+  },
+  "collapsed_triangles_repaired": 8534,
+  "preserved_base_tiles": 504,
+  "preserved_road_tiles": 504,
+  "exact_spawn_preserved": true,
+  "qa_samples": 8,
+  "pending_profiles": [
+    {
+      "id": "way:1477876713",
+      "reason": "Structure crosses data boundary; needs clipped continuation"
+    },
+    {
+      "id": "way:1574243773",
+      "reason": "Structure crosses data boundary; needs clipped continuation"
+    },
+    {
+      "id": "way:1378993522",
+      "node": 12769303770,
+      "reason": "Contradictory bridge/tunnel elevation at shared OSM node"
+    },
+    {
+      "id": "way:28901349",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:28901352",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:29154331",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:29178142",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:39262035",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:173224390",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:178319115",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:218718753",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:227303864",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:293581989",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:400572399",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:400572400",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:400572401",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:466209757",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:512175263",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:543589608",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:681977152",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:787317581",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:1025561523",
+      "reason": "Approach crosses boundary"
+    },
+    {
+      "id": "way:1388681470",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:1546870451",
+      "reason": "Incompatible endpoint elevation constraints"
+    },
+    {
+      "id": "way:1574243776",
+      "reason": "Approach crosses boundary"
+    }
+  ],
+  "scope": "Offline topology and original-byte preservation only. Native passage/traversal and visual/source review still required.",
+  "fidelity_complete": false,
+  "native_validated": false,
+  "staged_manifest_sha256": "741d231750192c313cb1272c03519dd75fb2f8da9c50b1cb8210675d68bd7149"
+}

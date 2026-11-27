@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "stations": 61281,
+  "junction_constraints": 2528,
+  "crossings": 191,
+  "scope": "Estimated simulation floor design. Weighted dated evidence, mapped junction equality, grade limits and crossing clearance; not surveyed engineering elevations."
+}

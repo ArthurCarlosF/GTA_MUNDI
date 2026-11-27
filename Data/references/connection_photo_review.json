@@ -1,0 +1,3076 @@
+{
+  "reviewed_utc": "2026-11-22T14:48:12.554345+00:00",
+  "reviewed_candidates": 167,
+  "pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "near_connections": 106,
+  "style_observations": [
+    {
+      "photo_id": "559965666",
+      "photo_index": 16,
+      "date": "2019-10-23 17:31:00.000",
+      "candidate_way_ids": [
+        "way:28812403"
+      ],
+      "style_family": "road_barrier_mesh",
+      "observation": "Concrete barrier with tall curved wire safety fence; dimensions unmeasured",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjE2LmpwZw"
+    },
+    {
+      "photo_id": "559782514",
+      "photo_index": 19,
+      "date": "2019-10-25 12:53:46.000",
+      "candidate_way_ids": [
+        "way:28812866"
+      ],
+      "style_family": "road_barrier_mesh",
+      "observation": "Concrete barrier and wire fence beside mapped carriageway",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NjYwLmpwZw"
+    },
+    {
+      "photo_id": "559782502",
+      "photo_index": 20,
+      "date": "2019-10-25 12:53:44.000",
+      "candidate_way_ids": [
+        "way:28812866"
+      ],
+      "style_family": "road_barrier_mesh",
+      "observation": "Concrete barrier and wire fence beside mapped carriageway",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NjU4LmpwZw"
+    },
+    {
+      "photo_id": "559950630",
+      "photo_index": 40,
+      "date": "2019-10-23 17:25:20.000",
+      "candidate_way_ids": [
+        "way:29071594"
+      ],
+      "style_family": "green_enclosed",
+      "observation": "Green enclosed elevated pedestrian bridge visible across road; ground access not fully shown",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M184NzYuanBn"
+    },
+    {
+      "photo_id": "559948118",
+      "photo_index": 42,
+      "date": "2019-10-23 17:16:52.000",
+      "candidate_way_ids": [
+        "way:29071600",
+        "way:962626442"
+      ],
+      "style_family": "green_enclosed",
+      "observation": "Same green elevated enclosed span; stair tower visible at right, not a straight measured flight",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18zNjguanBn"
+    },
+    {
+      "photo_id": "559791630",
+      "photo_index": 54,
+      "date": "2019-10-25 12:58:02.000",
+      "candidate_way_ids": [
+        "way:39422032"
+      ],
+      "style_family": "steel_light",
+      "observation": "Open light grey metal truss pedestrian span with diagonal side members",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTE2LmpwZw"
+    },
+    {
+      "photo_id": "559979886",
+      "photo_index": 56,
+      "date": "2019-10-23 17:47:22.000",
+      "candidate_way_ids": [
+        "way:96671133"
+      ],
+      "style_family": "steel_red",
+      "observation": "Reddish open metal truss span with side access stairs",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMTk4LmpwZw"
+    },
+    {
+      "photo_id": "559966122",
+      "photo_index": 59,
+      "date": "2019-10-23 17:31:58.000",
+      "candidate_way_ids": [
+        "way:132392128"
+      ],
+      "style_family": "steel_light",
+      "observation": "Light metal truss pedestrian span; truck hides part of structure",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjc0LmpwZw"
+    },
+    {
+      "photo_id": "560182394",
+      "photo_index": 73,
+      "date": "2019-10-22 21:37:16.000",
+      "candidate_way_ids": [
+        "way:190858272"
+      ],
+      "style_family": "concrete_open_rail",
+      "observation": "Concrete footbridge with open metal rail and visible slender support",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzM3LmpwZw"
+    },
+    {
+      "photo_id": "560048666",
+      "photo_index": 76,
+      "date": "2019-10-22 22:10:08.000",
+      "candidate_way_ids": [
+        "way:205165097"
+      ],
+      "style_family": "concrete_open_rail",
+      "observation": "Concrete footbridge with open top rail",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82MjQuanBn"
+    },
+    {
+      "photo_id": "558309926",
+      "photo_index": 77,
+      "date": "2019-11-01 15:24:17.000",
+      "candidate_way_ids": [
+        "way:218718762"
+      ],
+      "style_family": "green_enclosed",
+      "observation": "Green enclosed pedestrian span with stair access at left",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEwNDUuanBn"
+    },
+    {
+      "photo_id": "558309918",
+      "photo_index": 78,
+      "date": "2019-11-01 15:24:16.000",
+      "candidate_way_ids": [
+        "way:218718762",
+        "way:618583358"
+      ],
+      "style_family": "green_enclosed",
+      "observation": "Same enclosed pedestrian span, distant view",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEwNDQuanBn"
+    },
+    {
+      "photo_id": "560181882",
+      "photo_index": 90,
+      "date": "2019-10-22 21:35:08.000",
+      "candidate_way_ids": [
+        "way:250520282"
+      ],
+      "style_family": "steel_yellow",
+      "observation": "Yellow open truss pedestrian bridge with side ramps",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjA5LmpwZw"
+    },
+    {
+      "photo_id": "557237746",
+      "photo_index": 101,
+      "date": "2019-11-04 09:43:32.000",
+      "candidate_way_ids": [
+        "way:618589985",
+        "way:966225770"
+      ],
+      "style_family": "concrete_open_rail",
+      "observation": "Concrete overhead deck with open safety rail and vertical support",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzU1Ni5qcGc"
+    },
+    {
+      "photo_id": "557234438",
+      "photo_index": 109,
+      "date": "2019-11-04 09:36:16.000",
+      "candidate_way_ids": [
+        "way:962068866",
+        "way:962068868",
+        "way:962068869"
+      ],
+      "style_family": "steel_yellow",
+      "observation": "Yellow metal truss span and multi-flight stair tower visible at right",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzMyOC5qcGc"
+    },
+    {
+      "photo_id": "560182074",
+      "photo_index": 122,
+      "date": "2019-10-22 21:35:56.000",
+      "candidate_way_ids": [
+        "way:964408567"
+      ],
+      "style_family": "concrete_open_rail",
+      "observation": "Concrete pedestrian span, open rail, walkers visible; access ramp at right",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjU3LmpwZw"
+    },
+    {
+      "photo_id": "560182534",
+      "photo_index": 124,
+      "date": "2019-10-22 21:37:51.000",
+      "candidate_way_ids": [
+        "way:964409685"
+      ],
+      "style_family": "concrete_open_rail",
+      "observation": "Concrete elevated pedestrian span with open rail and support",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzcyLmpwZw"
+    },
+    {
+      "photo_id": "560182266",
+      "photo_index": 127,
+      "date": "2019-10-22 21:36:44.000",
+      "candidate_way_ids": [
+        "way:964409688"
+      ],
+      "style_family": "steel_yellow",
+      "observation": "Yellow metal truss pedestrian span and ramp at right",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzA1LmpwZw"
+    },
+    {
+      "photo_id": "559947434",
+      "photo_index": 137,
+      "date": "2019-10-23 17:14:06.000",
+      "candidate_way_ids": [
+        "way:1065590204"
+      ],
+      "style_family": "concrete_road",
+      "observation": "Broad concrete viaduct underside and columns outside the carriageway",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDIuanBn"
+    },
+    {
+      "photo_id": "559947426",
+      "photo_index": 139,
+      "date": "2019-10-23 17:14:04.000",
+      "candidate_way_ids": [
+        "way:1065590208"
+      ],
+      "style_family": "concrete_road",
+      "observation": "Concrete beams/deck and multiple columns, with open lower roadway",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDAuanBn"
+    },
+    {
+      "photo_id": "559947430",
+      "photo_index": 140,
+      "date": "2019-10-23 17:14:05.000",
+      "candidate_way_ids": [
+        "way:1065590208"
+      ],
+      "style_family": "concrete_road",
+      "observation": "Concrete deck and columns; lower passage open",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDEuanBn"
+    },
+    {
+      "photo_id": "559966826",
+      "photo_index": 153,
+      "date": "2019-10-23 17:34:48.000",
+      "candidate_way_ids": [
+        "way:1394031006"
+      ],
+      "style_family": "concrete_road",
+      "observation": "Wide concrete deck, multiple visible supports, lower passage clear",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xNDQ0LmpwZw"
+    },
+    {
+      "photo_id": "559784630",
+      "photo_index": 165,
+      "date": "2019-10-25 12:57:37.000",
+      "candidate_way_ids": [
+        "way:1545742537"
+      ],
+      "style_family": "concrete_trench",
+      "observation": "Short covered trench with retaining sidewalls and open portal",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODkxLmpwZw"
+    },
+    {
+      "photo_id": "559784610",
+      "photo_index": 166,
+      "date": "2019-10-25 12:57:36.000",
+      "candidate_way_ids": [
+        "way:1545742537",
+        "way:1546094834"
+      ],
+      "style_family": "concrete_trench",
+      "observation": "Concrete-covered trench and retaining walls; no height measurement",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODkwLmpwZw"
+    },
+    {
+      "photo_id": "559784602",
+      "photo_index": 167,
+      "date": "2019-10-25 12:57:35.000",
+      "candidate_way_ids": [
+        "way:1546094834"
+      ],
+      "style_family": "concrete_trench",
+      "observation": "Covered road portal and retaining sidewalls",
+      "scope": "Visible span/context only; absolute dimensions, supports positions and hidden surfaces are unmeasured",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODg5LmpwZw"
+    }
+  ],
+  "candidates": [
+    {
+      "photo_id": "560048870",
+      "matches": [
+        "way:4629814",
+        "way:173107424"
+      ],
+      "date": "2019-10-22 22:10:33.000",
+      "lat": "-19.932928",
+      "lon": "-44.007382",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82NDkuanBn",
+      "source_way": "4629814",
+      "file": "Data\\raw\\connections\\photo_review\\560048870.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 1,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048862",
+      "matches": [
+        "way:4629814"
+      ],
+      "date": "2019-10-22 22:10:32.000",
+      "lat": "-19.933076",
+      "lon": "-44.007391",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82NDguanBn",
+      "source_way": "4629814",
+      "file": "Data\\raw\\connections\\photo_review\\560048862.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 2,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966010",
+      "matches": [
+        "way:5047395"
+      ],
+      "date": "2019-10-23 17:31:45.000",
+      "lat": "-19.947529",
+      "lon": "-44.008217",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjYxLmpwZw",
+      "source_way": "5047395",
+      "file": "Data\\raw\\connections\\photo_review\\559966010.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 3,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966022",
+      "matches": [
+        "way:5047395"
+      ],
+      "date": "2019-10-23 17:31:46.000",
+      "lat": "-19.947668",
+      "lon": "-44.008231",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjYyLmpwZw",
+      "source_way": "5047395",
+      "file": "Data\\raw\\connections\\photo_review\\559966022.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 4,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559979910",
+      "matches": [
+        "way:9838357",
+        "way:265890132",
+        "way:962348787",
+        "way:1394031004"
+      ],
+      "date": "2019-10-23 17:47:28.000",
+      "lat": "-19.969348",
+      "lon": "-43.992693",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMjA0LmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559979910.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 5,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559979914",
+      "matches": [
+        "way:9838357"
+      ],
+      "date": "2019-10-23 17:47:29.000",
+      "lat": "-19.969244",
+      "lon": "-43.992828",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMjA1LmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559979914.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 6,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559980394",
+      "matches": [
+        "way:10644920"
+      ],
+      "date": "2019-10-23 17:49:29.000",
+      "lat": "-19.955126",
+      "lon": "-44.003521",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMzI1LmpwZw",
+      "source_way": "10644920",
+      "file": "Data\\raw\\connections\\photo_review\\559980394.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 7,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559980398",
+      "matches": [
+        "way:10644920"
+      ],
+      "date": "2019-10-23 17:49:30.000",
+      "lat": "-19.955014",
+      "lon": "-44.003619",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMzI2LmpwZw",
+      "source_way": "10644920",
+      "file": "Data\\raw\\connections\\photo_review\\559980398.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 8,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966342",
+      "matches": [
+        "way:10644922"
+      ],
+      "date": "2019-10-23 17:32:47.000",
+      "lat": "-19.955136",
+      "lon": "-44.003631",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMzIzLmpwZw",
+      "source_way": "10644922",
+      "file": "Data\\raw\\connections\\photo_review\\559966342.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 9,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966346",
+      "matches": [
+        "way:10644922"
+      ],
+      "date": "2019-10-23 17:32:48.000",
+      "lat": "-19.955276",
+      "lon": "-44.003527",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMzI0LmpwZw",
+      "source_way": "10644922",
+      "file": "Data\\raw\\connections\\photo_review\\559966346.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 10,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559784114",
+      "matches": [
+        "way:23482222",
+        "way:29054539"
+      ],
+      "date": "2019-10-25 12:56:44.000",
+      "lat": "-19.952422",
+      "lon": "-44.018449",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODM4LmpwZw",
+      "source_way": "29054539",
+      "file": "Data\\raw\\connections\\photo_review\\559784114.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 11,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559784110",
+      "matches": [
+        "way:23482222",
+        "way:29054539"
+      ],
+      "date": "2019-10-25 12:56:43.000",
+      "lat": "-19.952361",
+      "lon": "-44.018315",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODM3LmpwZw",
+      "source_way": "29054539",
+      "file": "Data\\raw\\connections\\photo_review\\559784110.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 12,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048274",
+      "matches": [
+        "way:28812398",
+        "way:28812401",
+        "way:28812403"
+      ],
+      "date": "2019-10-22 22:09:20.000",
+      "lat": "-19.94289",
+      "lon": "-44.007806",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF81NzYuanBn",
+      "source_way": "28812401",
+      "file": "Data\\raw\\connections\\photo_review\\560048274.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 13,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048290",
+      "matches": [
+        "way:28812398"
+      ],
+      "date": "2019-10-22 22:09:22.000",
+      "lat": "-19.942679",
+      "lon": "-44.007797",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF81NzguanBn",
+      "source_way": "28812401",
+      "file": "Data\\raw\\connections\\photo_review\\560048290.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 14,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048258",
+      "matches": [
+        "way:28812401"
+      ],
+      "date": "2019-10-22 22:09:18.000",
+      "lat": "-19.943097",
+      "lon": "-44.007815",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF81NzQuanBn",
+      "source_way": "28812401",
+      "file": "Data\\raw\\connections\\photo_review\\560048258.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 15,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559965666",
+      "matches": [
+        "way:28812403"
+      ],
+      "date": "2019-10-23 17:31:00.000",
+      "lat": "-19.942886",
+      "lon": "-44.008081",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjE2LmpwZw",
+      "source_way": "28812866",
+      "file": "Data\\raw\\connections\\photo_review\\559965666.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 16,
+      "adopted_structural_style": true,
+      "observation": "Concrete barrier with tall curved wire safety fence; dimensions unmeasured"
+    },
+    {
+      "photo_id": "559781610",
+      "matches": [
+        "way:28812864"
+      ],
+      "date": "2019-10-25 12:52:05.000",
+      "lat": "-19.933002",
+      "lon": "-44.007706",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NTU5LmpwZw",
+      "source_way": "28812864",
+      "file": "Data\\raw\\connections\\photo_review\\559781610.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 17,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559781602",
+      "matches": [
+        "way:28812864"
+      ],
+      "date": "2019-10-25 12:52:04.000",
+      "lat": "-19.932833",
+      "lon": "-44.007702",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NTU4LmpwZw",
+      "source_way": "28812864",
+      "file": "Data\\raw\\connections\\photo_review\\559781602.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 18,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559782514",
+      "matches": [
+        "way:28812866"
+      ],
+      "date": "2019-10-25 12:53:46.000",
+      "lat": "-19.942965",
+      "lon": "-44.008095",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NjYwLmpwZw",
+      "source_way": "28812866",
+      "file": "Data\\raw\\connections\\photo_review\\559782514.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 19,
+      "adopted_structural_style": true,
+      "observation": "Concrete barrier and wire fence beside mapped carriageway"
+    },
+    {
+      "photo_id": "559782502",
+      "matches": [
+        "way:28812866"
+      ],
+      "date": "2019-10-25 12:53:44.000",
+      "lat": "-19.942828",
+      "lon": "-44.008093",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NjU4LmpwZw",
+      "source_way": "28812866",
+      "file": "Data\\raw\\connections\\photo_review\\559782502.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 20,
+      "adopted_structural_style": true,
+      "observation": "Concrete barrier and wire fence beside mapped carriageway"
+    },
+    {
+      "photo_id": "559802898",
+      "matches": [
+        "way:28851072"
+      ],
+      "date": "2019-10-25 13:35:32.000",
+      "lat": "-19.937385",
+      "lon": "-44.027716",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84OTU4LmpwZw",
+      "source_way": "28851072",
+      "file": "Data\\raw\\connections\\photo_review\\559802898.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 21,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802902",
+      "matches": [
+        "way:28851072"
+      ],
+      "date": "2019-10-25 13:35:33.000",
+      "lat": "-19.93751",
+      "lon": "-44.027665",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84OTU5LmpwZw",
+      "source_way": "28851072",
+      "file": "Data\\raw\\connections\\photo_review\\559802902.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 22,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559784650",
+      "matches": [
+        "way:29055012",
+        "way:29055014"
+      ],
+      "date": "2019-10-25 12:57:39.000",
+      "lat": "-19.955969",
+      "lon": "-44.026057",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODkzLmpwZw",
+      "source_way": "29055014",
+      "file": "Data\\raw\\connections\\photo_review\\559784650.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 23,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559784658",
+      "matches": [
+        "way:29055012",
+        "way:29055014"
+      ],
+      "date": "2019-10-25 12:57:40.000",
+      "lat": "-19.956028",
+      "lon": "-44.026182",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODk0LmpwZw",
+      "source_way": "29055014",
+      "file": "Data\\raw\\connections\\photo_review\\559784658.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 24,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182674",
+      "matches": [
+        "way:29055568"
+      ],
+      "date": "2019-10-22 21:38:26.000",
+      "lat": "-19.961061",
+      "lon": "-44.036901",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81NDA3LmpwZw",
+      "source_way": "29055568",
+      "file": "Data\\raw\\connections\\photo_review\\560182674.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 25,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182678",
+      "matches": [
+        "way:29055568"
+      ],
+      "date": "2019-10-22 21:38:27.000",
+      "lat": "-19.960975",
+      "lon": "-44.03672",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81NDA4LmpwZw",
+      "source_way": "29055568",
+      "file": "Data\\raw\\connections\\photo_review\\560182678.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 26,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791826",
+      "matches": [
+        "way:29055570"
+      ],
+      "date": "2019-10-25 12:58:50.000",
+      "lat": "-19.96095",
+      "lon": "-44.03695",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTY0LmpwZw",
+      "source_way": "29055570",
+      "file": "Data\\raw\\connections\\photo_review\\559791826.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 27,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557234646",
+      "matches": [
+        "way:29055570"
+      ],
+      "date": "2019-11-04 09:36:30.000",
+      "lat": "-19.960855",
+      "lon": "-44.036839",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzM0Mi5qcGc",
+      "source_way": "29055570",
+      "file": "Data\\raw\\connections\\photo_review\\557234646.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 28,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802422",
+      "matches": [
+        "way:29070638"
+      ],
+      "date": "2019-10-25 13:31:27.000",
+      "lat": "-19.937311",
+      "lon": "-44.027445",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84ODM5LmpwZw",
+      "source_way": "29070638",
+      "file": "Data\\raw\\connections\\photo_review\\559802422.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 29,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802434",
+      "matches": [
+        "way:29070638"
+      ],
+      "date": "2019-10-25 13:31:30.000",
+      "lat": "-19.937173",
+      "lon": "-44.027498",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84ODQyLmpwZw",
+      "source_way": "29070638",
+      "file": "Data\\raw\\connections\\photo_review\\559802434.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 30,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802926",
+      "matches": [
+        "way:29070640"
+      ],
+      "date": "2019-10-25 13:35:39.000",
+      "lat": "-19.938222",
+      "lon": "-44.027403",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84OTY1LmpwZw",
+      "source_way": "29070640",
+      "file": "Data\\raw\\connections\\photo_review\\559802926.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 31,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802930",
+      "matches": [
+        "way:29070640"
+      ],
+      "date": "2019-10-25 13:35:40.000",
+      "lat": "-19.93833",
+      "lon": "-44.027364",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84OTY2LmpwZw",
+      "source_way": "29070640",
+      "file": "Data\\raw\\connections\\photo_review\\559802930.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 32,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802354",
+      "matches": [
+        "way:29070643"
+      ],
+      "date": "2019-10-25 13:31:10.000",
+      "lat": "-19.938133",
+      "lon": "-44.027121",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84ODIyLmpwZw",
+      "source_way": "29070643",
+      "file": "Data\\raw\\connections\\photo_review\\559802354.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 33,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802366",
+      "matches": [
+        "way:29070643"
+      ],
+      "date": "2019-10-25 13:31:13.000",
+      "lat": "-19.938021",
+      "lon": "-44.027166",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84ODI1LmpwZw",
+      "source_way": "29070643",
+      "file": "Data\\raw\\connections\\photo_review\\559802366.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 34,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559801278",
+      "matches": [
+        "way:29070840"
+      ],
+      "date": "2019-10-25 13:30:01.000",
+      "lat": "-19.941588",
+      "lon": "-44.026397",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF8yNWE1NV84NzUzLmpwZw",
+      "source_way": "29070840",
+      "file": "Data\\raw\\connections\\photo_review\\559801278.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 35,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559801270",
+      "matches": [
+        "way:29070840"
+      ],
+      "date": "2019-10-25 13:29:59.000",
+      "lat": "-19.941728",
+      "lon": "-44.026373",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF8yNWE1NV84NzUxLmpwZw",
+      "source_way": "29070840",
+      "file": "Data\\raw\\connections\\photo_review\\559801270.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 36,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557232006",
+      "matches": [
+        "way:29070842"
+      ],
+      "date": "2019-11-04 09:31:41.000",
+      "lat": "-19.941996",
+      "lon": "-44.026492",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzEyOS5qcGc",
+      "source_way": "29070842",
+      "file": "Data\\raw\\connections\\photo_review\\557232006.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 37,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557231998",
+      "matches": [
+        "way:29070842"
+      ],
+      "date": "2019-11-04 09:31:40.000",
+      "lat": "-19.941875",
+      "lon": "-44.026507",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzEyOC5qcGc",
+      "source_way": "29070842",
+      "file": "Data\\raw\\connections\\photo_review\\557231998.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 38,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559950634",
+      "matches": [
+        "way:29071594"
+      ],
+      "date": "2019-10-23 17:25:21.000",
+      "lat": "-19.937513",
+      "lon": "-44.029407",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M184NzcuanBn",
+      "source_way": "29070649",
+      "file": "Data\\raw\\connections\\photo_review\\559950634.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 39,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559950630",
+      "matches": [
+        "way:29071594"
+      ],
+      "date": "2019-10-23 17:25:20.000",
+      "lat": "-19.937473",
+      "lon": "-44.029528",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M184NzYuanBn",
+      "source_way": "29070649",
+      "file": "Data\\raw\\connections\\photo_review\\559950630.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 40,
+      "adopted_structural_style": true,
+      "observation": "Green enclosed elevated pedestrian bridge visible across road; ground access not fully shown"
+    },
+    {
+      "photo_id": "559948122",
+      "matches": [
+        "way:29071600",
+        "way:962626442"
+      ],
+      "date": "2019-10-23 17:16:53.000",
+      "lat": "-19.937365",
+      "lon": "-44.029499",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18zNjkuanBn",
+      "source_way": "227296311",
+      "file": "Data\\raw\\connections\\photo_review\\559948122.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 41,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559948118",
+      "matches": [
+        "way:29071600",
+        "way:962626442"
+      ],
+      "date": "2019-10-23 17:16:52.000",
+      "lat": "-19.937392",
+      "lon": "-44.029359",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18zNjguanBn",
+      "source_way": "227296311",
+      "file": "Data\\raw\\connections\\photo_review\\559948118.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 42,
+      "adopted_structural_style": true,
+      "observation": "Same green elevated enclosed span; stair tower visible at right, not a straight measured flight"
+    },
+    {
+      "photo_id": "557239650",
+      "matches": [
+        "way:29092429"
+      ],
+      "date": "2019-11-04 09:46:02.000",
+      "lat": "-19.957611",
+      "lon": "-44.092748",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzcwNi5qcGc",
+      "source_way": "29092429",
+      "file": "Data\\raw\\connections\\photo_review\\557239650.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 43,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557239634",
+      "matches": [
+        "way:29092429"
+      ],
+      "date": "2019-11-04 09:46:01.000",
+      "lat": "-19.957733",
+      "lon": "-44.092563",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzcwNS5qcGc",
+      "source_way": "29092429",
+      "file": "Data\\raw\\connections\\photo_review\\557239634.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 44,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182186",
+      "matches": [
+        "way:29111422"
+      ],
+      "date": "2019-10-22 21:36:24.000",
+      "lat": "-19.958192",
+      "lon": "-44.05667",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81Mjg1LmpwZw",
+      "source_way": "252010646",
+      "file": "Data\\raw\\connections\\photo_review\\560182186.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 45,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182190",
+      "matches": [
+        "way:29111422"
+      ],
+      "date": "2019-10-22 21:36:25.000",
+      "lat": "-19.958216",
+      "lon": "-44.056475",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81Mjg2LmpwZw",
+      "source_way": "252010646",
+      "file": "Data\\raw\\connections\\photo_review\\560182190.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 46,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557237750",
+      "matches": [
+        "way:29111445",
+        "way:618589985",
+        "way:966225770"
+      ],
+      "date": "2019-11-04 09:43:33.000",
+      "lat": "-19.958877",
+      "lon": "-44.065155",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzU1Ny5qcGc",
+      "source_way": "126257034",
+      "file": "Data\\raw\\connections\\photo_review\\557237750.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 47,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182014",
+      "matches": [
+        "way:29111445"
+      ],
+      "date": "2019-10-22 21:35:41.000",
+      "lat": "-19.959017",
+      "lon": "-44.065194",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjQyLmpwZw",
+      "source_way": "29182090",
+      "file": "Data\\raw\\connections\\photo_review\\560182014.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 48,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181214",
+      "matches": [
+        "way:30388834"
+      ],
+      "date": "2019-10-22 21:32:21.000",
+      "lat": "-19.957746",
+      "lon": "-44.092709",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MDQyLmpwZw",
+      "source_way": "30388834",
+      "file": "Data\\raw\\connections\\photo_review\\560181214.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 49,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181210",
+      "matches": [
+        "way:30388834"
+      ],
+      "date": "2019-10-22 21:32:20.000",
+      "lat": "-19.957637",
+      "lon": "-44.092873",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MDQxLmpwZw",
+      "source_way": "30388834",
+      "file": "Data\\raw\\connections\\photo_review\\560181210.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 50,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558274122",
+      "matches": [
+        "way:39262033"
+      ],
+      "date": "2019-11-01 15:05:42.000",
+      "lat": "-19.93275",
+      "lon": "-44.036485",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzQ3MTRhXzI5Ny5qcGc",
+      "source_way": "39262033",
+      "file": "Data\\raw\\connections\\photo_review\\558274122.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 51,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558275602",
+      "matches": [
+        "way:39262033"
+      ],
+      "date": "2019-11-01 15:16:07.000",
+      "lat": "-19.932669",
+      "lon": "-44.036385",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzQ3MTRhXzYxMC5qcGc",
+      "source_way": "39262033",
+      "file": "Data\\raw\\connections\\photo_review\\558275602.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 52,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791634",
+      "matches": [
+        "way:39422032"
+      ],
+      "date": "2019-10-25 12:58:03.000",
+      "lat": "-19.957628",
+      "lon": "-44.029738",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTE3LmpwZw",
+      "source_way": "250517471",
+      "file": "Data\\raw\\connections\\photo_review\\559791634.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 53,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791630",
+      "matches": [
+        "way:39422032"
+      ],
+      "date": "2019-10-25 12:58:02.000",
+      "lat": "-19.957552",
+      "lon": "-44.029581",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTE2LmpwZw",
+      "source_way": "250517471",
+      "file": "Data\\raw\\connections\\photo_review\\559791630.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 54,
+      "adopted_structural_style": true,
+      "observation": "Open light grey metal truss pedestrian span with diagonal side members"
+    },
+    {
+      "photo_id": "559979890",
+      "matches": [
+        "way:96671133",
+        "way:96671134",
+        "way:96671136"
+      ],
+      "date": "2019-10-23 17:47:23.000",
+      "lat": "-19.969908",
+      "lon": "-43.992046",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMTk5LmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559979890.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 55,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559979886",
+      "matches": [
+        "way:96671133"
+      ],
+      "date": "2019-10-23 17:47:22.000",
+      "lat": "-19.970028",
+      "lon": "-43.991924",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMTk4LmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559979886.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 56,
+      "adopted_structural_style": true,
+      "observation": "Reddish open metal truss span with side access stairs"
+    },
+    {
+      "photo_id": "559979894",
+      "matches": [
+        "way:96671134",
+        "way:96671136"
+      ],
+      "date": "2019-10-23 17:47:24.000",
+      "lat": "-19.969792",
+      "lon": "-43.99217",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMjAwLmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559979894.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 57,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966134",
+      "matches": [
+        "way:132392128"
+      ],
+      "date": "2019-10-23 17:31:59.000",
+      "lat": "-19.949533",
+      "lon": "-44.008481",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjc1LmpwZw",
+      "source_way": "4629812",
+      "file": "Data\\raw\\connections\\photo_review\\559966134.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 58,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966122",
+      "matches": [
+        "way:132392128"
+      ],
+      "date": "2019-10-23 17:31:58.000",
+      "lat": "-19.949367",
+      "lon": "-44.008452",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMjc0LmpwZw",
+      "source_way": "4629812",
+      "file": "Data\\raw\\connections\\photo_review\\559966122.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 59,
+      "adopted_structural_style": true,
+      "observation": "Light metal truss pedestrian span; truck hides part of structure"
+    },
+    {
+      "photo_id": "560048142",
+      "matches": [
+        "way:170295480",
+        "way:170295481"
+      ],
+      "date": "2019-10-22 22:09:04.000",
+      "lat": "-19.944736",
+      "lon": "-44.007892",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF81NjAuanBn",
+      "source_way": "4629821",
+      "file": "Data\\raw\\connections\\photo_review\\560048142.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 60,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048150",
+      "matches": [
+        "way:170295480",
+        "way:170295481"
+      ],
+      "date": "2019-10-22 22:09:05.000",
+      "lat": "-19.944616",
+      "lon": "-44.007886",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF81NjEuanBn",
+      "source_way": "4629821",
+      "file": "Data\\raw\\connections\\photo_review\\560048150.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 61,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559980174",
+      "matches": [
+        "way:170295529",
+        "way:400572402"
+      ],
+      "date": "2019-10-23 17:48:34.000",
+      "lat": "-19.961632",
+      "lon": "-43.999763",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMjcwLmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559980174.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 62,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559980178",
+      "matches": [
+        "way:170295529",
+        "way:400572402"
+      ],
+      "date": "2019-10-23 17:48:35.000",
+      "lat": "-19.961507",
+      "lon": "-43.999835",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMjcxLmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559980178.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 63,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560044786",
+      "matches": [
+        "way:171908255"
+      ],
+      "date": "2019-10-22 22:01:18.000",
+      "lat": "-19.956492",
+      "lon": "-44.016497",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF8xNTkuanBn",
+      "source_way": "242208163",
+      "file": "Data\\raw\\connections\\photo_review\\560044786.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 64,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560044766",
+      "matches": [
+        "way:171908255"
+      ],
+      "date": "2019-10-22 22:01:16.000",
+      "lat": "-19.956655",
+      "lon": "-44.016403",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF8xNTcuanBn",
+      "source_way": "242208163",
+      "file": "Data\\raw\\connections\\photo_review\\560044766.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 65,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559805738",
+      "matches": [
+        "way:173107424"
+      ],
+      "date": "2019-10-25 13:57:58.000",
+      "lat": "-19.932934",
+      "lon": "-44.007499",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9kODQ2ZV85MjIzLmpwZw",
+      "source_way": "227296065",
+      "file": "Data\\raw\\connections\\photo_review\\559805738.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 66,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559805746",
+      "matches": [
+        "way:173107427"
+      ],
+      "date": "2019-10-25 13:58:00.000",
+      "lat": "-19.932953",
+      "lon": "-44.00721",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9kODQ2ZV85MjI1LmpwZw",
+      "source_way": "227296065",
+      "file": "Data\\raw\\connections\\photo_review\\559805746.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 67,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559805750",
+      "matches": [
+        "way:173107427"
+      ],
+      "date": "2019-10-25 13:58:01.000",
+      "lat": "-19.932977",
+      "lon": "-44.007069",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9kODQ2ZV85MjI2LmpwZw",
+      "source_way": "227296065",
+      "file": "Data\\raw\\connections\\photo_review\\559805750.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 68,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558311258",
+      "matches": [
+        "way:173107432"
+      ],
+      "date": "2019-11-01 15:27:10.000",
+      "lat": "-19.934837",
+      "lon": "-44.004239",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEyMTguanBn",
+      "source_way": "30602305",
+      "file": "Data\\raw\\connections\\photo_review\\558311258.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 69,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947270",
+      "matches": [
+        "way:173107432"
+      ],
+      "date": "2019-10-23 17:13:40.000",
+      "lat": "-19.934746",
+      "lon": "-44.00413",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18xNzYuanBn",
+      "source_way": "227295925",
+      "file": "Data\\raw\\connections\\photo_review\\559947270.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 70,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558310570",
+      "matches": [
+        "way:173107857"
+      ],
+      "date": "2019-11-01 15:25:43.000",
+      "lat": "-19.93196",
+      "lon": "-44.018494",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzExMzEuanBn",
+      "source_way": "227296290",
+      "file": "Data\\raw\\connections\\photo_review\\558310570.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 71,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559951082",
+      "matches": [
+        "way:173107857"
+      ],
+      "date": "2019-10-23 17:27:07.000",
+      "lat": "-19.931984",
+      "lon": "-44.018359",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M185ODMuanBn",
+      "source_way": "361409391",
+      "file": "Data\\raw\\connections\\photo_review\\559951082.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 72,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182394",
+      "matches": [
+        "way:190858272"
+      ],
+      "date": "2019-10-22 21:37:16.000",
+      "lat": "-19.963186",
+      "lon": "-44.048752",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzM3LmpwZw",
+      "source_way": "252010647",
+      "file": "Data\\raw\\connections\\photo_review\\560182394.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 73,
+      "adopted_structural_style": true,
+      "observation": "Concrete footbridge with open metal rail and visible slender support"
+    },
+    {
+      "photo_id": "559792142",
+      "matches": [
+        "way:190858272"
+      ],
+      "date": "2019-10-25 13:00:06.000",
+      "lat": "-19.963067",
+      "lon": "-44.048644",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV84MDQwLmpwZw",
+      "source_way": "252024724",
+      "file": "Data\\raw\\connections\\photo_review\\559792142.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 74,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048674",
+      "matches": [
+        "way:205165097"
+      ],
+      "date": "2019-10-22 22:10:09.000",
+      "lat": "-19.936277",
+      "lon": "-44.007529",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82MjUuanBn",
+      "source_way": "28812402",
+      "file": "Data\\raw\\connections\\photo_review\\560048674.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 75,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048666",
+      "matches": [
+        "way:205165097"
+      ],
+      "date": "2019-10-22 22:10:08.000",
+      "lat": "-19.936415",
+      "lon": "-44.007536",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82MjQuanBn",
+      "source_way": "28812402",
+      "file": "Data\\raw\\connections\\photo_review\\560048666.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 76,
+      "adopted_structural_style": true,
+      "observation": "Concrete footbridge with open top rail"
+    },
+    {
+      "photo_id": "558309926",
+      "matches": [
+        "way:218718762"
+      ],
+      "date": "2019-11-01 15:24:17.000",
+      "lat": "-19.937437",
+      "lon": "-44.029708",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEwNDUuanBn",
+      "source_way": "227299939",
+      "file": "Data\\raw\\connections\\photo_review\\558309926.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 77,
+      "adopted_structural_style": true,
+      "observation": "Green enclosed pedestrian span with stair access at left"
+    },
+    {
+      "photo_id": "558309918",
+      "matches": [
+        "way:218718762",
+        "way:618583358"
+      ],
+      "date": "2019-11-01 15:24:16.000",
+      "lat": "-19.937404",
+      "lon": "-44.029846",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEwNDQuanBn",
+      "source_way": "227299939",
+      "file": "Data\\raw\\connections\\photo_review\\558309918.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 78,
+      "adopted_structural_style": true,
+      "observation": "Same enclosed pedestrian span, distant view"
+    },
+    {
+      "photo_id": "559806230",
+      "matches": [
+        "way:218733800"
+      ],
+      "date": "2019-10-25 14:00:01.000",
+      "lat": "-19.931831",
+      "lon": "-43.993896",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9kODQ2ZV85MzQ2LmpwZw",
+      "source_way": "227295809",
+      "file": "Data\\raw\\connections\\photo_review\\559806230.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 79,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558311914",
+      "matches": [
+        "way:218733800"
+      ],
+      "date": "2019-11-01 15:28:27.000",
+      "lat": "-19.931768",
+      "lon": "-43.993996",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEyOTUuanBn",
+      "source_way": "227295742",
+      "file": "Data\\raw\\connections\\photo_review\\558311914.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 80,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966286",
+      "matches": [
+        "way:230326270",
+        "way:962315664"
+      ],
+      "date": "2019-10-23 17:32:33.000",
+      "lat": "-19.953733",
+      "lon": "-44.005559",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMzA5LmpwZw",
+      "source_way": "4629812",
+      "file": "Data\\raw\\connections\\photo_review\\559966286.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 81,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966290",
+      "matches": [
+        "way:230326270"
+      ],
+      "date": "2019-10-23 17:32:34.000",
+      "lat": "-19.953812",
+      "lon": "-44.005411",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMzEwLmpwZw",
+      "source_way": "4629812",
+      "file": "Data\\raw\\connections\\photo_review\\559966290.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 82,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557237594",
+      "matches": [
+        "way:232567724"
+      ],
+      "date": "2019-11-04 09:43:07.000",
+      "lat": "-19.958559",
+      "lon": "-44.062116",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzUzMS5qcGc",
+      "source_way": "252010681",
+      "file": "Data\\raw\\connections\\photo_review\\557237594.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 83,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557237606",
+      "matches": [
+        "way:232567724"
+      ],
+      "date": "2019-11-04 09:43:08.000",
+      "lat": "-19.958582",
+      "lon": "-44.062235",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzUzMi5qcGc",
+      "source_way": "252010681",
+      "file": "Data\\raw\\connections\\photo_review\\557237606.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 84,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560047002",
+      "matches": [
+        "way:249808520"
+      ],
+      "date": "2019-10-22 22:06:47.000",
+      "lat": "-19.948819",
+      "lon": "-44.010427",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF80MjMuanBn",
+      "source_way": "249808520",
+      "file": "Data\\raw\\connections\\photo_review\\560047002.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 85,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560047026",
+      "matches": [
+        "way:249808520"
+      ],
+      "date": "2019-10-22 22:06:49.000",
+      "lat": "-19.948756",
+      "lon": "-44.010296",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF80MjUuanBn",
+      "source_way": "249808520",
+      "file": "Data\\raw\\connections\\photo_review\\560047026.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 86,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182734",
+      "matches": [
+        "way:250517474"
+      ],
+      "date": "2019-10-22 21:38:41.000",
+      "lat": "-19.959856",
+      "lon": "-44.034284",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81NDIyLmpwZw",
+      "source_way": "23482647",
+      "file": "Data\\raw\\connections\\photo_review\\560182734.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 87,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182738",
+      "matches": [
+        "way:250517474"
+      ],
+      "date": "2019-10-22 21:38:42.000",
+      "lat": "-19.959795",
+      "lon": "-44.034153",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81NDIzLmpwZw",
+      "source_way": "23482647",
+      "file": "Data\\raw\\connections\\photo_review\\560182738.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 88,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181886",
+      "matches": [
+        "way:250520282"
+      ],
+      "date": "2019-10-22 21:35:09.000",
+      "lat": "-19.958966",
+      "lon": "-44.071444",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjEwLmpwZw",
+      "source_way": "29182090",
+      "file": "Data\\raw\\connections\\photo_review\\560181886.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 89,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181882",
+      "matches": [
+        "way:250520282"
+      ],
+      "date": "2019-10-22 21:35:08.000",
+      "lat": "-19.958965",
+      "lon": "-44.071618",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjA5LmpwZw",
+      "source_way": "29182090",
+      "file": "Data\\raw\\connections\\photo_review\\560181882.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 90,
+      "adopted_structural_style": true,
+      "observation": "Yellow open truss pedestrian bridge with side ramps"
+    },
+    {
+      "photo_id": "559791550",
+      "matches": [
+        "way:252024744",
+        "way:1493223045"
+      ],
+      "date": "2019-10-25 12:57:42.000",
+      "lat": "-19.956148",
+      "lon": "-44.026437",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83ODk2LmpwZw",
+      "source_way": "9653488",
+      "file": "Data\\raw\\connections\\photo_review\\559791550.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 91,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791546",
+      "matches": [
+        "way:252024744"
+      ],
+      "date": "2019-10-25 12:57:41.000",
+      "lat": "-19.95608",
+      "lon": "-44.026296",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83ODk1LmpwZw",
+      "source_way": "29055014",
+      "file": "Data\\raw\\connections\\photo_review\\559791546.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 92,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559979906",
+      "matches": [
+        "way:265890132"
+      ],
+      "date": "2019-10-23 17:47:27.000",
+      "lat": "-19.969453",
+      "lon": "-43.992559",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yMjAzLmpwZw",
+      "source_way": "235818350",
+      "file": "Data\\raw\\connections\\photo_review\\559979906.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 93,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557232750",
+      "matches": [
+        "way:438084731"
+      ],
+      "date": "2019-11-04 09:33:19.000",
+      "lat": "-19.948181",
+      "lon": "-44.025608",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzE5NS5qcGc",
+      "source_way": "286663556",
+      "file": "Data\\raw\\connections\\photo_review\\557232750.jpg",
+      "reviewed": true,
+      "note": "At-grade street or approach shown; the tunnel itself is not visible. Excluded as evidence of tunnel roof/interior geometry.",
+      "review_index": 94,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557232738",
+      "matches": [
+        "way:438084731"
+      ],
+      "date": "2019-11-04 09:33:17.000",
+      "lat": "-19.948038",
+      "lon": "-44.025602",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzE5My5qcGc",
+      "source_way": "23711016",
+      "file": "Data\\raw\\connections\\photo_review\\557232738.jpg",
+      "reviewed": true,
+      "note": "At-grade street or approach shown; the tunnel itself is not visible. Excluded as evidence of tunnel roof/interior geometry.",
+      "review_index": 95,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557232746",
+      "matches": [
+        "way:438084734"
+      ],
+      "date": "2019-11-04 09:33:18.000",
+      "lat": "-19.948106",
+      "lon": "-44.025605",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzE5NC5qcGc",
+      "source_way": "286663556",
+      "file": "Data\\raw\\connections\\photo_review\\557232746.jpg",
+      "reviewed": true,
+      "note": "At-grade street or approach shown; the tunnel itself is not visible. Excluded as evidence of tunnel roof/interior geometry.",
+      "review_index": 96,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557232758",
+      "matches": [
+        "way:438084734"
+      ],
+      "date": "2019-11-04 09:33:20.000",
+      "lat": "-19.948263",
+      "lon": "-44.025612",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzE5Ni5qcGc",
+      "source_way": "289778893",
+      "file": "Data\\raw\\connections\\photo_review\\557232758.jpg",
+      "reviewed": true,
+      "note": "At-grade street or approach shown; the tunnel itself is not visible. Excluded as evidence of tunnel roof/interior geometry.",
+      "review_index": 97,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560044854",
+      "matches": [
+        "way:512352130"
+      ],
+      "date": "2019-10-22 22:01:26.000",
+      "lat": "-19.9557",
+      "lon": "-44.016913",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF8xNjcuanBn",
+      "source_way": "242208163",
+      "file": "Data\\raw\\connections\\photo_review\\560044854.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 98,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560044862",
+      "matches": [
+        "way:512352130"
+      ],
+      "date": "2019-10-22 22:01:27.000",
+      "lat": "-19.955599",
+      "lon": "-44.016962",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF8xNjguanBn",
+      "source_way": "242208163",
+      "file": "Data\\raw\\connections\\photo_review\\560044862.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 99,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558309910",
+      "matches": [
+        "way:618583358"
+      ],
+      "date": "2019-11-01 15:24:15.000",
+      "lat": "-19.937367",
+      "lon": "-44.029984",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzEwNDMuanBn",
+      "source_way": "227299939",
+      "file": "Data\\raw\\connections\\photo_review\\558309910.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 100,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557237746",
+      "matches": [
+        "way:618589985",
+        "way:966225770"
+      ],
+      "date": "2019-11-04 09:43:32.000",
+      "lat": "-19.958875",
+      "lon": "-44.065016",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzU1Ni5qcGc",
+      "source_way": "252010674",
+      "file": "Data\\raw\\connections\\photo_review\\557237746.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 101,
+      "adopted_structural_style": true,
+      "observation": "Concrete overhead deck with open safety rail and vertical support"
+    },
+    {
+      "photo_id": "559791742",
+      "matches": [
+        "way:673518228",
+        "way:673518229"
+      ],
+      "date": "2019-10-25 12:58:29.000",
+      "lat": "-19.959373",
+      "lon": "-44.033528",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTQzLmpwZw",
+      "source_way": "250517473",
+      "file": "Data\\raw\\connections\\photo_review\\559791742.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 102,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791746",
+      "matches": [
+        "way:673518228",
+        "way:673518229"
+      ],
+      "date": "2019-10-25 12:58:30.000",
+      "lat": "-19.959443",
+      "lon": "-44.033681",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTQ0LmpwZw",
+      "source_way": "250517473",
+      "file": "Data\\raw\\connections\\photo_review\\559791746.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 103,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182766",
+      "matches": [
+        "way:717431253",
+        "way:717431254"
+      ],
+      "date": "2019-10-22 21:38:49.000",
+      "lat": "-19.959922",
+      "lon": "-44.033425",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81NDMwLmpwZw",
+      "source_way": "126258275",
+      "file": "Data\\raw\\connections\\photo_review\\560182766.jpg",
+      "reviewed": true,
+      "note": "At-grade street or approach shown; the tunnel itself is not visible. Excluded as evidence of tunnel roof/interior geometry.",
+      "review_index": 104,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182774",
+      "matches": [
+        "way:717431253",
+        "way:717431254"
+      ],
+      "date": "2019-10-22 21:38:51.000",
+      "lat": "-19.960082",
+      "lon": "-44.03334",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81NDMyLmpwZw",
+      "source_way": "126258275",
+      "file": "Data\\raw\\connections\\photo_review\\560182774.jpg",
+      "reviewed": true,
+      "note": "At-grade street or approach shown; the tunnel itself is not visible. Excluded as evidence of tunnel roof/interior geometry.",
+      "review_index": 105,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181602",
+      "matches": [
+        "way:855398206",
+        "way:855398207"
+      ],
+      "date": "2019-10-22 21:33:58.000",
+      "lat": "-19.9597",
+      "lon": "-44.082819",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MTM5LmpwZw",
+      "source_way": "29182090",
+      "file": "Data\\raw\\connections\\photo_review\\560181602.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 106,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181606",
+      "matches": [
+        "way:855398206"
+      ],
+      "date": "2019-10-22 21:33:59.000",
+      "lat": "-19.959699",
+      "lon": "-44.082672",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MTQwLmpwZw",
+      "source_way": "29182090",
+      "file": "Data\\raw\\connections\\photo_review\\560181606.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 107,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560181598",
+      "matches": [
+        "way:855398207"
+      ],
+      "date": "2019-10-22 21:33:57.000",
+      "lat": "-19.959695",
+      "lon": "-44.082963",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MTM4LmpwZw",
+      "source_way": "29182090",
+      "file": "Data\\raw\\connections\\photo_review\\560181598.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 108,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557234438",
+      "matches": [
+        "way:962068866",
+        "way:962068868",
+        "way:962068869"
+      ],
+      "date": "2019-11-04 09:36:16.000",
+      "lat": "-19.959698",
+      "lon": "-44.034389",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzMyOC5qcGc",
+      "source_way": "250517473",
+      "file": "Data\\raw\\connections\\photo_review\\557234438.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 109,
+      "adopted_structural_style": true,
+      "observation": "Yellow metal truss span and multi-flight stair tower visible at right"
+    },
+    {
+      "photo_id": "557234454",
+      "matches": [
+        "way:962068866",
+        "way:962068869"
+      ],
+      "date": "2019-11-04 09:36:17.000",
+      "lat": "-19.959775",
+      "lon": "-44.034562",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzMyOS5qcGc",
+      "source_way": "250517473",
+      "file": "Data\\raw\\connections\\photo_review\\557234454.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 110,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791766",
+      "matches": [
+        "way:962068868"
+      ],
+      "date": "2019-10-25 12:58:35.000",
+      "lat": "-19.959801",
+      "lon": "-44.034475",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTQ5LmpwZw",
+      "source_way": "250517473",
+      "file": "Data\\raw\\connections\\photo_review\\559791766.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 111,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966282",
+      "matches": [
+        "way:962315664"
+      ],
+      "date": "2019-10-23 17:32:32.000",
+      "lat": "-19.953658",
+      "lon": "-44.005709",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMzA4LmpwZw",
+      "source_way": "4629812",
+      "file": "Data\\raw\\connections\\photo_review\\559966282.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 112,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560047918",
+      "matches": [
+        "way:962348783"
+      ],
+      "date": "2019-10-22 22:08:36.000",
+      "lat": "-19.947534",
+      "lon": "-44.008064",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF81MzIuanBn",
+      "source_way": "4629823",
+      "file": "Data\\raw\\connections\\photo_review\\560047918.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 113,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559783290",
+      "matches": [
+        "way:962348783"
+      ],
+      "date": "2019-10-25 12:55:14.000",
+      "lat": "-19.947583",
+      "lon": "-44.008182",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NzQ4LmpwZw",
+      "source_way": "249808519",
+      "file": "Data\\raw\\connections\\photo_review\\559783290.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 114,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966838",
+      "matches": [
+        "way:962348787"
+      ],
+      "date": "2019-10-23 17:34:51.000",
+      "lat": "-19.969537",
+      "lon": "-43.992693",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xNDQ3LmpwZw",
+      "source_way": "10644921",
+      "file": "Data\\raw\\connections\\photo_review\\559966838.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 115,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559800062",
+      "matches": [
+        "way:962652854"
+      ],
+      "date": "2019-10-25 13:21:43.000",
+      "lat": "-19.94885",
+      "lon": "-44.041399",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF8yNWE1NV84NDQ5LmpwZw",
+      "source_way": "29182147",
+      "file": "Data\\raw\\connections\\photo_review\\559800062.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 116,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559800058",
+      "matches": [
+        "way:962652854"
+      ],
+      "date": "2019-10-25 13:21:42.000",
+      "lat": "-19.948782",
+      "lon": "-44.041499",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF8yNWE1NV84NDQ4LmpwZw",
+      "source_way": "29182147",
+      "file": "Data\\raw\\connections\\photo_review\\559800058.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 117,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559981410",
+      "matches": [
+        "way:962984900"
+      ],
+      "date": "2019-10-23 17:54:43.000",
+      "lat": "-19.936789",
+      "lon": "-43.994541",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yNTc5LmpwZw",
+      "source_way": "222406685",
+      "file": "Data\\raw\\connections\\photo_review\\559981410.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 118,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559981414",
+      "matches": [
+        "way:962984900"
+      ],
+      "date": "2019-10-23 17:54:44.000",
+      "lat": "-19.936692",
+      "lon": "-43.994467",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl9iYjNmYl8yNTgwLmpwZw",
+      "source_way": "222406685",
+      "file": "Data\\raw\\connections\\photo_review\\559981414.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 119,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791862",
+      "matches": [
+        "way:964081184"
+      ],
+      "date": "2019-10-25 12:58:59.000",
+      "lat": "-19.961534",
+      "lon": "-44.038254",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83OTczLmpwZw",
+      "source_way": "29055569",
+      "file": "Data\\raw\\connections\\photo_review\\559791862.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 120,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182642",
+      "matches": [
+        "way:964081184"
+      ],
+      "date": "2019-10-22 21:38:18.000",
+      "lat": "-19.961714",
+      "lon": "-44.038296",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81Mzk5LmpwZw",
+      "source_way": "252010649",
+      "file": "Data\\raw\\connections\\photo_review\\560182642.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 121,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182074",
+      "matches": [
+        "way:964408567"
+      ],
+      "date": "2019-10-22 21:35:56.000",
+      "lat": "-19.9588",
+      "lon": "-44.062231",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjU3LmpwZw",
+      "source_way": "29055722",
+      "file": "Data\\raw\\connections\\photo_review\\560182074.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 122,
+      "adopted_structural_style": true,
+      "observation": "Concrete pedestrian span, open rail, walkers visible; access ramp at right"
+    },
+    {
+      "photo_id": "560182078",
+      "matches": [
+        "way:964408567"
+      ],
+      "date": "2019-10-22 21:35:57.000",
+      "lat": "-19.958769",
+      "lon": "-44.062029",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MjU4LmpwZw",
+      "source_way": "29055722",
+      "file": "Data\\raw\\connections\\photo_review\\560182078.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 123,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182534",
+      "matches": [
+        "way:964409685"
+      ],
+      "date": "2019-10-22 21:37:51.000",
+      "lat": "-19.963633",
+      "lon": "-44.042432",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzcyLmpwZw",
+      "source_way": "303112342",
+      "file": "Data\\raw\\connections\\photo_review\\560182534.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 124,
+      "adopted_structural_style": true,
+      "observation": "Concrete elevated pedestrian span with open rail and support"
+    },
+    {
+      "photo_id": "560182538",
+      "matches": [
+        "way:964409685"
+      ],
+      "date": "2019-10-22 21:37:52.000",
+      "lat": "-19.963565",
+      "lon": "-44.042285",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzczLmpwZw",
+      "source_way": "303112342",
+      "file": "Data\\raw\\connections\\photo_review\\560182538.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 125,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182270",
+      "matches": [
+        "way:964409688"
+      ],
+      "date": "2019-10-22 21:36:45.000",
+      "lat": "-19.960031",
+      "lon": "-44.053114",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzA2LmpwZw",
+      "source_way": "252010647",
+      "file": "Data\\raw\\connections\\photo_review\\560182270.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 126,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560182266",
+      "matches": [
+        "way:964409688"
+      ],
+      "date": "2019-10-22 21:36:44.000",
+      "lat": "-19.959932",
+      "lon": "-44.05326",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1OF9mYjZmOV81MzA1LmpwZw",
+      "source_way": "252010647",
+      "file": "Data\\raw\\connections\\photo_review\\560182266.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 127,
+      "adopted_structural_style": true,
+      "observation": "Yellow metal truss pedestrian span and ramp at right"
+    },
+    {
+      "photo_id": "559783602",
+      "matches": [
+        "way:964411849"
+      ],
+      "date": "2019-10-25 12:55:47.000",
+      "lat": "-19.949256",
+      "lon": "-44.011696",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NzgxLmpwZw",
+      "source_way": "222144983",
+      "file": "Data\\raw\\connections\\photo_review\\559783602.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 128,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560046898",
+      "matches": [
+        "way:964411849"
+      ],
+      "date": "2019-10-22 22:06:34.000",
+      "lat": "-19.949386",
+      "lon": "-44.011641",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF80MTAuanBn",
+      "source_way": "29054532",
+      "file": "Data\\raw\\connections\\photo_review\\560046898.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 129,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560044794",
+      "matches": [
+        "way:966235258"
+      ],
+      "date": "2019-10-22 22:01:19.000",
+      "lat": "-19.956403",
+      "lon": "-44.016551",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF8xNjAuanBn",
+      "source_way": "242208163",
+      "file": "Data\\raw\\connections\\photo_review\\560044794.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 130,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560044778",
+      "matches": [
+        "way:966235258"
+      ],
+      "date": "2019-10-22 22:01:17.000",
+      "lat": "-19.956575",
+      "lon": "-44.016447",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF8xNTguanBn",
+      "source_way": "242208163",
+      "file": "Data\\raw\\connections\\photo_review\\560044778.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 131,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559783506",
+      "matches": [
+        "way:966235259"
+      ],
+      "date": "2019-10-25 12:55:37.000",
+      "lat": "-19.94871",
+      "lon": "-44.010548",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NzcxLmpwZw",
+      "source_way": "222144983",
+      "file": "Data\\raw\\connections\\photo_review\\559783506.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 132,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559783498",
+      "matches": [
+        "way:966235259"
+      ],
+      "date": "2019-10-25 12:55:36.000",
+      "lat": "-19.948651",
+      "lon": "-44.010433",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NzcwLmpwZw",
+      "source_way": "249808519",
+      "file": "Data\\raw\\connections\\photo_review\\559783498.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 133,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559781594",
+      "matches": [
+        "way:1065590203"
+      ],
+      "date": "2019-10-25 12:52:03.000",
+      "lat": "-19.932663",
+      "lon": "-44.007698",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83NTU3LmpwZw",
+      "source_way": "28812864",
+      "file": "Data\\raw\\connections\\photo_review\\559781594.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 134,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947438",
+      "matches": [
+        "way:1065590203"
+      ],
+      "date": "2019-10-23 17:14:07.000",
+      "lat": "-19.932743",
+      "lon": "-44.007592",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDMuanBn",
+      "source_way": "227295997",
+      "file": "Data\\raw\\connections\\photo_review\\559947438.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 135,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "560048890",
+      "matches": [
+        "way:1065590204",
+        "way:1065590207"
+      ],
+      "date": "2019-10-22 22:10:35.000",
+      "lat": "-19.932638",
+      "lon": "-44.007364",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82NTEuanBn",
+      "source_way": "4629814",
+      "file": "Data\\raw\\connections\\photo_review\\560048890.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 136,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947434",
+      "matches": [
+        "way:1065590204"
+      ],
+      "date": "2019-10-23 17:14:06.000",
+      "lat": "-19.932736",
+      "lon": "-44.007448",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDIuanBn",
+      "source_way": "227295997",
+      "file": "Data\\raw\\connections\\photo_review\\559947434.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 137,
+      "adopted_structural_style": true,
+      "observation": "Broad concrete viaduct underside and columns outside the carriageway"
+    },
+    {
+      "photo_id": "560048898",
+      "matches": [
+        "way:1065590207"
+      ],
+      "date": "2019-10-22 22:10:36.000",
+      "lat": "-19.932497",
+      "lon": "-44.007357",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTE1MF84MzU3ZF82NTIuanBn",
+      "source_way": "4629814",
+      "file": "Data\\raw\\connections\\photo_review\\560048898.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 138,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947426",
+      "matches": [
+        "way:1065590208"
+      ],
+      "date": "2019-10-23 17:14:04.000",
+      "lat": "-19.932756",
+      "lon": "-44.007162",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDAuanBn",
+      "source_way": "227295997",
+      "file": "Data\\raw\\connections\\photo_review\\559947426.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 139,
+      "adopted_structural_style": true,
+      "observation": "Concrete beams/deck and multiple columns, with open lower roadway"
+    },
+    {
+      "photo_id": "559947430",
+      "matches": [
+        "way:1065590208"
+      ],
+      "date": "2019-10-23 17:14:05.000",
+      "lat": "-19.93274",
+      "lon": "-44.007304",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yMDEuanBn",
+      "source_way": "227295997",
+      "file": "Data\\raw\\connections\\photo_review\\559947430.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 140,
+      "adopted_structural_style": true,
+      "observation": "Concrete deck and columns; lower passage open"
+    },
+    {
+      "photo_id": "557232318",
+      "matches": [
+        "way:1120748993",
+        "way:1340302668"
+      ],
+      "date": "2019-11-04 09:32:09.000",
+      "lat": "-19.945255",
+      "lon": "-44.025432",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzE1Ny5qcGc",
+      "source_way": "23711016",
+      "file": "Data\\raw\\connections\\photo_review\\557232318.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 141,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557232310",
+      "matches": [
+        "way:1120748993",
+        "way:1340302668"
+      ],
+      "date": "2019-11-04 09:32:08.000",
+      "lat": "-19.945126",
+      "lon": "-44.025425",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzE1Ni5qcGc",
+      "source_way": "23711016",
+      "file": "Data\\raw\\connections\\photo_review\\557232310.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 142,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "558310566",
+      "matches": [
+        "way:1231030054"
+      ],
+      "date": "2019-11-01 15:25:42.000",
+      "lat": "-19.932038",
+      "lon": "-44.01862",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwODU4XzNjZDAxXzExMzAuanBn",
+      "source_way": "227296290",
+      "file": "Data\\raw\\connections\\photo_review\\558310566.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 143,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559951078",
+      "matches": [
+        "way:1231030054"
+      ],
+      "date": "2019-10-23 17:27:06.000",
+      "lat": "-19.932059",
+      "lon": "-44.018479",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M185ODIuanBn",
+      "source_way": "361409391",
+      "file": "Data\\raw\\connections\\photo_review\\559951078.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 144,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947662",
+      "matches": [
+        "way:1274556866",
+        "way:1274556868"
+      ],
+      "date": "2019-10-23 17:15:03.000",
+      "lat": "-19.931183",
+      "lon": "-44.015383",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yNTkuanBn",
+      "source_way": "227296207",
+      "file": "Data\\raw\\connections\\photo_review\\559947662.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 145,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947666",
+      "matches": [
+        "way:1274556866",
+        "way:1274556868"
+      ],
+      "date": "2019-10-23 17:15:04.000",
+      "lat": "-19.931151",
+      "lon": "-44.015532",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yNjAuanBn",
+      "source_way": "227296207",
+      "file": "Data\\raw\\connections\\photo_review\\559947666.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 146,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947778",
+      "matches": [
+        "way:1274674893"
+      ],
+      "date": "2019-10-23 17:15:30.000",
+      "lat": "-19.932353",
+      "lon": "-44.019344",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yODYuanBn",
+      "source_way": "227296207",
+      "file": "Data\\raw\\connections\\photo_review\\559947778.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 147,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559947774",
+      "matches": [
+        "way:1274674893"
+      ],
+      "date": "2019-10-23 17:15:29.000",
+      "lat": "-19.932275",
+      "lon": "-44.019218",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18yODUuanBn",
+      "source_way": "227296207",
+      "file": "Data\\raw\\connections\\photo_review\\559947774.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 148,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559964326",
+      "matches": [
+        "way:1384190043"
+      ],
+      "date": "2019-10-23 17:27:43.000",
+      "lat": "-19.932613",
+      "lon": "-44.013291",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMDE5LmpwZw",
+      "source_way": "361409391",
+      "file": "Data\\raw\\connections\\photo_review\\559964326.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 149,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559964330",
+      "matches": [
+        "way:1384190043"
+      ],
+      "date": "2019-10-23 17:27:44.000",
+      "lat": "-19.932689",
+      "lon": "-44.013171",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xMDIwLmpwZw",
+      "source_way": "361409391",
+      "file": "Data\\raw\\connections\\photo_review\\559964330.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 150,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966834",
+      "matches": [
+        "way:1394031004",
+        "way:1394031005"
+      ],
+      "date": "2019-10-23 17:34:50.000",
+      "lat": "-19.96944",
+      "lon": "-43.992819",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xNDQ2LmpwZw",
+      "source_way": "10644921",
+      "file": "Data\\raw\\connections\\photo_review\\559966834.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 151,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966830",
+      "matches": [
+        "way:1394031005",
+        "way:1394031006"
+      ],
+      "date": "2019-10-23 17:34:49.000",
+      "lat": "-19.969343",
+      "lon": "-43.992939",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xNDQ1LmpwZw",
+      "source_way": "10644921",
+      "file": "Data\\raw\\connections\\photo_review\\559966830.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 152,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559966826",
+      "matches": [
+        "way:1394031006"
+      ],
+      "date": "2019-10-23 17:34:48.000",
+      "lat": "-19.969251",
+      "lon": "-43.993062",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl8zYmU4Y18xNDQ0LmpwZw",
+      "source_way": "10644921",
+      "file": "Data\\raw\\connections\\photo_review\\559966826.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 153,
+      "adopted_structural_style": true,
+      "observation": "Wide concrete deck, multiple visible supports, lower passage clear"
+    },
+    {
+      "photo_id": "559948066",
+      "matches": [
+        "way:1451717374"
+      ],
+      "date": "2019-10-23 17:16:39.000",
+      "lat": "-19.937226",
+      "lon": "-44.027414",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M18zNTUuanBn",
+      "source_way": "227296311",
+      "file": "Data\\raw\\connections\\photo_review\\559948066.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 154,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559802438",
+      "matches": [
+        "way:1451717374"
+      ],
+      "date": "2019-10-25 13:31:31.000",
+      "lat": "-19.937127",
+      "lon": "-44.027516",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF82YWU3Zl84ODQzLmpwZw",
+      "source_way": "29070638",
+      "file": "Data\\raw\\connections\\photo_review\\559802438.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 155,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557231286",
+      "matches": [
+        "way:1451719071"
+      ],
+      "date": "2019-11-04 09:30:35.000",
+      "lat": "-19.936895",
+      "lon": "-44.026828",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzYzLmpwZw",
+      "source_way": "227296207",
+      "file": "Data\\raw\\connections\\photo_review\\557231286.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 156,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "557231270",
+      "matches": [
+        "way:1451719071"
+      ],
+      "date": "2019-11-04 09:30:34.000",
+      "lat": "-19.936809",
+      "lon": "-44.026682",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS82L2x0aC8yMDUwNjU4XzUxOTI1XzYyLmpwZw",
+      "source_way": "227296207",
+      "file": "Data\\raw\\connections\\photo_review\\557231270.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 157,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559950186",
+      "matches": [
+        "way:1477876713",
+        "way:1574243773",
+        "way:1574243774"
+      ],
+      "date": "2019-10-23 17:23:31.000",
+      "lat": "-19.930021",
+      "lon": "-44.041446",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M183NjcuanBn",
+      "source_way": "227300421",
+      "file": "Data\\raw\\connections\\photo_review\\559950186.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 158,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559950190",
+      "matches": [
+        "way:1477876713",
+        "way:1574243773",
+        "way:1574243774"
+      ],
+      "date": "2019-10-23 17:23:32.000",
+      "lat": "-19.930101",
+      "lon": "-44.04134",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8zMC9sdGgvMjA1OTA2Nl80YTY2M183NjguanBn",
+      "source_way": "227300421",
+      "file": "Data\\raw\\connections\\photo_review\\559950190.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 159,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559791554",
+      "matches": [
+        "way:1493223045"
+      ],
+      "date": "2019-10-25 12:57:43.000",
+      "lat": "-19.956217",
+      "lon": "-44.026572",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF81OTg3OV83ODk3LmpwZw",
+      "source_way": "9653488",
+      "file": "Data\\raw\\connections\\photo_review\\559791554.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 160,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559805238",
+      "matches": [
+        "way:1530244547"
+      ],
+      "date": "2019-10-25 13:56:07.000",
+      "lat": "-19.933424",
+      "lon": "-44.02071",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9kODQ2ZV85MTEyLmpwZw",
+      "source_way": "361409391",
+      "file": "Data\\raw\\connections\\photo_review\\559805238.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 161,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559805250",
+      "matches": [
+        "way:1530244547"
+      ],
+      "date": "2019-10-25 13:56:09.000",
+      "lat": "-19.933309",
+      "lon": "-44.020518",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9kODQ2ZV85MTE0LmpwZw",
+      "source_way": "361409391",
+      "file": "Data\\raw\\connections\\photo_review\\559805250.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 162,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559799982",
+      "matches": [
+        "way:1530258622"
+      ],
+      "date": "2019-10-25 13:21:23.000",
+      "lat": "-19.948302",
+      "lon": "-44.043729",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF8yNWE1NV84NDI5LmpwZw",
+      "source_way": "29182147",
+      "file": "Data\\raw\\connections\\photo_review\\559799982.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 163,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559799986",
+      "matches": [
+        "way:1530258622"
+      ],
+      "date": "2019-10-25 13:21:24.000",
+      "lat": "-19.94835",
+      "lon": "-44.043618",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF8yNWE1NV84NDMwLmpwZw",
+      "source_way": "29182147",
+      "file": "Data\\raw\\connections\\photo_review\\559799986.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 164,
+      "adopted_structural_style": false
+    },
+    {
+      "photo_id": "559784630",
+      "matches": [
+        "way:1545742537"
+      ],
+      "date": "2019-10-25 12:57:37.000",
+      "lat": "-19.955861",
+      "lon": "-44.025815",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODkxLmpwZw",
+      "source_way": "29055013",
+      "file": "Data\\raw\\connections\\photo_review\\559784630.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 165,
+      "adopted_structural_style": true,
+      "observation": "Short covered trench with retaining sidewalls and open portal"
+    },
+    {
+      "photo_id": "559784610",
+      "matches": [
+        "way:1545742537",
+        "way:1546094834"
+      ],
+      "date": "2019-10-25 12:57:36.000",
+      "lat": "-19.955801",
+      "lon": "-44.025695",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODkwLmpwZw",
+      "source_way": "29055013",
+      "file": "Data\\raw\\connections\\photo_review\\559784610.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 166,
+      "adopted_structural_style": true,
+      "observation": "Concrete-covered trench and retaining walls; no height measurement"
+    },
+    {
+      "photo_id": "559784602",
+      "matches": [
+        "way:1546094834"
+      ],
+      "date": "2019-10-25 12:57:35.000",
+      "lat": "-19.955747",
+      "lon": "-44.025576",
+      "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAxOS8xMS8yOS9sdGgvMjA1ODg1OF9lZGY5MV83ODg5LmpwZw",
+      "source_way": "29055013",
+      "file": "Data\\raw\\connections\\photo_review\\559784602.jpg",
+      "reviewed": true,
+      "note": "Historic proximity reference visually inspected; no metric height inferred. Not evidence for an unseen stair flight or another vertical level.",
+      "review_index": 167,
+      "adopted_structural_style": true,
+      "observation": "Covered road portal and retaining sidewalls"
+    }
+  ],
+  "metric_dimensions_measured": false,
+  "license": "Grab/KartaView contributors CC BY-SA4.0",
+  "note": "All 167 selected thumbnails visually reviewed; this is not a review of every city street or all 7713 historic sequence frames. Structure styling observations still need implementation and validation."
+}

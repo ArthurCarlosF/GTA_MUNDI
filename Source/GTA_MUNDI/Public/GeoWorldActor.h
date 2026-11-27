@@ -22,7 +22,7 @@ public:
  bool EnsureLoadedAt(FVector Position);
  bool RoadAt(FVector Position,FString& Name,FString& Details) const;
 private:
- struct FTile {FString Id,File,RoadFile;FVector Center;FVector Anchor;};
+ struct FTile {FString Id,File,RoadFile,ConnectionFile;FVector Center;FVector Anchor;};
  TArray<FTile> Tiles;
  TArray<TSharedPtr<FJsonValue>> Landmarks;
  TSet<FString> Removed;

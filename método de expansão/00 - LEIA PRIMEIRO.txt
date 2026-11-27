@@ -1,5 +1,5 @@
 ﻿MÉTODO DE EXPANSÃO — LEIA PRIMEIRO
-Estado documentado em 21/11/2026
+Estado inicial documentado em21/11/2026; checkpoint27 acrescentado em27/11/2026 (em desenvolvimento)
 Projeto: D:\Projetos\GTA_MUNDI
 
 FINALIDADE
@@ -43,6 +43,7 @@ ARQUIVOS
 24 - Ordem de reaplicação para expandir.txt
 25 - Catálogo de fontes e endereços.txt
 26 - Retrato dos arquivos e evidências.txt
+27 - Pontes túneis escadas caminhos e altimetria.txt (EM DESENVOLVIMENTO; ler antes de instalar conexões)
 
 USO E CONTINUIDADE
 Os caminhos completos no final dos TXT levam ao código e aos registros originais. O catálogo 25 lista as URLs guardadas nos manifestos. Não houve nova busca externa para escrever esta documentação; ela registra o que já foi pesquisado e aplicado.

@@ -92,7 +92,7 @@ bool AGeoWorldActor::Initialize(APlanetWorldState* InMode){
    }
   }
  }
- for(const auto& Item:Manifest->GetArrayField(TEXT("tiles"))){auto J=Item->AsObject();FTile T;T.Id=J->GetStringField(TEXT("id"));T.File=J->GetStringField(TEXT("file"));J->TryGetStringField(TEXT("road_file"),T.RoadFile);T.Anchor=JsonVector(J->GetArrayField(TEXT("anchor")));T.Center=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Tiles.Add(T);}
+ for(const auto& Item:Manifest->GetArrayField(TEXT("tiles"))){auto J=Item->AsObject();FTile T;T.Id=J->GetStringField(TEXT("id"));T.File=J->GetStringField(TEXT("file"));J->TryGetStringField(TEXT("road_file"),T.RoadFile);J->TryGetStringField(TEXT("connection_file"),T.ConnectionFile);T.Anchor=JsonVector(J->GetArrayField(TEXT("anchor")));T.Center=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Tiles.Add(T);}
  Landmarks=Manifest->GetArrayField(TEXT("landmarks"));TSharedPtr<FJsonObject> State;
  if(GetNetMode()!=NM_Client&&ReadJson(FPaths::ProjectSavedDir()/TEXT("game_state.json"),State))for(const auto& V:State->GetArrayField(TEXT("removed_buildings"))){Removed.Add(V->AsString());Mode->RecordRemoval(V->AsString());}
  // Spawn tile first so the pawn does not fall through an unloaded surface.
@@ -101,6 +101,10 @@ bool AGeoWorldActor::Initialize(APlanetWorldState* InMode){
 }
 void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
  if(Loaded.Contains(T.Id))return;TSharedPtr<FJsonObject> Data;if(!ReadJson(FPaths::ProjectDir()/TEXT("Data/generated")/T.File,Data))return;
+ TSharedPtr<FJsonObject> ConnectionData;
+ if(!T.ConnectionFile.IsEmpty()&&!ReadJson(FPaths::ProjectDir()/TEXT("Data/generated")/T.ConnectionFile,ConnectionData)){
+  UE_LOG(LogTemp,Error,TEXT("Missing physical connection tile %s; refusing an inconsistent collision world"),*T.Id);return;
+ }
  auto Actor=GetWorld()->SpawnActor<AActor>();
  auto Root=NewObject<USceneComponent>(Actor);Actor->SetRootComponent(Root);Root->RegisterComponent();
  FVector Position=Mode->FromGeo({T.Anchor.X,T.Anchor.Y,T.Anchor.Z});Planet::Frame TileFrame(Mode->Earth,{T.Anchor.X,T.Anchor.Y,T.Anchor.Z});
@@ -132,11 +136,18 @@ void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
   for(const auto& Layer:Data->GetArrayField(TEXT("sections"))) {
    auto Json=Layer->AsObject();FString Kind;Json->TryGetStringField(TEXT("kind"),Kind);
    if(HasRoadOverlay&&Kind==TEXT("roads"))continue;
+   if(ConnectionData&&Kind==TEXT("terrain")){
+    const TSharedPtr<FJsonObject>* Replacement=nullptr;
+    if(ConnectionData->TryGetObjectField(TEXT("terrain_replacement"),Replacement)){TileMesh.Append(*Replacement);continue;}
+   }
    TileMesh.Append(Json);
   }
   TileMesh.Create(Terrain,Material);
  }
- if(HasRoadOverlay)for(const auto& Layer:RoadData->GetArrayField(TEXT("sections"))) {
+ const TArray<TSharedPtr<FJsonValue>>* RenderedRoads=nullptr;
+ if(HasRoadOverlay)RenderedRoads=&RoadData->GetArrayField(TEXT("sections"));
+ if(ConnectionData)ConnectionData->TryGetArrayField(TEXT("road_sections"),RenderedRoads);
+ if(RenderedRoads)for(const auto& Layer:*RenderedRoads) {
   auto Json=Layer->AsObject();const FString Kind=Json->GetStringField(TEXT("kind")),Path=Json->GetStringField(TEXT("material"));
   UMaterialInterface* RoadMaterial=nullptr;
   if(auto Cached=RoadMaterials.Find(Path))RoadMaterial=*Cached;
@@ -148,6 +159,20 @@ void AGeoWorldActor::LoadTile(const FTile& T,bool Synchronous){
   auto Road=NewObject<UProceduralMeshComponent>(Actor);Road->SetupAttachment(Root);Road->SetMobility(EComponentMobility::Static);Road->SetCollisionEnabled(ECollisionEnabled::NoCollision);
   Road->SetCastShadow(false);Road->ComponentTags.Add(TEXT("RoadSurface"));Road->ComponentTags.Add(FName(*Kind));Road->RegisterComponent();
   FGeoMeshData Mesh;Mesh.Append(Json);Mesh.Create(Road,RoadMaterial?RoadMaterial:Material.Get(),false);
+ }
+ if(ConnectionData)for(const auto& Layer:ConnectionData->GetArrayField(TEXT("sections"))){
+  auto Json=Layer->AsObject();const FString Kind=Json->GetStringField(TEXT("kind"));FString Path;
+  UMaterialInterface* SurfaceMaterial=Material.Get();
+  if(Json->TryGetStringField(TEXT("material"),Path)){
+   if(auto Cached=RoadMaterials.Find(Path))SurfaceMaterial=*Cached;
+   else if(auto LoadedMaterial=LoadObject<UMaterialInterface>(nullptr,*Path)){RoadMaterials.Add(Path,LoadedMaterial);SurfaceMaterial=LoadedMaterial;}
+   else UE_LOG(LogTemp,Error,TEXT("Missing connection material %s"),*Path);
+  }
+  auto Connection=NewObject<UProceduralMeshComponent>(Actor);Connection->SetupAttachment(Root);
+  Connection->SetMobility(EComponentMobility::Static);Connection->bUseAsyncCooking=Loaded.Num()>0&&!Synchronous;
+  Connection->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+  Connection->ComponentTags.Add(TEXT("PhysicalConnection"));Connection->ComponentTags.Add(FName(*Kind));Connection->RegisterComponent();
+  FGeoMeshData Mesh;Mesh.Append(Json);Mesh.Create(Connection,SurfaceMaterial,true);
  }
  TArray<TWeakObjectPtr<AActor>> ChildActors;
  for(const auto& Entry:Data->GetArrayField(TEXT("buildings"))){auto J=Entry->AsObject();FString Id=J->GetStringField(TEXT("id"));if(Removed.Contains(Id))continue;
